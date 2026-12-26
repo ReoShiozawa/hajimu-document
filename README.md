@@ -1,164 +1,109 @@
-# はじむ - 公式ドキュメントサイト
+# はじむ 公式ドキュメント
 
-このディレクトリは、はじむの公式ドキュメント兼紹介サイトです。
+日本語構文・英語 alias を持つプログラミング言語「はじむ」の文書サイトです。
 
-## サイト構成
+- [ドキュメント](https://reoshiozawa.github.io/hajimu-document/)
+- [言語処理系](https://github.com/ReoShiozawa/hajimu)
+- [実践作品・サンプル](https://github.com/ReoShiozawa/hajimu_sample)
 
-```
-jp-document/
-├── index.html              # トップページ
-├── pages/
-│   ├── guide.html         # 始めるガイド
-│   ├── reference.html     # リファレンスマニュアル
-│   └── examples.html      # コード例
-├── assets/
-│   ├── css/
-│   │   └── style.css      # スタイルシート
-│   ├── js/
-│   │   └── main.js        # JavaScriptスクリプト
-│   └── img/               # 画像ディレクトリ
-└── README.md              # このファイル
-```
+## 変更を試す
 
-## ページ構成
+このリポジトリのルートが GitHub Pages の配信元です。HTML、CSS、JavaScriptのみで配信し、通常の閲覧時にサーバー上でプログラムを実行する仕組みはありません。サイトのビルドや外部検索サービスも不要です。
 
-### トップページ（index.html）
-- プロジェクトの概要とハイロー
-- 主な特徴紹介
-- クイックスタート
-- システム要件
-- プロジェクト統計
-- コミュニティ情報
+~~~sh
+# リポジトリのルートから
+python3 -m http.server 8000 --bind 127.0.0.1
+~~~
 
-### 始めるガイド（pages/guide.html）
-- インストール方法
-- 初めてのプログラム
-- 基本概念（変数、データ型、演算）
-- 制御構造（条件分岐、ループ）
-- 関数の定義と使用
-- 配列とリスト内包表記
-- クラスとオブジェクト
+[ローカルプレビュー](http://127.0.0.1:8000/) を開きます。本番は /hajimu-document/ のサブパスなので、内部リンクや画像は原則相対パスで指定します。ファイルをブラウザで直接開くよりも、HTTPサーバーで確認してください。
 
-### リファレンスマニュアル（pages/reference.html）
-- 基本構文
-- データ型
-- 演算子（算術、比較、論理）
-- 制御構造
-- 関数
-- 配列とリスト内包表記
-- 文字列操作
-- 辞書（ハッシュ）
-- クラス
-- 組み込み関数
+## 構成
 
-### コード例（pages/examples.html）
-- Hello World
-- 計算例
-- FizzBuzz
-- 配列操作
-- 関数定義
-- クラス実装
-- 辞書操作
-- 文字列処理
-- 高階関数とラムダ式
-- その他の実用的な例
+| ファイル | 内容 |
+|---|---|
+| index.html | 全体案内 |
+| pages/guide.html | インストール、最初のプログラム、入門 |
+| pages/reference.html | 言語仕様・組み込み機能 |
+| pages/packages.html | 公式パッケージ一覧・利用例 |
+| pages/examples.html | 実践作品、コード例 |
+| pages/gui.html | GUIパッケージ |
+| pages/plugins.html | 拡張プラグイン・パッケージ開発 |
+| pages/faq.html / pages/contributing.html | FAQ・貢献 |
+| assets/css/style.css | 共通のレイアウト、テーマ、幅に応じた表示 |
+| assets/js/main.js | 操作、コード表示・コピー、検索等 |
+| tools/build-search-index.py / assets/js/search-index.js | HTMLの検索データを生成して同梱 |
+| robots.txt / sitemap.xml / 404.html | 公開URL・検索エンジンへの案内・リンク切れ時の入口 |
+| tests/ | リンク、公開メタデータ、ブラウザ、実行例の回帰検査 |
 
-## 技術構成
+## ドキュメントを編集する
 
-### フロントエンド
-- **HTML5**: 構造定義
-- **CSS3**: スタイリングとレスポンシブデザイン
-- **Vanilla JavaScript**: インタラクション（ハンバーガーメニュー、スクロール機能など）
+1. 変更対象のHTMLを修正する。説明とコードが、対象リリース・対応するパッケージの仕様と一致するか確認する。
+2. 既存のページパスと公開されている見出しのIDは維持する。見出しを改名するときも、旧URLから移動できるようにする。
+3. 日本語と英語の説明がある場合は両方を更新する。検索に必要な語、コードと説明の区別、対応OSや版、例外条件を明記する。
+4. 新しいページを公開する場合は共通ナビ、関連ページ、タイトル、description、canonical、OG、サイトマップを追加する。
+5. 検索データを再生成し、差分を確認する。公開URLと検索結果のリンクが一致することを確認する。
 
-### 特徴
-- レスポンシブデザイン（モバイル対応）
-- 暗いモード対応（CSSカスタムプロパティ使用）
-- スムーズスクロール
-- ページトランジション効果
-- アクセシビリティ対応
+~~~sh
+python3 -B tools/build-search-index.py
+python3 -B tests/check_site.py --write-sitemap
+python3 -B tests/check_site.py
+git diff -- assets/js/search-index.js sitemap.xml
+~~~
 
-## セットアップ
+検索データ・サイトマップはHTMLから決定的に生成します。検索データを手作業で書き換えたり、検証していないURL・更新日時を加えたりしないでください。旧公開URLとアンカーは tests/legacy-routes.json を基準に回帰チェックします。
 
-### ローカルでの実行
-1. `index.html`をブラウザで開く
-2. または、ローカルウェブサーバーで実行：
+## 公開前の検証
 
-```bash
-# Python 3
-python -m http.server 8000
+依存は検証用のみです。サイト本体は依存ライブラリの実行時ダウンロードを必要としません。
 
-# Python 2
-python -m SimpleHTTPServer 8000
+~~~sh
+python3 -m venv /tmp/hajimu-doc-test
+source /tmp/hajimu-doc-test/bin/activate
+python -m pip install -r tests/requirements.txt
 
-# Node.js (http-server)
-npx http-server
-```
+# Java 21を使用。従来のHTML検査と、現代のCSSに対応した同じ公式Nu系検証器を併用。
+html5validator --root .
+npm install --prefix /tmp/hajimu-vnu --ignore-scripts --no-audit --no-fund vnu-jar@26.12.22
+java -jar /tmp/hajimu-vnu/node_modules/vnu-jar/build/dist/vnu.jar --errors-only --also-check-css index.html 404.html pages assets/css
+python -B tests/check_site.py
 
-その後、`http://localhost:8000`にアクセス
+# Chromiumの実ブラウザ検証。システムにChromeがある場合は既存の実行ファイルでも可。
+python -m playwright install chromium
+python -B tests/check_browser.py --screenshots /tmp/hajimu-doc-qa --metrics-json /tmp/hajimu-doc-metrics.json
+~~~
 
-### デプロイ
+macOSにChromeがある場合は自動検出するので、Chromiumを追加取得する必要はありません。Linux等で別のChromeを使う場合は --executable /path/to/chrome で指定できます。QA画像・ログはリポジトリ外に保存してください。
 
-このサイトは完全にスタティックなHTMLで構成されているため、以下のホスティングサービスに簡単にデプロイできます：
+必要に応じて、WCAG 2.0/2.1 AAの自動検査を追加できます。
 
-- **GitHub Pages**
-  ```bash
-  git clone https://github.com/ReoShiozawa/hajimu-document.git
-  cd jp-document
-  # 設定後、pushで自動デプロイ
-  ```
+~~~sh
+npm install --prefix /tmp/hajimu-a11y --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+python -B tests/check_browser.py --axe /tmp/hajimu-a11y/node_modules/axe-core/axe.min.js
+~~~
 
-- **Netlify**
-  - GitHub連携でワンクリックデプロイ
+ブラウザQAでは公開サブパスとローカルroot、デスクトップ、スマホ幅、言語切替、ダークテーマ、JavaScript無効時の表示、旧アンカー、キーボード操作、コピー、検索、横スクロール、エラー画面を確認します。自動検査はアクセシビリティの完全な保証ではありません。実機のSafari、Firefox、読み上げ、キーボードだけの長時間利用も必要に応じて手動確認してください。
 
-- **Vercel**
-  - GitHub連携対応
+外部リンクの確認は明示して行います。接続先側の制約や混雑による失敗は、404によるリンク切れと区別してください。
 
-- **AWS S3 + CloudFront**
-  - 高速CDN配信
+~~~sh
+python -B tests/check_external.py --json /tmp/hajimu-external-links.json
+~~~
 
-## カスタマイズ
+data-hajimu-example で実行を明示した、信頼できるコード例は実際のはじむ v1.5.2 で確認できます。例は個別の一時フォルダーで実行されますが、OSのサンドボックスではありません。閲覧者から投稿された任意コードやネット処理の例をこのテストに追加しないでください。
 
-### カラースキーム変更
-`assets/css/style.css`のCSSカスタムプロパティを編集：
+~~~sh
+python -B tests/check_examples.py --hajimu-bin /path/to/hajimu
+~~~
 
-```css
-:root {
-    --primary-color: #2c3e50;
-    --secondary-color: #e74c3c;
-    --accent-color: #3498db;
-    /* ... */
-}
-```
+GitHub ActionsのCIはHTML/CSS、内部リンク、旧アンカー・公開メタデータ、検索データの再生成差分、Chromium操作、WCAG自動検査を検証します。既存の秘密情報スキャンも維持しています。公開サイトを直接書き換えるテストはありません。
 
-### 新しいページ追加
-1. `pages/`に新しいHTMLファイルを作成
-2. 基本的なテンプレートをコピー
-3. ナビゲーションリンクを更新
+## 配信
 
-## ブラウザサポート
+既存の GitHub Pages のルート配信設定と公開URLを維持します。新規ホスティングへの移行やドメイン変更はこの検証手順には含まれていません。公開時はCIの成功を確認し、公開後に主要ページと旧アンカーを実際のURLで確認してください。
 
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
+## ライセンスと改善提案
 
-## ライセンス
+従来の本リポジトリの方針では、本体と同じライセンスの下でドキュメントを公開しています。[はじむ本体の LICENSE](https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE) を参照してください。
 
-このドキュメントサイトははじむプロジェクトと同じライセンスの下で公開されています。
-
-## 貢献
-
-このサイトの改善に協力していただけます。以下の方法で貢献できます：
-
-1. **バグ報告**: GitHub Issuesで報告
-2. **改善提案**: GitHub Discussions で提案
-3. **プルリクエスト**: 直接改善をサブミット
-
-## コンタクト
-
-- **プロジェクト**: https://github.com/ReoShiozawa/hajimu
-- **ドキュメント**: https://github.com/ReoShiozawa/hajimu-document
-
----
-
-*最終更新: 2026年2月*
+- 言語や処理系の不具合：[本体 Issues](https://github.com/ReoShiozawa/hajimu/issues)
+- 文書の訂正・リンク切れ：[ドキュメント Issues](https://github.com/ReoShiozawa/hajimu-document/issues)

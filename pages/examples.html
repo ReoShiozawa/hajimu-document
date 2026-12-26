@@ -3,129 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>コード例 - はじむ</title>
+    <title>コード例・実践作品集 - はじむ</title>
+    <meta name="description" content="はじむの実行できる基本コード例、公式パッケージの実例、文化祭の採算帳・棚番・振り子実験室の教材。">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/examples/docs.css">
     <noscript>
         <style>body { opacity: 1 !important; }</style>
     </noscript>
+    <link rel="canonical" href="https://reoshiozawa.github.io/hajimu-document/pages/examples.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="はじむ公式ドキュメント">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/examples.html">
+    <meta property="og:title" content="コード例・実践作品集 - はじむ">
+    <meta property="og:description" content="はじむの実行できる基本コード例、公式パッケージの実例、文化祭の採算帳・棚番・振り子実験室の教材。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="コード例・実践作品集 - はじむ">
+    <meta name="twitter:description" content="はじむの実行できる基本コード例、公式パッケージの実例、文化祭の採算帳・棚番・振り子実験室の教材。">
 </head>
 <body class="page-loading">
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header>
         <div class="header-content">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">始</span>
-                <span>はじむ</span>
-            </a>
-            <button class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav>
+            <a href="../index.html" class="logo"><span class="logo-icon" aria-hidden="true">始</span><span>はじむ</span></a>
+            <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+            <nav id="site-navigation" aria-label="メインナビゲーション">
                 <a href="../index.html" data-i18n="nav.home">ホーム</a>
                 <a href="guide.html" data-i18n="nav.guide">始める</a>
                 <a href="reference.html" data-i18n="nav.reference">リファレンス</a>
-                <a href="examples.html" class="active" data-i18n="nav.examples">例</a>
-                <a href="gui.html">GUI</a>
                 <a href="packages.html" data-i18n="nav.packages">パッケージ</a>
+                <a href="examples.html" class="active" aria-current="page" data-i18n="nav.examples">作例</a>
+                <a href="gui.html">GUI</a>
                 <a href="plugins.html" data-i18n="nav.plugins">プラグイン開発</a>
                 <a href="faq.html" data-i18n="nav.faq">FAQ</a>
                 <a href="contributing.html" data-i18n="nav.contribute">貢献</a>
-                <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a>
-                <button id="lang-toggle" class="lang-toggle" data-i18n="lang.toggle">🇺🇸 English</button>
+                <a href="https://github.com/ReoShiozawa/hajimu">GitHub</a>
+                <button id="lang-toggle" class="lang-toggle" type="button" data-i18n="lang.toggle">English</button>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <div class="page-section">
-            <h2 data-i18n="examples.title">コード例</h2>
-            
-            <!-- 基本 -->
-            <section>
-                <h3>Hello World</h3>
-                <div class="code-example">
-<pre>表示("こんにちは、世界！")</pre>
-                </div>
-            </section>
+<h1 data-i18n="examples.title">コード例</h1>
+<p>はじむ v1.5.2 で実行できる文法の例と、公式パッケージを使った実践例を集めました。各コードは独立して動かせます。まずは小さく試し、入力や計算を変えて結果を確認してください。</p>
+<p class="doc-links"><a href="#real-projects">実践作品集</a><a href="#basics">基本文法</a><a href="#package-examples">パッケージの実例</a><a href="#package-sources">その他の公式サンプル</a></p>
 
-            <!-- 計算 -->
-            <section>
-                <h3>計算</h3>
-                <div class="code-example">
-<pre>// 四則演算
-変数 a = 10
-変数 b = 3
 
-表示(a + b)  // → 13
-表示(a - b)  // → 7
-表示(a * b)  // → 30
-表示(a / b)  // → 3
-表示(a ^ 2)  // → 100
+<section id="real-projects">
+<h2>実践作品集</h2>
+<p>公開されている教材には、実行コード、架空・合成サンプル、読み方、演習、テストが含まれます。単なる画面見本ではなく、自分で実行して改造できる作品です。</p>
+<a href="https://github.com/ReoShiozawa/hajimu_sample/tree/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86">はじむ実践作品集のソース・教材（GitHub）</a><h3 id="festival">文化祭の採算帳 Pro</h3>
+<p>販売明細をCSVから取り込み、売上・原価・粗利・予算との差を店舗、商品、営業日ごとに比較します。<code>hajimu_dataframe</code>、<code>hajimu_plot</code>、<code>jp_cel</code>を組み合わせ、Excelの7シート・SVGの推移グラフ・オフラインHTMLを生成します。</p>
+<figure class="example-figure">
+<img src="../assets/examples/sales.webp" width="1200" height="925" loading="lazy" decoding="async" alt="文化祭の売上326,070円、粗利196,080円、営業利益125,080円と推移・店舗別目標比較を表示するダッシュボード">
+<figcaption>合成売上データで生成した実画面 · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/docs/sales.png">公開元の画像</a></figcaption>
+</figure>
+<ul><li>学習：入力検証、配列・辞書、分類合計、損益分岐点、帳票と可視化の分離。</li>
+<li>同梱例：3店舗・7商品・3営業日、売上326,070円、原価129,990円、粗利196,080円、営業利益125,080円。</li>
+<li>演習：レモネードの数量を70から71に変え、粗利が160円増えることを予測して確かめる。</li>
+</ul>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/data-analysis/README.md">実行手順・演習</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/data-analysis/report.jp">はじむの集計コード</a><a href="https://github.com/ReoShiozawa/hajimu_sample/tree/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/data-analysis/tests">テスト</a></p>
+<h3 id="inventory">棚番 Pro</h3>
+<p><code>hajimu_gui</code>と<code>hajimu_sqlite</code>による備品管理アプリ。品目、数量、補充基準、入出庫と履歴を管理し、CSV出力、SQLiteバックアップ・別台帳への復元も学べます。</p>
+<figure class="example-figure">
+<img src="../assets/examples/inventory.webp" width="1200" height="872" loading="lazy" decoding="async" alt="棚番 Proの在庫一覧、品名・分類・要補充の絞り込みと在庫数量を表示した画面">
+<figcaption>棚番 Proの練習用台帳 · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/docs/inventory.png">公開元の画像</a></figcaption>
+</figure>
+<ul><li>学習：GUIの状態、DBのトランザクション、パラメータバインド、残高と変更履歴の整合性。</li>
+<li>同梱の練習台帳：6品・9件の記録。白テープ2個に6個を入庫すると8個になり、履歴に2→8と記録される。</li>
+<li>残数を超える出庫は拒否します。アプリはローカル単一利用向けで、多人数の認証・改ざん不能な監査・同期は備えません。</li>
+</ul>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/README.md">実行手順・演習</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/app.jp">画面処理</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/%E5%8F%B0%E5%B8%B3.jp">台帳処理</a><a href="gui.html">GUI開発ガイド</a></p>
+<h3 id="pendulum">振り子実験室</h3>
+<p><code>hajimu_python</code>でPythonの統計処理を呼び出す科学教材。周期の計算とデータの扱いを学び、訓練と評価の長さを分けて4モデルの予測誤差を比較し、CSV・JSON・図・単独HTMLを生成します。</p>
+<figure class="example-figure">
+<img src="../assets/examples/science.webp" width="1152" height="1200" loading="lazy" decoding="async" alt="合成振り子データの周期、重力推定、モデル別評価誤差、図表を表示する実験レポート">
+<figcaption>合成測定例のレポート · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/docs/science.png">公開元の画像</a></figcaption>
+</figure>
+<ul><li>学習：小振幅の単振り子、回帰、予測残差、反復測定のばらつき、不確かさ。</li>
+<li>合成例：訓練24試行（8長さ）、評価12試行（4長さ）。切片自由モデルの評価MAEは約0.004062秒、原点拘束モデルから推定したgは約9.80730 m/s²。</li>
+<li>上記は設定g=9.81 m/s²の合成データの結果であり、実測精度の保証ではありません。実データを入力すると結果は変わります。</li>
+</ul>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/python-science/README.md">実行手順・演習</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/python-science/pendulum.jp">はじむの解析コード</a><a href="https://github.com/ReoShiozawa/hajimu_sample/tree/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/python-science/tests">テスト</a></p>
+<h3 id="run-projects">作品を動かす</h3>
+<p>はじむ v1.5.2以上と共通ランチャー用Python 3.10以上を用意します。各作品のREADMEで、対応OS・ランタイム・固定版パッケージの準備を確認してください。</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">git clone https://github.com/ReoShiozawa/hajimu_sample.git
+cd &quot;hajimu_sample/14_実践作品集&quot;
+python3 launch.py doctor</code></pre></div>
+<p>依存準備（それぞれの作品の公式説明に従います）：</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">(cd data-analysis &amp;&amp; python3 prepare.py)
+(cd desktop-inventory &amp;&amp; ./run.sh --prepare-plugins)
+(cd python-science &amp;&amp; python3 runtime.py)</code></pre></div>
+<p>macOSのターミナル例。準備後に共通ランチャーから起動できます。</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">python3 launch.py sales --open
+python3 launch.py inventory --demo
+python3 launch.py science --open</code></pre></div>
+<p>通常の実行に外部通信は不要です。売上・測定データは作品の外に保存し、公開リポジトリに入れないでください。教材はApple Silicon Mac中心の検証であり、Windows/Linux実機や長期業務運用を保証するものではありません。</p>
+<p>詳しい準備と改造手順は各README、全体は<a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/docs/%E5%AD%A6%E7%BF%92%E3%82%AC%E3%82%A4%E3%83%89.md">学習ガイド</a>、確認済みの範囲は<a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/%E6%A4%9C%E8%A8%BC%E7%B5%90%E6%9E%9C.md">検証結果</a>を参照してください。</p>
+</section>
 
-// 三角形の面積
+<section id="basics"><h2>基本文法</h2>
+<p>新規のフォルダーに <code>main.jp</code> を保存して実行します。</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">hajimu main.jp</code></pre></div>
+<p>コマンド名が <code>nihongo</code> の環境では読み替えてください。以下はすべて v1.5.2（macOS arm64）で実行し、表示結果を確認しています。</p>
+
+<h3 id="hello">Hello World</h3>
+<p>画面に文字を表示する最小のプログラム。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="hello" data-example-output="こんにちは、世界！"><code class="language-hajimu">表示(&quot;こんにちは、世界！&quot;)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">こんにちは、世界！</code></pre></div>
+</details>
+
+<h3 id="calculations">計算</h3>
+<p>四則演算、余り、べき乗。数値は文字列化して他の文字と結合できます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="calculations" data-example-output="14&#10;6&#10;40&#10;2.5&#10;2&#10;100&#10;面積: 20"><code class="language-hajimu">変数 a = 10
+変数 b = 4
+表示(a + b)
+表示(a - b)
+表示(a * b)
+表示(a / b)
+表示(a % b)
+表示(a ** 2)
+
 変数 底辺 = 8
 変数 高さ = 5
-変数 面積 = 底辺 * 高さ / 2
-表示("面積: " + 文字列化(面積))</pre>
-                </div>
-            </section>
+表示(&quot;面積: &quot; + 文字列化(底辺 * 高さ / 2))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">14
+6
+40
+2.5
+2
+100
+面積: 20</code></pre></div>
+</details>
 
-            <!-- FizzBuzz -->
-            <section>
-                <h3>FizzBuzz</h3>
-                <div class="code-example">
-<pre>繰り返す i から 1 まで 100:
+<h3 id="fizzbuzz">FizzBuzz</h3>
+<p>範囲の両端を含む繰り返し。15の倍数を先に判定するのがポイントです。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="fizzbuzz" data-example-output="1&#10;2&#10;Fizz&#10;4&#10;Buzz&#10;Fizz&#10;7&#10;8&#10;Fizz&#10;Buzz&#10;11&#10;Fizz&#10;13&#10;14&#10;FizzBuzz"><code class="language-hajimu">繰り返す i から 1 を 15:
     もし i % 15 == 0 なら
-        表示("FizzBuzz")
+        表示(&quot;FizzBuzz&quot;)
     それ以外 もし i % 3 == 0 なら
-        表示("Fizz")
+        表示(&quot;Fizz&quot;)
     それ以外 もし i % 5 == 0 なら
-        表示("Buzz")
+        表示(&quot;Buzz&quot;)
     それ以外
         表示(i)
     終わり
-終わり</pre>
-                </div>
-            </section>
+終わり</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz</code></pre></div>
+</details>
 
-            <!-- 配列操作 -->
-            <section>
-                <h3>配列操作</h3>
-                <div class="code-example">
-<pre>// 配列の作成
-変数 配列 = [1, 2, 3, 4, 5]
+<h3 id="arrays">配列と繰り返し</h3>
+<p>内包表記で変換し、条件に合う要素を取り出す。添字は0から始まります。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="arrays" data-example-output="1&#10;[1, 4, 9, 16, 25]&#10;[2, 4]&#10;15"><code class="language-hajimu">変数 点数一覧 = [1, 2, 3, 4, 5]
+表示(点数一覧[0])
+変数 二乗 = [n * n を n から 点数一覧]
+表示(二乗)
+変数 偶数 = [n を n から 点数一覧 もし n % 2 == 0]
+表示(偶数)
 
-// 配列の変換（リスト内包表記）
-変数 二乗 = [n * n を n から 配列]
-表示(二乗)  // → [1, 4, 9, 16, 25]
-
-// フィルタリング
-変数 偶数 = [n を n から 配列 もし n % 2 == 0]
-表示(偶数)  // → [2, 4]
-
-// ソート
-変数 ソート済み = ソート([5, 2, 8, 1, 9])
-表示(ソート済み)  // → [1, 2, 5, 8, 9]
-
-// 逆順
-変数 逆 = 逆順([1, 2, 3, 4, 5])
-表示(逆)  // → [5, 4, 3, 2, 1]
-
-// 合計
-変数 合計 = 0
-各 n を 配列 の中:
-    合計 = 合計 + n
+変数 合計値 = 0
+各 n を 点数一覧 の中:
+    合計値 = 合計値 + n
 終わり
-表示(合計)  // → 15</pre>
-                </div>
-            </section>
+表示(合計値)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">1
+[1, 4, 9, 16, 25]
+[2, 4]
+15</code></pre></div>
+</details>
 
-            <!-- 関数 -->
-            <section>
-                <h3>関数の定義と利用</h3>
-                <div class="code-example">
-<pre>// フィボナッチ数列
+<h3 id="functions">関数</h3>
+<p>入力を受け取り値を返す関数。再帰では終了条件を必ず置きます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="functions" data-example-output="20&#10;55"><code class="language-hajimu">関数 面積(底辺, 高さ):
+    戻す 底辺 * 高さ / 2
+終わり
+
 関数 フィボナッチ(n):
     もし n &lt;= 1 なら
         戻す n
@@ -133,507 +202,444 @@
     戻す フィボナッチ(n - 1) + フィボナッチ(n - 2)
 終わり
 
-表示(フィボナッチ(10))  // → 55
+表示(面積(8, 5))
+表示(フィボナッチ(10))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">20
+55</code></pre></div>
+</details>
 
-// 階乗
-関数 階乗(n):
-    もし n &lt;= 1 なら
-        戻す 1
-    終わり
-    戻す n * 階乗(n - 1)
-終わり
-
-表示(階乗(5))  // → 120
-
-// 素数判定
-関数 素数判定(n):
-    もし n &lt; 2 なら
-        戻す 偽
-    終わり
-    繰り返す i から 2 まで 整数根(n) + 1:
-        もし n % i == 0 なら
-            戻す 偽
-        終わり
-    終わり
-    戻す 真
-終わり
-
-表示(素数判定(17))  // → 真</pre>
-                </div>
-            </section>
-
-            <!-- クラス -->
-            <section>
-                <h3>クラスとオブジェクト</h3>
-                <div class="code-example">
-<pre>クラス 銀行口座:
-    関数 初期化(名義, 初期残高):
-        自分.名義 = 名義
-        自分.残高 = 初期残高
-    終わり
-    
-    関数 入金(額):
-        自分.残高 = 自分.残高 + 額
-        表示(自分.名義 + "に" + 文字列化(額) + "円入金されました")
-    終わり
-    
-    関数 出金(額):
-        もし 自分.残高 >= 額 なら
-            自分.残高 = 自分.残高 - 額
-            表示(自分.名義 + "から" + 文字列化(額) + "円出金されました")
-        それ以外
-            表示("残高不足です")
-        終わり
-    終わり
-    
-    関数 残高表示():
-        表示(自分.名義 + "の残高: " + 文字列化(自分.残高) + "円")
-    終わり
-終わり
-
-// 使用例
-変数 太郎口座 = 新規 銀行口座("太郎", 100000)
-太郎口座.残高表示()  // 太郎の残高: 100000円
-太郎口座.入金(50000)  // 太郎に50000円入金されました
-太郎口座.出金(30000)  // 太郎から30000円出金されました
-太郎口座.残高表示()  // 太郎の残高: 120000円</pre>
-                </div>
-            </section>
-
-            <!-- 辞書 -->
-            <section>
-                <h3>辞書操作</h3>
-                <div class="code-example">
-<pre>// ユーザー情報
-変数 ユーザー = {
-    "名前": "田中太郎",
-    "年齢": 30,
-    "職業": "エンジニア",
-    "地域": "東京"
-}
-
-// アクセス
-表示(ユーザー["名前"])   // → 田中太郎
-表示(ユーザー["年齢"])   // → 30
-
-// キーと値の列挙
-各 キー を キー(ユーザー) の中:
-    表示(キー + ": " + 文字列化(ユーザー[キー]))
-終わり
-
-// 複数ユーザー
-変数 ユーザーリスト = [
-    {"名前": "田中", "年齢": 30},
-    {"名前": "佐藤", "年齢": 25},
-    {"名前": "鈴木", "年齢": 35}
-]
-
-各 u を ユーザーリスト の中:
-    表示(u["名前"] + ": " + 文字列化(u["年齢"]) + "歳")
-終わり</pre>
-                </div>
-            </section>
-
-            <!-- 文字列操作 -->
-            <section>
-                <h3>文字列操作</h3>
-                <div class="code-example">
-<pre>// 基本操作
-変数 文字列 = "プログラミング"
-
-表示(長さ(文字列))  // → 7
-表示(部分文字列(文字列, 0, 4))  // → プログラ
-表示(大文字("hello"))  // → HELLO
-表示(小文字("HELLO"))  // → hello
-
-// 分割と結合
-変数 文 = "りんご,みかん,ぶどう"
-変数 果物 = 分割(文, ",")
-表示(果物)  // → ["りんご", "みかん", "ぶどう"]
-
-変数 結合済み = 結合(["a", "b", "c"], "-")
-表示(結合済み)  // → a-b-c
-
-// 置換
-変数 元の文字列 = "こんにちは、世界"
-変数 新しい文字列 = 置換(元の文字列, "世界", "宇宙")
-表示(新しい文字列)  // → こんにちは、宇宙
-
-// 検索
-表示(始まる("Hello World", "Hello"))  // → 真
-表示(終わる("Hello World", "World"))  // → 真</pre>
-                </div>
-            </section>
-
-            <!-- 入出力 -->
-            <section>
-                <h3>ユーザー入力</h3>
-                <div class="code-example">
-<pre>表示("あなたの名前は？")
-変数 名前 = 入力()
-表示("あなたの年齢は？")
-変数 年齢 = 入力()
-
-表示(名前 + "さんは" + 年齢 + "歳ですね")
-
-// 数値に変換
-表示("2つの数字を入力してください")
-表示("1番目: ")
-変数 a = 数値化(入力())
-表示("2番目: ")
-変数 b = 数値化(入力())
-表示("合計: " + 文字列化(a + b))</pre>
-                </div>
-            </section>
-
-            <!-- 高階関数 -->
-            <section>
-                <h3>高階関数とラムダ式</h3>
-                <div class="code-example">
-<pre>// 配列の変換
-変数 配列 = [1, 2, 3, 4, 5]
-変数 二乗 = 変換(配列, 関数(n): 戻す n * n 終わり)
-表示(二乗)  // → [1, 4, 9, 16, 25]
-
-// フィルタリング
-変数 偶数 = 抽出(配列, 関数(n): 戻す n % 2 == 0 終わり)
-表示(偶数)  // → [2, 4]
-
-// 合計計算
-変数 合計 = 折り畳み(配列, 0, 関数(acc, n): 戻す acc + n 終わり)
-表示(合計)  // → 15
-
-// 条件チェック
-表示(全て(配列, 関数(n): 戻す n > 0 終わり))  // → 真
-表示(一つでも(配列, 関数(n): 戻す n > 10 終わり))  // → 偽</pre>
-                </div>
-            </section>
-
-            <!-- その他 -->
-            <section>
-                <h3>その他の便利な例</h3>
-                
-                <h4>パスワード検証</h4>
-                <div class="code-example">
-<pre>関数 パスワード検証(パスワード):
-    変数 長さ_OK = 長さ(パスワード) >= 8
-    変数 大文字_OK = 偽
-    変数 数字_OK = 偽
-    
-    各 c を パスワード の中:
-        もし 文字コード(c) >= 65 かつ 文字コード(c) &lt;= 90 なら
-            大文字_OK = 真
-        終わり
-    終わり
-    
-    各 c を パスワード の中:
-        もし 文字コード(c) >= 48 かつ 文字コード(c) &lt;= 57 なら
-            数字_OK = 真
-        終わり
-    終わり
-    
-    戻す 長さ_OK かつ 大文字_OK かつ 数字_OK
-終わり
-
-もし パスワード検証("Abc12345") なら
-    表示("強力なパスワードです")
-それ以外
-    表示("弱いパスワードです")
-終わり</pre>
-                </div>
-
-                <h4>温度変換</h4>
-                <div class="code-example">
-<pre>関数 摂氏から華氏(摂氏):
-    戻す 摂氏 * 9 / 5 + 32
-終わり
-
-関数 華氏から摂氏(華氏):
-    戻す (華氏 - 32) * 5 / 9
-終わり
-
-表示(摂氏から華氏(0))    // → 32
-表示(摂氏から華氏(100))  // → 212
-表示(華氏から摂氏(32))   // → 0</pre>
-                </div>
-            </section>
-
-            <!-- さらに学ぶ -->
-            <section style="background-color: var(--light-bg); padding: 2rem; border-radius: 5px; margin-top: 2rem;">
-                <h3>さらに学ぶ</h3>
-                <ul>
-                    <li><a href="reference.html">完全なリファレンスマニュアル</a></li>
-                    <li><a href="guide.html">始めるガイド</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/tree/main/examples" target="_blank">GitHubのサンプルコード</a></li>
-                </ul>
-            </section>
-
-            <!-- 実践プロジェクト例 -->
-            <section id="real-projects">
-                <h2>🚀 実践プロジェクト例</h2>
-                <p>はじむは教育用だけでなく、実際のプロジェクトでも活用できます。以下は実用的なユースケースです。</p>
-                
-                <h3>Webスクレイピング</h3>
-                <div class="code-example">
-<pre>// ニュースサイトから記事タイトルを取得
-非同期 関数 ニュース取得(URL):
-    試す
-        変数 応答 = 待つ HTTP取得(URL)
-        変数 HTML = 応答.本文
-        
-        // 簡易的なHTMLパージング
-        変数 タイトル一覧 = []
-        変数 行一覧 = 分割(HTML, "\n")
-        
-        各 行 を 行一覧 から
-            もし "&lt;h2&gt;" が含まれる 行 なら
-                変数 開始 = 検索(行, "&lt;h2&gt;") + 4
-                変数 終了 = 検索(行, "&lt;/h2&gt;")
-                もし 終了 &gt; 開始 なら
-                    変数 タイトル = 部分文字列(行, 開始, 終了 - 開始)
-                    追加(タイトル一覧, タイトル)
-                終わり
-            終わり
-        終わり
-        
-        戻す タイトル一覧
-    捕捉 エラー:
-        表示("エラー:", エラー)
-        戻す []
-    終わり
-終わり</pre>
-                </div>
-
-                <h3>データ分析ツール</h3>
-                <div class="code-example">
-<pre>// CSVファイルを読み込んで統計情報を表示
-関数 CSV読み込み(ファイル名):
-    変数 内容 = ファイル読込(ファイル名)
-    変数 行一覧 = 分割(内容, "\n")
-    変数 データ = []
-    
-    各 行 を 行一覧 から
-        もし 長さ(行) &gt; 0 なら
-            変数 値 = 分割(行, ",")
-            追加(データ, 値)
-        終わり
-    終わり
-    
-    戻す データ
-終わり
-
-関数 統計計算(数値配列):
-    変数 合計値 = 合計(数値配列)
-    変数 平均値 = 合計値 / 長さ(数値配列)
-    変数 最大値 = 最大(数値配列)
-    変数 最小値 = 最小(数値配列)
-    
-    戻す {
-        "合計": 合計値,
-        "平均": 平均値,
-        "最大": 最大値,
-        "最小": 最小値
-    }
-終わり
-
-// メイン処理
-変数 データ = CSV読み込み("sales_data.csv")
-変数 ヘッダー = データ[0]
-変数 数値データ = [小数化(行[1]) を 行 から 部分配列(データ, 1, 長さ(データ))]
-
-変数 統計 = 統計計算(数値データ)
-
-表示("売上データ分析")
-表示("================")
-表示("合計:", 統計["合計"])
-表示("平均:", 統計["平均"])
-表示("最大:", 統計["最大"])
-表示("最小:", 統計["最小"])</pre>
-                </div>
-
-                <h3>簡易APIサーバー（コンセプト）</h3>
-                <div class="code-example">
-<pre>// ユーザー情報を管理するREST API
-クラス ユーザーマネージャー:
+<h3 id="classes">型とオブジェクト</h3>
+<p>型・初期化・メソッドで状態と処理をまとめます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="classes" data-example-output="540"><code class="language-hajimu">型 買い物かご:
     初期化():
-        自分.ユーザー = {}
-        自分.次のID = 1
+        自分.合計額 = 0
     終わり
-    
-    ユーザー作成(自分, 名前, メール):
-        変数 ID = 自分.次のID
-        自分.ユーザー[ID] = {
-            "id": ID,
-            "名前": 名前,
-            "メール": メール
-        }
-        自分.次のID = 自分.次のID + 1
-        戻す 自分.ユーザー[ID]
+
+    関数 追加する(価格, 個数):
+        自分.合計額 = 自分.合計額 + 価格 * 個数
     終わり
-    
-    ユーザー取得(自分, ID):
-        もし ID が含まれる 自分.ユーザー なら
-            戻す 自分.ユーザー[ID]
-        終わり
-        戻す 空
-    終わり
-    
-    全ユーザー取得(自分):
-        戻す 値一覧(自分.ユーザー)
+
+    関数 合計取得():
+        戻す 自分.合計額
     終わり
 終わり
 
-// 使用例
-変数 マネージャー = 新しい ユーザーマネージャー()
+変数 かご = 新規 買い物かご()
+かご.追加する(120, 2)
+かご.追加する(300, 1)
+表示(かご.合計取得())</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">540</code></pre></div>
+</details>
 
-変数 user1 = マネージャー.ユーザー作成("太郎", "taro@example.com")
-変数 user2 = マネージャー.ユーザー作成("花子", "hanako@example.com")
-表示("作成:", user1, user2)
+<h3 id="dictionary">辞書の利用</h3>
+<p>文字列キーで情報を取り出します。実践作品の行データ・予算にも応用できます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="dictionary" data-example-output="りんご&#10;360&#10;600"><code class="language-hajimu">変数 商品 = {&quot;名前&quot;: &quot;りんご&quot;, &quot;単価&quot;: 120, &quot;数量&quot;: 3}
+表示(商品[&quot;名前&quot;])
+表示(商品[&quot;単価&quot;] * 商品[&quot;数量&quot;])
+商品[&quot;数量&quot;] = 5
+表示(商品[&quot;単価&quot;] * 商品[&quot;数量&quot;])</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">りんご
+360
+600</code></pre></div>
+</details>
 
-変数 全ユーザー = マネージャー.全ユーザー取得()
-表示("全ユーザー:", 全ユーザー)</pre>
-                </div>
+<h3 id="strings">文字列の加工</h3>
+<p>分割・結合や日本語の部分文字列を扱います。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="strings" data-example-output="7&#10;プログラ&#10;HELLO&#10;[りんご, みかん, ぶどう]&#10;a-b-c&#10;こんにちは、宇宙"><code class="language-hajimu">変数 文 = &quot;プログラミング&quot;
+表示(長さ(文))
+表示(部分文字列(文, 0, 4))
+表示(大文字(&quot;hello&quot;))
+変数 果物 = 分割(&quot;りんご,みかん,ぶどう&quot;, &quot;,&quot;)
+表示(果物)
+表示(結合([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;))
+表示(置換(&quot;こんにちは、世界&quot;, &quot;世界&quot;, &quot;宇宙&quot;))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">7
+プログラ
+HELLO
+[りんご, みかん, ぶどう]
+a-b-c
+こんにちは、宇宙</code></pre></div>
+</details>
 
-                <h3>ファイルバックアップツール</h3>
-                <div class="code-example">
-<pre>// 指定ディレクトリのファイルをバックアップ
-関数 バックアップ(ソース, 先):
-    表示("バックアップ開始:", ソース, "-&gt;", 先)
-    
-    変数 成功 = 0
-    変数 失敗 = 0
-    
-    試す
-        変数 ファイル = ["file1.txt", "file2.txt", "data.json"]
-        
-        各 ファイル名 を ファイル から
-            試す
-                変数 ソースパス = ソース + "/" + ファイル名
-                変数 先パス = 先 + "/" + ファイル名
-                
-                変数 内容 = ファイル読込(ソースパス)
-                ファイル書込(先パス, 内容)
-                
-                表示("  ✓", ファイル名, "をコピー")
-                成功 = 成功 + 1
-            捕捉 エラー:
-                表示("  ✗ エラー:", ファイル名, "-", エラー)
-                失敗 = 失敗 + 1
-            終わり
-        終わり
-        
-        表示("\nバックアップ完了")
-        表示("成功:", 成功, "件")
-        表示("失敗:", 失敗, "件")
-        
-        戻す {"成功": 成功, "失敗": 失敗}
-    捕捉 エラー:
-        表示("致命的エラー:", エラー)
-        戻す 空
+<h3 id="input">入力と数値の変換</h3>
+<p>入力は文字列なので数値計算の前に数値化します。下の出力例は12、8を順に入力した場合です。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="input" data-example-output="1番目の数字&#10;2番目の数字&#10;合計: 20" data-example-stdin="12&#10;8&#10;"><code class="language-hajimu">表示(&quot;1番目の数字&quot;)
+変数 a = 数値化(入力())
+表示(&quot;2番目の数字&quot;)
+変数 b = 数値化(入力())
+表示(&quot;合計: &quot; + 文字列化(a + b))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">1番目の数字
+2番目の数字
+合計: 20</code></pre></div>
+</details>
+
+<h3 id="assertions">テストで間違いを見つける</h3>
+<p>表明は条件が偽なら停止します。正常・境界の両方を用意する習慣をつけましょう。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="assertions" data-example-output="2件合格"><code class="language-hajimu">関数 送料(購入金額):
+    もし 購入金額 &gt;= 3000 なら
+        戻す 0
     終わり
+    戻す 500
 終わり
 
-// 実行
-変数 結果 = バックアップ("./documents", "./backup")</pre>
-                </div>
-            </section>
+表明(送料(2999) == 500, &quot;2999円の送料が違う&quot;)
+表明(送料(3000) == 0, &quot;3000円の送料が違う&quot;)
+表示(&quot;2件合格&quot;)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">2件合格</code></pre></div>
+</details>
 
-            <!-- GUI -->
-            <section>
-                <h3>GUI アプリケーション</h3>
-                <p><code>hajimu_gui</code> パッケージを使ったデスクトップアプリの例です。</p>
+<h3 id="higher-order">高階配列関数</h3>
+<p>関数を引数に渡すと、変換・抽出・集約の処理を共通化できます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="higher-order" data-example-output="[2, 4, 6, 8, 10]&#10;[2, 4]&#10;15"><code class="language-hajimu">変数 点数 = [1, 2, 3, 4, 5]
+変数 二倍 = 変換(点数, 関数(x):
+    戻す x * 2
+終わり)
+変数 偶数 = 抽出(点数, 関数(x):
+    戻す x % 2 == 0
+終わり)
+変数 合計値 = 集約(点数, 関数(acc, x):
+    戻す acc + x
+終わり, 0)
+表示(二倍)
+表示(偶数)
+表示(合計値)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">[2, 4, 6, 8, 10]
+[2, 4]
+15</code></pre></div>
+</details>
 
-                <h4>Hello World GUI</h4>
-                <div class="code-example">
-<pre>取り込む "hajimu_gui" として GUI
-
-変数 アプリ = GUI.アプリ作成("はじめてのGUI", 400, 300)
-
-GUI.描画ループ(アプリ, 関数():
-    GUI.ラベル("こんにちは、世界！")
-    もし GUI.ボタン("押してね") なら
-        GUI.通知("ボタンが押されました！")
+<h3 id="exceptions">例外を処理する</h3>
+<p>エラーを無視せず、処理を中断して理由を伝えます。最終ブロックは例外時も実行されます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu" data-hajimu-example="exceptions" data-example-output="計算できません: 全体が0です&#10;処理終了"><code class="language-hajimu">試行:
+    変数 全体 = 0
+    もし 全体 == 0 なら
+        投げる &quot;全体が0です&quot;
     終わり
-終わり)
+    表示(1 / 全体)
+捕獲 エラー:
+    表示(&quot;計算できません: &quot; + エラー)
+最終:
+    表示(&quot;処理終了&quot;)
+終わり</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">計算できません: 全体が0です
+処理終了</code></pre></div>
+</details>
 
-GUI.アプリ終了(アプリ)</pre>
-                </div>
+<p class="doc-links"><a href="reference.html">言語リファレンス</a><a href="guide.html">実行環境の準備</a><a href="https://github.com/ReoShiozawa/hajimu/tree/main/examples">本体リポジトリの公式コード例</a></p>
+</section>
 
-                <h4>カウンターアプリ</h4>
-                <div class="code-example">
-<pre>取り込む "hajimu_gui" として GUI
+<section id="package-examples">
+<h2>パッケージの実例</h2>
+<p>新しい作業フォルダーでパッケージ管理を初期化し、実行したい例に対応する登録名で追加します。公式配布の対象OS・CPU、必要な共有ライブラリは <code>pkg info</code> で確認できます。</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">hajimu pkg init
+hajimu pkg info hajimu_dataframe
+hajimu pkg add hajimu_dataframe
+hajimu pkg audit
+hajimu main.jp</code></pre></div>
+<p>他の例は <code>pkg add</code> の引数を各例に記したパッケージ名へ変更します。<code>hajimu.json</code> と <code>hajimu.lock</code> を一緒に管理し、他のPCでは <code>hajimu pkg install</code> で依存を再現してください。生成物を作る例は他の大切なファイルがない新規作業フォルダーで実行します。</p>
 
-変数 アプリ = GUI.アプリ作成("カウンター", 300, 200)
-変数 回数 = 0
+<h3 id="dataframe">表を分類して合計する</h3>
+<p><code>hajimu_dataframe</code> 0.3.1 · <code>hajimu pkg add hajimu_dataframe</code></p>
+<p>列番号は0始まり。各行の店名をキーに売上を合計します。入力CSVから読む場合はCSV読込が全セルを文字列で返す点に注意。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_dataframe&quot; として 集計
+変数 明細 = [[&quot;屋台&quot;, 1200], [&quot;飲料&quot;, 900], [&quot;屋台&quot;, 800]]
+変数 店舗別 = 集計.並替(集計.分類合計(明細, 0, 1), 1, 真)
+表明(集計.エラー() == &quot;&quot;, 集計.エラー())
+各 行 を 店舗別 の中:
+    表示(行[0] + &quot;: &quot; + 文字列化(行[1]))
+終わり</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">屋台: 2000
+飲料: 900</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/f0259d2fb40059fc505c1df947fdcc8561451025/README.md">公式パッケージの仕様・例</a></p>
 
-GUI.描画ループ(アプリ, 関数():
-    GUI.見出し("カウント: " + 回数)
-    GUI.横並び開始()
-        もし GUI.ボタン("+1") なら
-            回数 = 回数 + 1
-        終わり
-        もし GUI.ボタン("リセット") なら
-            回数 = 0
-        終わり
-    GUI.横並び終了()
-終わり)
+<h3 id="plot">グラフを出力する</h3>
+<p><code>hajimu_plot</code> 0.3.1 · <code>hajimu pkg add hajimu_plot</code></p>
+<p>複数系列をSVGとして出力します。生成したファイルをブラウザーで開いて確認します。PNG出力にはImageMagickとフォント等の依存が必要です。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_plot&quot; として 図
+変数 系列一覧 = [[&quot;売上&quot;, [1200, 1800, 1500]], [&quot;原価&quot;, [600, 900, 750]]]
+表明(図.複数系列(系列一覧, &quot;売上と原価&quot;, &quot;trends.svg&quot;), 図.エラー())
+表示(&quot;trends.svg を作成しました&quot;)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">trends.svg を作成しました</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/784065e9643abd745db81050e1046ab21837912a/README.md">公式パッケージの仕様・例</a></p>
 
-GUI.アプリ終了(アプリ)</pre>
-                </div>
+<h3 id="spreadsheet">Excel帳票を作る</h3>
+<p><code>jp_cel</code> 0.2.0 · <code>hajimu pkg add jp_cel</code></p>
+<p>空のブックにデータと書式を設定します。生成時にExcel本体は不要。異なるファイル名で再試行してください。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;jp_cel&quot; として 帳票
+変数 本 = 帳票.新規作成()
+変数 シート = 帳票.シート追加(本, &quot;売上&quot;)
+表明(帳票.範囲設定(シート, &quot;A1&quot;, [[&quot;商品&quot;, &quot;売上&quot;], [&quot;りんご&quot;, 1200], [&quot;みかん&quot;, 900]]), 帳票.最後のエラー())
+表明(帳票.範囲太字(シート, &quot;A1:B1&quot;, 真), 帳票.最後のエラー())
+表明(帳票.別名保存(本, &quot;report.xlsx&quot;), 帳票.最後のエラー())
+帳票.閉じる(本)
+表示(&quot;report.xlsx を作成しました&quot;)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">report.xlsx を作成しました</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_cel/blob/b72d48e72b920087d9cd6ade17a44a1cc498d743/README.md">公式パッケージの仕様・例</a></p>
 
-                <h4>フォーム入力</h4>
-                <div class="code-example">
-<pre>取り込む "hajimu_gui" として GUI
+<h3 id="sql">SQLiteで集計する</h3>
+<p><code>hajimu_sqlite</code> 0.3.1 · <code>hajimu pkg add hajimu_sqlite</code></p>
+<p>この例はメモリ内の一時DBで完結。値はSQLに連結せず、?のプレースホルダに渡します。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_sqlite&quot; として DB
+変数 接続 = DB[&quot;開く&quot;](&quot;:memory:&quot;)
+DB[&quot;実行&quot;](接続, &quot;CREATE TABLE sales (name TEXT, price INTEGER)&quot;, [])
+DB[&quot;一括実行&quot;](接続, &quot;INSERT INTO sales VALUES (?, ?)&quot;, [[&quot;茶&quot;, 120], [&quot;水&quot;, 90]])
+変数 結果 = DB[&quot;詳細実行&quot;](接続, &quot;SELECT sum(price) FROM sales&quot;, [])
+表示(結果[1][0][0])
+DB[&quot;閉じる&quot;](接続)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">210</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/5c81869d5acca2b2b34c32c66005cf38336bfe4e/README.md">公式パッケージの仕様・例</a></p>
 
-変数 アプリ = GUI.アプリ作成("フォーム", 500, 400)
-変数 名前 = ""
-変数 年齢 = 20
-変数 通知 = 真
+<h3 id="python">Pythonの標準ライブラリを呼ぶ</h3>
+<p><code>hajimu_python</code> 0.3.1 · <code>hajimu pkg add hajimu_python</code></p>
+<p>通常版CPython 3.10〜3.14と標準ライブラリが必要です。同一プロセスで実行されるため、信頼できるモジュールだけを呼び出してください。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_python&quot; として Py
+変数 根 = Py[&quot;呼出&quot;](&quot;math&quot;, &quot;sqrt&quot;, [81])
+表明(Py[&quot;エラー&quot;]() == &quot;&quot;, Py[&quot;エラー&quot;]())
+表示(根)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">9</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_python/blob/c49669a0fbf63197934481dedc31b220a3d009ff/README.md">公式パッケージの仕様・例</a></p>
 
-GUI.描画ループ(アプリ, 関数():
-    GUI.パネル開始("ユーザー情報")
-        名前 = GUI.テキスト入力("名前", 名前)
-        年齢 = GUI.数値入力("年齢", 年齢, 0, 120, 1)
-        通知 = GUI.チェックボックス("通知を受け取る", 通知)
-    GUI.パネル終了()
+<h3 id="ml">数値の関係を回帰で学ぶ</h3>
+<p><code>hajimu_ml</code> 0.2.0 · <code>hajimu pkg add hajimu_ml</code></p>
+<p>学習データから直線を求めて、まだ与えていないx=4の値を予測。実務では学習データと評価データを分けます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_ml&quot; として 学習
+変数 モデル = 学習[&quot;linear_fit&quot;]([1, 2, 3], [3, 5, 7])
+表示(学習[&quot;predict&quot;](モデル, 4))
+表示(学習[&quot;mae&quot;]([3, 5], [3, 6]))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">9
+0.5</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/5a068c0aad3aa7c462b8a79cb22ece8b1fdfc685/README.md">公式パッケージの仕様・例</a></p>
 
-    もし GUI.ボタン("送信") なら
-        GUI.メッセージダイアログ("確認",
-            名前 + "さん（" + 年齢 + "歳）を登録しました")
-    終わり
-終わり)
+<h3 id="testing">テストの結果を集計する</h3>
+<p><code>hajimu_test</code> 0.3.0 · <code>hajimu pkg add hajimu_test</code></p>
+<p>基本型や配列の一致・近似を検査できます。全合格を表明して失敗時に処理を止めます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_test&quot; として 検査
+検査[&quot;一致&quot;](&quot;足し算&quot;, 2 + 3, 5)
+検査[&quot;近似&quot;](&quot;面積&quot;, 7.5, 7.5, 0.0001)
+表示(検査[&quot;集計&quot;]())
+表明(検査[&quot;全合格&quot;](), &quot;テスト失敗&quot;)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">[2, 0, []]</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_test/blob/ab3957acf99ace0a4de4547e7699d4aac2cdc011/README.md">公式パッケージの仕様・例</a></p>
 
-GUI.アプリ終了(アプリ)</pre>
-                </div>
-                <p><a href="gui.html">→ GUI 開発の詳細を見る</a></p>
-            </section>
+<h3 id="zip">ファイルをZIPにまとめる</h3>
+<p><code>hajimu_zip</code> 0.3.0 · <code>hajimu pkg add hajimu_zip</code></p>
+<p>libarchiveが必要。ここでは合成テキストだけを作り、ZIPから読み戻します。出力先の既存ZIPは置換されるので新規フォルダーで実行します。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_zip&quot; として Zip
+表明(Zip[&quot;作成&quot;](&quot;sample.zip&quot;, &quot;memo.txt&quot;, &quot;練習用メモ&quot;), Zip[&quot;エラー&quot;]())
+表示(Zip[&quot;一覧&quot;](&quot;sample.zip&quot;))
+表示(Zip[&quot;読込&quot;](&quot;sample.zip&quot;, &quot;memo.txt&quot;))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">[memo.txt]
+練習用メモ</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/1d13c6c0b56bbd854b8b2211446c87632fd67b34/README.md">公式パッケージの仕様・例</a></p>
+
+<h3 id="physics">2Dゲームの物理を試す</h3>
+<p><code>engine_2d</code> 1.2.0 · <code>hajimu pkg add engine_2d</code></p>
+<p>画面を開かず、重力のある物体を短い時間刻みで進めます。描画はengine_renderなど、別のパッケージの責務です。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;engine_2d&quot; として 物理
+物理[&quot;物理初期化&quot;](0, 500)
+変数 ボディ = 物理[&quot;ボディ作成&quot;](1, 10, 10, 20, 20)
+物理[&quot;物理更新&quot;](0.01)
+表示(物理[&quot;ボディY取得&quot;](ボディ) &gt; 10)
+物理[&quot;物理終了&quot;]()</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">真</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_engine_2d/blob/46a55d31f650a6bc3fe158d1f96e23d3ee6ed289/src/plugin.c">登録APIのソース</a> ／ <a href="https://github.com/ReoShiozawa/hajimu_engine_2d/blob/46a55d31f650a6bc3fe158d1f96e23d3ee6ed289/examples/hello_2d.jp">公式ゲーム例（旧記法に注意）</a></p>
+
+<h3 id="gui-status">GUIの対応状況を調べる</h3>
+<p><code>hajimu_gui</code> 14.50.0 · <code>hajimu pkg add hajimu_gui</code></p>
+<p>GUIの登録APIを確認します。登録済みでも、すべてのOS・実操作で動作が検証済みという意味ではありません。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 状態 = GUI.API対応状態(&quot;ボタン&quot;)
+表示(状態[&quot;登録&quot;])
+表示(状態[&quot;最小引数&quot;])
+表示(状態[&quot;最大引数&quot;])
+表示(状態[&quot;状態&quot;])
+表示(長さ(GUI.API対応一覧()))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">真
+1
+2
+未検証
+1163</code></pre></div>
+</details>
+<p><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">公式パッケージの仕様・例</a></p>
+
+<h3 id="web-api">JSON APIを作る</h3>
+<p><code>hajimu_web</code> 5.4.1 · <code>hajimu pkg add hajimu_web</code></p>
+<p>JSONを返す1つのルートを登録し、サーバーを起動します。練習用の公開情報だけを返し、認証やTLSのないこの例をインターネットへ公開しないでください。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_web&quot; として Web
+Web.サーバー作成(18080)
+Web.JSON応答(&quot;/api/status&quot;, 200, &quot;{\&quot;状態\&quot;:\&quot;正常\&quot;}&quot;)
+Web.起動()</code></pre></div>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">hajimu server.jp
+# 別のターミナルで実行する
+curl http://127.0.0.1:18080/api/status</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">{&quot;状態&quot;:&quot;正常&quot;}</code></pre></div>
+</details>
+<p>ポートが使用中なら空いている番号に変更します。サーバーの起動はブロッキングのため、試し終えたら Ctrl+C で停止します。<a href="https://github.com/ReoShiozawa/hajimu_web/blob/88ff81358e58df40b0fd95553379b8832fc9ee36/README.md">公式Webチュートリアル</a></p>
+<p>以上の例は公式レジストリに登録されたmacOS arm64版のプラグインで確認したものです。Linux・Windows実機や各GUI・ハードウェアの操作全般は未確認です。</p>
+</section>
+
+<section id="package-sources"><h2>その他の公式サンプル</h2>
+<p>登録されている25パッケージのソースと公式READMEです。バージョンは確認時の署名付きレジストリに基づき、リンクはその固定コミットに対応します。個別READMEには旧記法が残る場合もあるので、本体の文法リファレンスと実際のAPIを確認してください。上にコードを載せていないパッケージは、このページでは実行環境・外部機器の動作を検証していません。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">用途</th>
+<th scope="col">公式ソース・例</th>
+<th scope="col">版</th>
+<th scope="col">学べる内容</th>
+</tr>
+</thead>
+<tbody><tr><td>データ分析・検証</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/f0259d2fb40059fc505c1df947fdcc8561451025/README.md">hajimu_dataframe</a></td>
+<td>0.3.1</td>
+<td>CSV、分類合計・結合、ピボット</td>
+</tr>
+<tr><td>データ分析・検証</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/784065e9643abd745db81050e1046ab21837912a/README.md">hajimu_plot</a></td>
+<td>0.3.1</td>
+<td>SVG/PNGの作図、複数系列</td>
+</tr>
+<tr><td>データ分析・検証</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_cel/blob/b72d48e72b920087d9cd6ade17a44a1cc498d743/README.md">jp_cel</a></td>
+<td>0.2.0</td>
+<td>Excelのセル、書式、表と数式</td>
+</tr>
+<tr><td>データ分析・検証</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_python/blob/c49669a0fbf63197934481dedc31b220a3d009ff/README.md">hajimu_python</a></td>
+<td>0.3.1</td>
+<td>CPython呼出、辞書・配列変換、標準ライブラリ</td>
+</tr>
+<tr><td>データ分析・検証</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/5a068c0aad3aa7c462b8a79cb22ece8b1fdfc685/README.md">hajimu_ml</a></td>
+<td>0.2.0</td>
+<td>単回帰、標準化、k近傍分類と評価</td>
+</tr>
+<tr><td>データ分析・検証</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_test/blob/ab3957acf99ace0a4de4547e7699d4aac2cdc011/README.md">hajimu_test</a></td>
+<td>0.3.0</td>
+<td>一致・近似テスト、JUnit XML</td>
+</tr>
+<tr><td>データ保存</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/5c81869d5acca2b2b34c32c66005cf38336bfe4e/README.md">hajimu_sqlite</a></td>
+<td>0.3.1</td>
+<td>SQLiteのパラメータ付きSQL、一括処理、バックアップ</td>
+</tr>
+<tr><td>データ保存</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_postgres/blob/fb078176afef62becf4d9f95b758e1c399ed9c8f/README.md">hajimu_postgres</a></td>
+<td>0.3.1</td>
+<td>PostgreSQLの接続、SQLと一括処理（サーバーが必要）</td>
+</tr>
+<tr><td>データ保存</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/1d13c6c0b56bbd854b8b2211446c87632fd67b34/README.md">hajimu_zip</a></td>
+<td>0.3.0</td>
+<td>ZIP作成・一覧・読み戻し</td>
+</tr>
+<tr><td>アプリ・通信</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">hajimu_gui</a></td>
+<td>14.50.0</td>
+<td>デスクトップGUI、入力・レイアウト</td>
+</tr>
+<tr><td>アプリ・通信</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_web/blob/88ff81358e58df40b0fd95553379b8832fc9ee36/README.md">hajimu_web</a></td>
+<td>5.4.1</td>
+<td>HTTPルート、JSON API</td>
+</tr>
+<tr><td>アプリ・通信</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_discord/blob/cad2985c62905983c4153511d3afc6baeeb2e7c2/README.md">hajimu_discord</a></td>
+<td>2.3.1</td>
+<td>Discord Bot（専用アプリとトークン・権限が必要）</td>
+</tr>
+<tr><td>画像・外部機器</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_image/blob/91fc672f94a9e9b41cf5d591d9e419a019456704/README.md">hajimu_image</a></td>
+<td>0.3.1</td>
+<td>画像の読込・リサイズ・保存</td>
+</tr>
+<tr><td>画像・外部機器</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_pdf/blob/931efb5368842555648258a6ec861df1beec6d0b/README.md">hajimu_pdf</a></td>
+<td>0.2.0</td>
+<td>PDF作成（対応フォント・行長に注意）</td>
+</tr>
+<tr><td>画像・外部機器</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_browser/blob/6f259d5211c28abb34c06034694a0d7e29d8c344/README.md">hajimu_browser</a></td>
+<td>0.2.0</td>
+<td>WebDriverでの閲覧操作（ローカルWebDriverが必要）</td>
+</tr>
+<tr><td>画像・外部機器</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_serial/blob/807c1d51e426c308bf994f2731b7523718610701/README.md">hajimu_serial</a></td>
+<td>0.2.0</td>
+<td>シリアルポート読書（接続デバイスが必要）</td>
+</tr>
+<tr><td>画像・外部機器</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_camera/blob/f3f52bcaa40c857892ddbfe83e30c216dd110b92/README.md">hajimu_camera</a></td>
+<td>0.2.0</td>
+<td>カメラの撮影（機器と権限が必要）</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_2d/blob/46a55d31f650a6bc3fe158d1f96e23d3ee6ed289/README.md">engine_2d</a></td>
+<td>1.2.0</td>
+<td>2Dボディと接地判定、タイルマップ</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_3d/blob/8c9080c264b4291dc7cd32c8b7ab1469fca2bf34/README.md">engine_3d</a></td>
+<td>2.0.0</td>
+<td>3D描画・シーン・モデル</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_audio/blob/abf8f551c6c618d30e5feceb77a65033e6b4df9d/README.md">engine_audio</a></td>
+<td>1.3.0</td>
+<td>音声ロード・再生</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_core/blob/e2297e3c474c81e235992a056c64648be1d5b238/README.md">engine_core</a></td>
+<td>1.1.0</td>
+<td>エンティティとゲーム基盤</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_physics/blob/8285a38723d3df09dafe65423767d803eaa735ff/README.md">engine_physics</a></td>
+<td>1.0.0</td>
+<td>物理世界・剛体・力学計算</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_render/blob/63cdbb34a695e930e01d1e67b45aad3947c9bb72/README.md">engine_render</a></td>
+<td>1.4.1</td>
+<td>ウィンドウ・2Dゲーム描画</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_rpg/blob/44d0329086538831f8e923a773d3c361d93c3fa6/README.md">engine_rpg</a></td>
+<td>1.3.0</td>
+<td>アクター・戦闘・ダイアログ</td>
+</tr>
+<tr><td>ゲーム</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_engine_ui/blob/133fb2de62174f6c745bafedafe6ce975348dab4/README.md">engine_ui</a></td>
+<td>1.2.0</td>
+<td>ゲームUI・画面部品</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/registry/index.json">公式レジストリ</a><a href="packages.html">パッケージ導入・依存関係</a><a href="reference.html">言語リファレンス</a></p>
+</section>
         </div>
     </main>
 
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h4>ドキュメント</h4>
-                <ul>
-                    <li><a href="guide.html">始めるガイド</a></li>
-                    <li><a href="reference.html">リファレンス</a></li>
-                    <li><a href="examples.html">コード例</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>コミュニティ</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/discussions" target="_blank">ディスカッション</a></li>
-                </ul>
-            </div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.about">はじむについて</p><ul><li><a href="../index.html#features">言語の特徴</a></li><li><a href="guide.html">インストール</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.resources">ドキュメント</p><ul><li><a href="guide.html" data-i18n="footer.tutorial">入門ガイド</a></li><li><a href="reference.html" data-i18n="footer.api">リファレンス</a></li><li><a href="packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li><li><a href="examples.html" data-i18n="footer.codeex">コード例</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.community">コミュニティ</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu">GitHub</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues</a></li><li><a href="contributing.html" data-i18n="footer.contrib">貢献する</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.legal">ライセンス</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></li><li><a href="https://github.com/ReoShiozawa/hajimu-document">Documentation repository</a></li><li><a href="https://github.com/ReoShiozawa/hajimu_sample">Sample code</a></li></ul></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024-2026 はじむ プロジェクト. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>© 2024–2026 Hajimu Project / Reo Shiozawa</p></div>
     </footer>
 
     <button id="scrollTop">↑</button>
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/search-index.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

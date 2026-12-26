@@ -1,0 +1,94 @@
+{
+  "source_commit": "3c1129c",
+  "routes": {
+    "index.html": [
+      "features",
+      "lang-toggle",
+      "page-content",
+      "scrollTop"
+    ],
+    "pages/contributing.html": [
+      "lang-toggle",
+      "scroll-top"
+    ],
+    "pages/examples.html": [
+      "lang-toggle",
+      "real-projects",
+      "scrollTop"
+    ],
+    "pages/faq.html": [
+      "lang-toggle",
+      "scroll-top"
+    ],
+    "pages/gui.html": [
+      "lang-toggle",
+      "scrollTop"
+    ],
+    "pages/guide.html": [
+      "lang-toggle",
+      "scrollTop"
+    ],
+    "pages/packages.html": [
+      "lang-toggle",
+      "scrollTop"
+    ],
+    "pages/plugins.html": [
+      "api",
+      "compile",
+      "helpers",
+      "jp-package",
+      "lang-toggle",
+      "languages",
+      "overview",
+      "publish",
+      "quickstart",
+      "runtime-callback",
+      "scrollTop",
+      "search-path",
+      "tips",
+      "use"
+    ],
+    "pages/reference.html": [
+      "arrays",
+      "basics",
+      "builtins",
+      "classes",
+      "control",
+      "dicts",
+      "functions",
+      "lang-toggle",
+      "operators",
+      "packages",
+      "platform",
+      "plugins",
+      "scrollTop",
+      "strings",
+      "types"
+    ]
+  },
+  "external_links": [
+    "https://github.com/ReoShiozawa",
+    "https://github.com/ReoShiozawa/hajimu",
+    "https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE",
+    "https://github.com/ReoShiozawa/hajimu/blob/main/docs/REFERENCE.md",
+    "https://github.com/ReoShiozawa/hajimu/blob/main/docs/ROADMAP.md",
+    "https://github.com/ReoShiozawa/hajimu/blob/main/include/hajimu_plugin.h",
+    "https://github.com/ReoShiozawa/hajimu/discussions",
+    "https://github.com/ReoShiozawa/hajimu/issues",
+    "https://github.com/ReoShiozawa/hajimu/tree/main/examples",
+    "https://github.com/ReoShiozawa/hajimu/tree/main/examples/plugins",
+    "https://github.com/ReoShiozawa/hajimu_gui",
+    "https://github.com/ReoShiozawa/hajimu_gui/blob/main/docs/REFERENCE.md",
+    "https://github.com/ReoShiozawa/hajimu_gui/blob/main/docs/ROADMAP.md",
+    "https://github.com/ReoShiozawa/hajimu_gui/blob/main/docs/TUTORIAL.md",
+    "https://github.com/ReoShiozawa/jp-discord",
+    "https://github.com/ReoShiozawa/jp-engine_2d",
+    "https://github.com/ReoShiozawa/jp-engine_3d",
+    "https://github.com/ReoShiozawa/jp-engine_audio",
+    "https://github.com/ReoShiozawa/jp-engine_physics",
+    "https://github.com/ReoShiozawa/jp-engine_render",
+    "https://github.com/ReoShiozawa/jp-engine_rpg",
+    "https://github.com/ReoShiozawa/jp-engine_ui",
+    "https://github.com/ReoShiozawa/jp-web"
+  ]
+}

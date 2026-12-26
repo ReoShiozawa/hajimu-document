@@ -1,0 +1,3 @@
+# ローカルで実際に確認したHTML検証とChromium操作の依存。
+html5validator==0.4.2
+playwright==1.66.1

@@ -1,0 +1,263 @@
+/* Package documentation extends the common documentation theme. */
+.package-page {
+    min-width: 0;
+}
+.package-summary {
+    display: grid;
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.55fr) minmax(0, .85fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 1.2rem 0;
+}
+.package-summary > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: .8rem 1rem;
+    gap: .25rem;
+    min-width: 0;
+    border-inline-end: 1px solid var(--border);
+}
+.package-summary > div:last-child {
+    border-inline-end: 0;
+}
+.package-summary strong {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--ink);
+}
+.package-summary span {
+    color: var(--muted);
+    font-size: .79rem;
+    overflow-wrap: anywhere;
+}
+.package-filter {
+    padding: .95rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    margin: 1rem 0;
+}
+.package-filter > label {
+    display: block;
+    font-size: .9rem;
+    font-weight: 650;
+    margin-bottom: .45rem;
+}
+.package-filter-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+}
+.package-filter input {
+    flex: 1 1 180px;
+    width: 100%;
+    min-width: min(100%, 9rem);
+}
+.package-filter select {
+    flex: 1 1 110px;
+    min-width: min(100%, 8rem);
+    max-width: 100%;
+}
+.package-filter input,
+.package-filter select,
+.package-clear {
+    padding: .55rem .7rem;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: .9rem;
+}
+.package-clear {
+    flex: 0 0 auto;
+}
+.package-clear:hover {
+    border-color: var(--link);
+}
+.package-filter-count {
+    margin: .6rem 0 0;
+    color: var(--muted);
+    font-size: .8rem;
+}
+.package-visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+}
+.package-table-scroll {
+    max-width: 100%;
+    overflow: auto;
+}
+.package-index-table {
+    min-width: 590px;
+}
+.package-index-table th:nth-child(1),
+.package-index-table td:nth-child(1),
+.package-index-table td:nth-child(2) {
+    white-space: nowrap;
+}
+.package-index-table th:nth-child(3),
+.package-index-table td:nth-child(3) {
+    min-width: 6.5rem;
+}
+.package-index-table td:nth-child(4) {
+    min-width: 185px;
+}
+.package-index-table td:first-child a code {
+    color: var(--link);
+    background: transparent;
+    padding: 0;
+}
+.package-page :is(.package-index-table, .package-api-table, .package-command-table) :is(td, th) {
+    padding: .55rem .7rem;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.package-page :is(.package-index-table, .package-api-table, .package-command-table) {
+    font-size: .86rem;
+    line-height: 1.5;
+}
+.package-note {
+    background: var(--surface);
+    border-left: 3px solid var(--border);
+    padding: .75rem .9rem;
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+}
+.package-group {
+    margin-top: 2.4rem;
+}
+.package-group > h3 {
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--border);
+}
+.package-entry {
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+}
+.package-entry:target {
+    border-top: 2px solid var(--accent);
+    scroll-margin-top: 1rem;
+}
+.package-entry-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .6rem;
+    align-items: baseline;
+    margin: 0 0 .65rem;
+}
+.package-entry-title h4 {
+    margin: 0;
+    min-width: 0;
+    font: 650 clamp(1.05rem, 3vw, 1.28rem)/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+.package-version,
+.package-state {
+    font-size: .75rem;
+    font-weight: 650;
+    line-height: 1.5;
+    padding: .14rem .45rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    white-space: nowrap;
+}
+.package-state {
+    background: var(--accent-bg);
+    border-color: transparent;
+    color: var(--accent-strong);
+}
+.package-refs {
+    font-size: .88rem;
+}
+.package-meta,
+.package-platforms {
+    padding: 0;
+    margin: .75rem 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.package-meta > div,
+.package-platforms > div {
+    display: grid;
+    grid-template-columns: minmax(100px, 26%) minmax(0, 1fr);
+    border-bottom: 1px solid var(--border);
+    font-size: .83rem;
+    line-height: 1.6;
+    min-width: 0;
+}
+.package-meta > div:last-child,
+.package-platforms > div:last-child {
+    border-bottom: 0;
+}
+.package-meta dt,
+.package-platforms dt {
+    padding: .55rem .7rem;
+    background: var(--surface);
+    color: var(--muted);
+    font-weight: 600;
+}
+.package-meta dd,
+.package-platforms dd {
+    margin: 0;
+    padding: .55rem .7rem;
+    overflow-wrap: anywhere;
+}
+.package-meta dd small {
+    color: var(--muted);
+}
+.package-release-assets {
+    color: var(--muted);
+    font-size: .81rem;
+    overflow-wrap: anywhere;
+}
+.package-entry h5 {
+    margin: 1.1rem 0 .45rem;
+    font-size: .94rem;
+    color: var(--ink);
+}
+.package-api-table td:first-child {
+    width: 52%;
+}
+.package-api-table code {
+    font-size: .92em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.package-entry .code-example {
+    margin: .5rem 0;
+}
+.package-proof {
+    margin: .45rem 0 1rem;
+    font-size: .79rem;
+    color: var(--muted);
+}
+@media (max-width: 720px) {
+    .package-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .package-summary > div:nth-child(2) {
+        grid-column: 2;
+    }
+    .package-summary > div:last-child {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--border);
+    }
+    .package-meta > div,
+    .package-platforms > div {
+        grid-template-columns: minmax(84px, 31%) minmax(0, 1fr);
+    }
+    .package-api-table td:first-child {
+        min-width: 160px;
+    }
+}

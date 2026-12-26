@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nihongo-lang.jp/sitemap.xml
+Sitemap: https://reoshiozawa.github.io/hajimu-document/sitemap.xml

@@ -4,383 +4,359 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GUI 開発 - はじむ</title>
-    <meta name="description" content="はじむ言語で日本語 GUI アプリケーションを開発。宣言的UI・ホットリロード・DevTools を含む 1,101 の組み込み関数で、ウィンドウ、ボタン、テーブル、チャート、3D描画まで対応。外部ライブラリ不要。">
+    <meta name="description" content="はじむ言語のhajimu_gui 14.50.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/examples/docs.css">
     <noscript>
         <style>body { opacity: 1 !important; }</style>
     </noscript>
+    <link rel="canonical" href="https://reoshiozawa.github.io/hajimu-document/pages/gui.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="はじむ公式ドキュメント">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/gui.html">
+    <meta property="og:title" content="GUI 開発 - はじむ">
+    <meta property="og:description" content="はじむ言語のhajimu_gui 14.50.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="GUI 開発 - はじむ">
+    <meta name="twitter:description" content="はじむ言語のhajimu_gui 14.50.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
 </head>
 <body class="page-loading">
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header>
         <div class="header-content">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">始</span>
-                <span>はじむ</span>
-            </a>
-            <button class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav>
+            <a href="../index.html" class="logo"><span class="logo-icon" aria-hidden="true">始</span><span>はじむ</span></a>
+            <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+            <nav id="site-navigation" aria-label="メインナビゲーション">
                 <a href="../index.html" data-i18n="nav.home">ホーム</a>
                 <a href="guide.html" data-i18n="nav.guide">始める</a>
                 <a href="reference.html" data-i18n="nav.reference">リファレンス</a>
-                <a href="examples.html" data-i18n="nav.examples">例</a>
-                <a href="gui.html" class="active">GUI</a>
                 <a href="packages.html" data-i18n="nav.packages">パッケージ</a>
+                <a href="examples.html" data-i18n="nav.examples">作例</a>
+                <a href="gui.html" class="active" aria-current="page">GUI</a>
                 <a href="plugins.html" data-i18n="nav.plugins">プラグイン開発</a>
                 <a href="faq.html" data-i18n="nav.faq">FAQ</a>
                 <a href="contributing.html" data-i18n="nav.contribute">貢献</a>
-                <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a>
-                <button id="lang-toggle" class="lang-toggle" data-i18n="lang.toggle">🇺🇸 English</button>
+                <a href="https://github.com/ReoShiozawa/hajimu">GitHub</a>
+                <button id="lang-toggle" class="lang-toggle" type="button" data-i18n="lang.toggle">English</button>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <div class="page-section">
-            <h2>hajimu_gui — <span class="i18n-ja">日本語 GUI フレームワーク</span><span class="i18n-en">Japanese GUI Framework</span></h2>
-            <p>はじむ言語のパッケージ <code>hajimu_gui</code> を使って、日本語でデスクトップ GUI アプリケーションを開発できます。<br>
-            外部ライブラリ不要、OS 標準 API のみで動作するクロスプラットフォーム対応の GUI フレームワークです。</p>
-
-            <!-- 概要統計 -->
-            <div class="features-grid" style="margin-top: 2rem;">
-                <div class="feature-card">
-                    <div class="feature-icon">🖼️</div>
-                    <h3>1,101 関数</h3>
-                    <p>ウィジェット、宣言的UI、フレームスケジューラ、ホットリロード、DevTools など網羅的な機能</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🚀</div>
-                    <h3>外部依存なし</h3>
-                    <p>macOS (Cocoa)、Linux (X11)、Windows (Win32) の OS 標準 API のみ使用</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎨</div>
-                    <h3>自製レンダラー</h3>
-                    <p>hjp_render.c による高品質な 2D 描画。アンチエイリアス対応</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📝</div>
-                    <h3>すべて日本語</h3>
-                    <p>関数名からパラメータまで、すべて日本語で記述可能</p>
-                </div>
-            </div>
-
-            <!-- インストール -->
-            <section style="margin-top: 3rem;">
-                <h3>インストール</h3>
-
-                <h4>パッケージマネージャ（推奨）</h4>
-                <p>はじむ内蔵のパッケージマネージャを使うと、コンパイル不要で一行でインストールできます。</p>
-                <div class="code-example">
-<pre>hajimu パッケージ 追加 ReoShiozawa/hajimu_gui</pre>
-                </div>
-                <p>既存プロジェクトの依存関係を一括インストールする場合:</p>
-                <div class="code-example">
-<pre>hajimu パッケージ インストール</pre>
-                </div>
-
-                <h4>ソースからビルド</h4>
-                <p>手動でビルドする場合。外部ライブラリは不要です。</p>
-                <div class="code-example">
-<pre>git clone https://github.com/ReoShiozawa/hajimu_gui.git
+<h1>GUI 開発</h1>
+<p>公式パッケージ <code>hajimu_gui</code> は、はじむでデスクトップのウィンドウ、入力欄、ボタン、一覧などを作る即時モードGUIです。描画と状態管理を日本語で記述し、<a href="examples.html#inventory">棚番 Pro</a>のようなローカルアプリに発展させられます。</p>
+<p><strong>公式レジストリ版：14.50.0。</strong> この版のmacOS arm64配布バイナリでは登録API数が1,163件と確認できました。登録は機能やOSごとの動作を保証するものではありません。<a href="https://github.com/ReoShiozawa/hajimu/blob/main/registry/index.json">公式レジストリ</a>／<a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">14.50.0の公式説明</a>を参照してください。GitHubの最新公開リリースタグは<a href="https://github.com/ReoShiozawa/hajimu_gui/releases/tag/v14.5.0">v14.5.0</a>で、レジストリの登録版とは異なります。</p>
+<p class="doc-links"><a href="#gui-install">導入</a><a href="#gui-hello">初めてのGUI</a><a href="#gui-counter">状態と操作</a><a href="#gui-todo">TODO</a><a href="#gui-api">API</a><a href="#gui-foundations">実用アプリへの発展</a></p>
+<section id="gui-install">
+<h2>インストール</h2>
+<p>はじむ v1.5.2以上と公式パッケージマネージャを利用します。新規プロジェクトのフォルダーで次を実行します。既に <code>hajimu.json</code> がある場合は初期化を省略してください。</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">hajimu --version
+hajimu pkg init
+hajimu pkg info hajimu_gui
+hajimu pkg add hajimu_gui
+hajimu pkg audit</code></pre></div>
+<p><code>pkg info</code> で配布版・対象アーキテクチャ・実行時依存を確認できます。配布対象環境ではコンパイル不要です。<code>hajimu.json</code> と <code>hajimu.lock</code> はセットでGitに保存し、共有先では <code>hajimu pkg install</code> で再現します。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">環境</th>
+<th scope="col">実行時の要件・注意</th>
+</tr>
+</thead>
+<tbody><tr><td>macOS arm64</td>
+<td>Cocoa / OpenGL。Apple Silicon向け公式配布を利用。</td>
+</tr>
+<tr><td>Linux x64</td>
+<td>X11 / GLX、OpenGL、FreeType。Ubuntuでは <code>libx11-6 libgl1 libfreetype6</code>。表示セッションが必要。</td>
+</tr>
+<tr><td>Windows x64</td>
+<td>Win32 / WGL。公式版の本体と必要なDLLを同じ実行環境に用意。</td>
+</tr>
+<tr><td>その他</td>
+<td>対応配布物を <code>pkg info</code> で確認。Intel Mac / Linux ARMでの動作はこのページでは未確認。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Qt・GTK・SDL2などのGUIツールキットを追加して書く必要はありませんが、OSのグラフィックス機能・共有ライブラリは必要です。Linux/WindowsのGUI実操作はこのページでは未確認です。</p>
+<details><summary>ソースからビルドする場合</summary><p>対象版のソースとMakefile、OS別のビルド環境を確認したうえで実行します。macOSのObjective-C実装にはARC（付属Makefileで有効）が必要です。</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">git clone https://github.com/ReoShiozawa/hajimu_gui.git
 cd hajimu_gui
-make
-make install</pre>
-                </div>
-            </section>
+git checkout db3adb1c7a1cbbaca7f2d051341fb14735bdea05
+make</code></pre></div>
+<p>必要なコンパイラや開発用ライブラリ、生成・配置方法は<a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">公式ビルド手順</a>を確認してください。公式レジストリを使う通常の導入では <code>make install</code> は不要です。</p>
+</details>
+</section>
 
-            <!-- Hello World -->
-            <section>
-                <h3>Hello World</h3>
-                <p>最小限の GUI プログラム：</p>
-                <div class="code-example">
-<pre>取り込む "hajimu_gui" として GUI
-
-変数 アプリ = GUI.アプリ作成("はじめてのGUI", 400, 300)
+<section id="gui-hello"><h2>最初のウィンドウ</h2>
+<p>ウィンドウが開き、文字が表示されます。閉じるボタンで終了します。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 アプリ = GUI.アプリ作成(&quot;はじめてのGUI&quot;, 440, 280)
+表明(アプリ != 無, &quot;ウィンドウを作れませんでした&quot;)
 
 GUI.描画ループ(アプリ, 関数():
-    GUI.ラベル("こんにちは、世界！")
+    GUI.見出し(&quot;こんにちは、世界！&quot;, 1)
+    GUI.テキスト(&quot;ウィンドウを閉じると終了します。&quot;)
 終わり)
+GUI.アプリ終了(アプリ)</code></pre></div>
 
-GUI.アプリ終了(アプリ)</pre>
-                </div>
-                <div class="code-example">
-<pre>hajimu hello_gui.jp</pre>
-                </div>
-            </section>
+<p>コードを <code>main.jp</code> として保存し、プロジェクト内で実行します。</p>
+<div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">hajimu main.jp</code></pre></div>
+<p>即時モードでは <code>描画ループ</code> 内の関数が毎フレーム呼ばれます。ウィンドウ作成の戻り値はアプリの識別子（0も有効）で、失敗時は無です。ループ終了後に <code>アプリ終了</code> で資源を解放します。</p>
 
-            <!-- 仕組み -->
-            <section>
-                <h3>基本的な仕組み</h3>
-                <p>hajimu_gui は<strong>即時モード</strong>の GUI フレームワークです。描画ループの中で毎フレーム、ウィジェット関数を呼び出します。</p>
-                <div class="code-example">
-<pre>取り込む "hajimu_gui" として GUI
+</section>
 
-変数 アプリ = GUI.アプリ作成("タイトル", 800, 600)
-
-// 状態変数は描画ループの外で宣言
+<section id="gui-counter"><h2>状態とボタン</h2>
+<p>ボタンを押すごとに回数が増えます。リセットで0に戻ります。入力欄とチェックボックスの値は描画ループの外で保持します。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 アプリ = GUI.アプリ作成(&quot;カウンター&quot;, 540, 420)
 変数 回数 = 0
-変数 名前 = ""
+変数 名前 = &quot;&quot;
+変数 有効 = 真
 
 GUI.描画ループ(アプリ, 関数():
-    // ボタン — クリックされると「真」を返す
-    もし GUI.ボタン("カウントアップ") なら
+    GUI.見出し(&quot;カウンター&quot;, 1)
+    名前 = GUI.テキスト入力(&quot;名前&quot;, 名前)
+    有効 = GUI.チェックボックス(&quot;カウントを有効にする&quot;, 有効)
+    もし GUI.ボタン(&quot;カウント +1&quot;) かつ 有効 なら
         回数 = 回数 + 1
     終わり
-
-    // テキスト入力 — 更新後の値を返す
-    名前 = GUI.テキスト入力("名前", 名前)
-
-    // ラベル — テキストを表示
-    GUI.ラベル("回数: " + 回数)
-    GUI.ラベル("入力: " + 名前)
+    もし GUI.ボタン(&quot;リセット&quot;, {&quot;補助&quot;: 真}) なら
+        回数 = 0
+    終わり
+    GUI.テキスト(名前 + &quot;さん: &quot; + 文字列化(回数))
 終わり)
+GUI.アプリ終了(アプリ)</code></pre></div>
 
-GUI.アプリ終了(アプリ)</pre>
-                </div>
-            </section>
+<p>入力欄の戻り値を状態に代入し、ボタンが真を返した場合だけカウンターを進めます。毎フレーム初期化すると値が保持されません。</p>
 
-            <!-- 主要機能 -->
-            <section>
-                <h3>主要機能</h3>
+</section>
 
-                <h4>ウィジェット</h4>
-                <table>
-                    <thead>
-                        <tr><th>関数</th><th>説明</th><th>例</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><code>ボタン(ラベル)</code></td><td>クリックボタン</td><td><code>もし GUI.ボタン("OK") なら ...</code></td></tr>
-                        <tr><td><code>テキスト入力(ラベル, 値)</code></td><td>テキスト入力欄</td><td><code>名前 = GUI.テキスト入力("名前", 名前)</code></td></tr>
-                        <tr><td><code>チェックボックス(ラベル, 値)</code></td><td>チェックボックス</td><td><code>有効 = GUI.チェックボックス("通知", 有効)</code></td></tr>
-                        <tr><td><code>スライダー(ラベル, 値, 最小, 最大)</code></td><td>スライダー</td><td><code>音量 = GUI.スライダー("音量", 音量, 0, 100)</code></td></tr>
-                        <tr><td><code>コンボボックス(ラベル, 選択肢, 値)</code></td><td>ドロップダウン</td><td><code>色 = GUI.コンボボックス("色", 色一覧, 色)</code></td></tr>
-                        <tr><td><code>リスト(ラベル, 配列, 選択, 行数)</code></td><td>リストボックス</td><td><code>選択 = GUI.リスト("果物", 配列, 選択, 5)</code></td></tr>
-                        <tr><td><code>数値入力(ラベル, 値, 最小, 最大)</code></td><td>数値入力</td><td><code>年齢 = GUI.数値入力("年齢", 年齢, 0, 120)</code></td></tr>
-                        <tr><td><code>テキストエリア(ラベル, 値, 行数)</code></td><td>複数行テキスト</td><td><code>文 = GUI.テキストエリア("内容", 文, 10)</code></td></tr>
-                    </tbody>
-                </table>
-
-                <h4>レイアウト</h4>
-                <table>
-                    <thead>
-                        <tr><th>関数</th><th>説明</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><code>パネル開始(名前)</code> / <code>パネル終了()</code></td><td>枠線付きグループ</td></tr>
-                        <tr><td><code>横並び開始()</code> / <code>横並び終了()</code></td><td>水平レイアウト</td></tr>
-                        <tr><td><code>グリッド開始(列数)</code> / <code>グリッド終了()</code></td><td>グリッドレイアウト</td></tr>
-                        <tr><td><code>タブバー(タブ配列, 値)</code> / <code>タブ内容(値, N)</code></td><td>タブ切替</td></tr>
-                        <tr><td><code>スクロール領域開始(名前, 高さ)</code> / <code>スクロール領域終了()</code></td><td>スクロール領域</td></tr>
-                        <tr><td><code>折りたたみ開始(ラベル)</code> / <code>折りたたみ終了()</code></td><td>折りたたみセクション</td></tr>
-                    </tbody>
-                </table>
-
-                <h4>描画</h4>
-                <table>
-                    <thead>
-                        <tr><th>関数</th><th>説明</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><code>四角塗り(x, y, w, h, 色)</code></td><td>塗りつぶし四角形</td></tr>
-                        <tr><td><code>円塗り(x, y, r, 色)</code></td><td>塗りつぶし円</td></tr>
-                        <tr><td><code>線描画(x1, y1, x2, y2, 色, 太さ)</code></td><td>直線</td></tr>
-                        <tr><td><code>テキスト描画(テキスト, x, y, 色)</code></td><td>任意位置にテキスト</td></tr>
-                        <tr><td><code>画像描画(パス, x, y, w, h)</code></td><td>画像表示</td></tr>
-                        <tr><td><code>グラデーション四角(x, y, w, h, 色1, 色2)</code></td><td>グラデーション</td></tr>
-                    </tbody>
-                </table>
-
-                <h4>データ表示</h4>
-                <table>
-                    <thead>
-                        <tr><th>関数</th><th>説明</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><code>テーブル作成(列配列)</code> / <code>テーブル表示(T)</code></td><td>表形式データ</td></tr>
-                        <tr><td><code>ツリー作成()</code> / <code>ツリー表示(T)</code></td><td>ツリービュー</td></tr>
-                        <tr><td><code>棒グラフ(タイトル, ラベル, データ, 高さ)</code></td><td>棒グラフ</td></tr>
-                        <tr><td><code>折れ線グラフ(タイトル, ラベル, データ, 高さ)</code></td><td>折れ線グラフ</td></tr>
-                        <tr><td><code>円グラフ(タイトル, ラベル, データ, サイズ)</code></td><td>円グラフ</td></tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <!-- TODOアプリ -->
-            <section>
-                <h3>実践例：TODO アプリ</h3>
-                <p>複数のウィジェットを組み合わせた実用例です。</p>
-                <div class="code-example">
-<pre>取り込む "hajimu_gui" として GUI
-
-変数 アプリ = GUI.アプリ作成("TODOアプリ", 500, 600)
-変数 タスク一覧 = []
-変数 完了一覧 = []
-変数 新規タスク = ""
+<section id="gui-form"><h2>候補を検索し、入力結果を表示する</h2>
+<p>検索語で候補を絞ります。選択値は検索中も保持され、一致がなくても自動で消えません。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 アプリ = GUI.アプリ作成(&quot;備品を選ぶ&quot;, 550, 400)
+変数 検索語 = &quot;&quot;
+変数 備品一覧 = [&quot;机&quot;, &quot;椅子&quot;, &quot;ノートPC&quot;, &quot;プロジェクター&quot;, &quot;延長コード&quot;]
+変数 備品 = &quot;机&quot;
+変数 数量 = 1
+変数 結果 = &quot;&quot;
 
 GUI.描画ループ(アプリ, 関数():
-    GUI.見出し("📝 TODO リスト")
+    GUI.見出し(&quot;貸出台帳の入力練習&quot;, 1)
+    検索語 = GUI.テキスト入力(&quot;備品を検索&quot;, 検索語)
+    備品 = GUI.コンボボックス(&quot;備品&quot;, 備品一覧, 備品, 検索語)
+    数量 = GUI.数値入力(&quot;数量&quot;, 数量, 1, 99, 1)
+    もし GUI.ボタン(&quot;確認&quot;) なら
+        結果 = 備品 + &quot; × &quot; + 文字列化(数量)
+    終わり
+    GUI.テキスト(結果)
+終わり)
+GUI.アプリ終了(アプリ)</code></pre></div>
 
-    // 新規タスク入力
-    GUI.横並び開始()
-        新規タスク = GUI.テキスト入力("新しいタスク", 新規タスク)
-        もし GUI.ボタン("追加") なら
-            もし 新規タスク != "" なら
-                タスク一覧 = タスク一覧 + [新規タスク]
-                完了一覧 = 完了一覧 + [偽]
-                新規タスク = ""
-            終わり
-        終わり
-    GUI.横並び終了()
+<p>チェックボックスやコンボボックスの現在値を状態として持ち、アプリが値を確定する処理はクリック時だけ実行します。0.01秒等の待機を描画中に入れる設計ではなく、必要に応じてタスクAPIを使います。</p>
 
-    GUI.区切り線()
+</section>
 
-    // タスク一覧
-    GUI.スクロール領域開始("タスク", 400)
-        繰り返す 変数 i = 0 から タスク一覧の長さ - 1 まで
-            GUI.横並び開始()
-                完了一覧[i] = GUI.チェックボックス("##" + i, 完了一覧[i])
-                もし 完了一覧[i] なら
-                    GUI.色付きラベル("✅ " + タスク一覧[i], "#888888")
-                でなければ
-                    GUI.ラベル("⬜ " + タスク一覧[i])
-                終わり
-            GUI.横並び終了()
-        終わり
-    GUI.スクロール領域終了()
+<section id="gui-todo"><h2>小さなTODOアプリ</h2>
+<p>追加した項目はチェックできます。未入力時・空一覧でも安全なように分岐を入れ、各項目のIDを分けます。アプリ終了時にデータは消えるサンプルです。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 アプリ = GUI.アプリ作成(&quot;TODO&quot;, 600, 640)
+変数 タスク一覧 = []
+変数 完了一覧 = []
+変数 新規タスク = &quot;&quot;
 
-    // ステータスバー
-    GUI.区切り線()
-    変数 完了数 = 0
-    繰り返す 変数 j = 0 から 完了一覧の長さ - 1 まで
-        もし 完了一覧[j] == 真 なら
-            完了数 = 完了数 + 1
+GUI.描画ループ(アプリ, 関数():
+    GUI.見出し(&quot;TODO&quot;, 1)
+    新規タスク = GUI.テキスト入力(&quot;追加するタスク&quot;, 新規タスク)
+    もし GUI.ボタン(&quot;追加&quot;) なら
+        もし 長さ(空白除去(新規タスク)) &gt; 0 なら
+            追加(タスク一覧, 新規タスク)
+            追加(完了一覧, 偽)
+            新規タスク = &quot;&quot;
         終わり
     終わり
-    GUI.プログレスバー("進捗", 完了数 / タスク一覧の長さ)
+    GUI.セパレーター()
+
+    変数 完了数 = 0
+    もし 長さ(タスク一覧) &gt; 0 なら
+        繰り返す i から 0 を 長さ(タスク一覧) - 1:
+            GUI.ID範囲開始(文字列化(i))
+            完了一覧[i] = GUI.チェックボックス(タスク一覧[i], 完了一覧[i])
+            GUI.ID範囲終了()
+            もし 完了一覧[i] なら
+                完了数 = 完了数 + 1
+            終わり
+        終わり
+        GUI.プログレスバー(完了数, 長さ(タスク一覧))
+    それ以外
+        GUI.テキスト(&quot;タスクを追加してください。&quot;)
+    終わり
+    GUI.テキスト(&quot;完了: &quot; + 文字列化(完了数) + &quot; / &quot; + 文字列化(長さ(タスク一覧)))
 終わり)
+GUI.アプリ終了(アプリ)</code></pre></div>
 
-GUI.アプリ終了(アプリ)</pre>
-                </div>
-            </section>
+<p>同じタスク名があっても <code>ID範囲開始</code> で識別でき、空一覧のときは最大値0のプログレスバーを描かないようにします。保存する機能は<a href="examples.html#sql">SQLiteの例</a>を参考に追加できます。</p>
 
-            <!-- 全機能一覧 -->
-            <section>
-                <h3>Phase 1〜134 — 機能の全体像</h3>
-                <p>hajimu_gui は 134 フェーズにわたって段階的に開発されました。主な機能カテゴリ：</p>
-                <table>
-                    <thead>
-                        <tr><th>カテゴリ</th><th>Phase</th><th>機能例</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>基本ウィジェット</td><td>1〜4</td><td>ボタン、テキスト入力、チェックボックス、スライダー</td></tr>
-                        <tr><td>描画・図形</td><td>5〜6</td><td>四角、円、線、画像、グラデーション</td></tr>
-                        <tr><td>データ構造</td><td>7〜8</td><td>テーブル、ツリー、ドラッグ＆ドロップ</td></tr>
-                        <tr><td>テーマ・スタイル</td><td>10〜11</td><td>ダーク/ライトテーマ、アニメーション</td></tr>
-                        <tr><td>高度な描画</td><td>12〜13</td><td>パス描画、ベジェ曲線、SVG</td></tr>
-                        <tr><td>メニュー・ツールバー</td><td>14〜16</td><td>メニューバー、コンテキストメニュー、ステータスバー</td></tr>
-                        <tr><td>ドック・ウィザード</td><td>17〜19</td><td>ドック可能パネル、ウィザード、スプリッター</td></tr>
-                        <tr><td>リッチテキスト</td><td>20〜21</td><td>リッチテキスト編集、構文ハイライト</td></tr>
-                        <tr><td>カレンダー・日付</td><td>22〜23</td><td>カレンダー、日付選択、タイムライン</td></tr>
-                        <tr><td>チャート</td><td>25〜27</td><td>棒グラフ、折れ線、円グラフ、レーダーチャート</td></tr>
-                        <tr><td>マップ・地理</td><td>50〜51</td><td>マップ表示、マーカー、ルート</td></tr>
-                        <tr><td>音声・動画</td><td>53〜55</td><td>音声再生、録音、動画プレイヤー</td></tr>
-                        <tr><td>3D描画</td><td>60〜63</td><td>3D初期化、立方体、回転、照明</td></tr>
-                        <tr><td>アクセシビリティ</td><td>70〜73</td><td>スクリーンリーダー、ハイコントラスト</td></tr>
-                        <tr><td>国際化</td><td>80〜81</td><td>多言語対応、RTL</td></tr>
-                        <tr><td>テスト</td><td>90〜93</td><td>UIテスト、スクリーンショット比較</td></tr>
-                        <tr><td>マテリアル</td><td>100〜103</td><td>マテリアルデザインウィジェット</td></tr>
-                        <tr><td>Cupertino</td><td>110〜113</td><td>iOS風デザインウィジェット</td></tr>
-                        <tr><td>最新 (Phase 121–130)</td><td>121〜130</td><td>カスタムペインター、Sliver、Hero、セマンティクス</td></tr>
-                        <tr><td>宣言的UI / 仮想ノードツリー</td><td>131</td><td>VUI.開始 / VUI.ボックス / VUI.ボタン、Flexboxレイアウト、差分レンダリング</td></tr>
-                        <tr><td>フレームスケジューラ</td><td>132</td><td>VSync / FPS制御 / 描画コールキュー / アダプティブスロットリング</td></tr>
-                        <tr><td>ホットリロード</td><td>133</td><td>stat mtime ポーリング、最大32ブァイル監視、UIステート保全</td></tr>
-                        <tr><td>DevTools オーバーレイ</td><td>134</td><td>FPSグラフ / ウィジェットインスペクタ / ログコンソール / パフォーマンス表示</td></tr>
-                    </tbody>
-                </table>
-            </section>
+</section>
 
-            <!-- リンク -->
-            <section>
-                <h3>さらに詳しく</h3>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">📖</div>
-                        <h3>チュートリアル</h3>
-                        <p>ゼロから学ぶ 20 章構成のステップバイステップガイド。</p>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/main/docs/TUTORIAL.md" target="_blank">TUTORIAL.md を読む →</a></p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📚</div>
-                        <h3>API リファレンス</h3>
-                        <p>全 1,101 関数の完全なリファレンスドキュメント。</p>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/main/docs/REFERENCE.md" target="_blank">REFERENCE.md を読む →</a></p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🗺️</div>
-                        <h3>ロードマップ</h3>
-                        <p>Phase 1〜134 の全機能一覧と開発計画。</p>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/main/docs/ROADMAP.md" target="_blank">ROADMAP.md を読む →</a></p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">💻</div>
-                        <h3>GitHub</h3>
-                        <p>ソースコード、Issue、ディスカッション。</p>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu_gui" target="_blank">リポジトリを見る →</a></p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 技術スタック -->
-            <section>
-                <h3>技術スタック</h3>
-                <table>
-                    <thead>
-                        <tr><th>コンポーネント</th><th>技術</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>実装言語</td><td>C 言語（単一ファイル 23,000 行）</td></tr>
-                        <tr><td>macOS</td><td>Cocoa (AppKit / NSWindow / NSOpenGLView)</td></tr>
-                        <tr><td>Linux</td><td>X11 + GLX</td></tr>
-                        <tr><td>Windows</td><td>Win32 API (CreateWindow / wglCreateContext)</td></tr>
-                        <tr><td>レンダラー</td><td>自作 hjp_render.c</td></tr>
-                        <tr><td>フォント</td><td>自作フォント処理（hjp_platform 経由 — CoreText / FreeType）</td></tr>
-                        <tr><td>画像</td><td>自作画像読み込み（hjp_platform 経由 — ImageIO / system）</td></tr>
-                        <tr><td>日本語フォント</td><td>Noto Sans CJK JP（同梱）</td></tr>
-                    </tbody>
-                </table>
-            </section>
+<section id="gui-api"><h2>主なAPI</h2>
+<p>手を動かすときに使う基本APIです。呼出しは <code>GUI.関数名(...)</code> と書きます。最新の引数・既知の制約はバイナリの状態診断と公式READMEで確認してください。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">API</th>
+<th scope="col">戻り値・使い方</th>
+</tr>
+</thead>
+<tbody><tr><td><code>アプリ作成(タイトル, 幅, 高さ)</code></td>
+<td>アプリID。0も有効。失敗時は無。</td>
+</tr>
+<tr><td><code>描画ループ(アプリ, コールバック)</code> ／ <code>アプリ終了(アプリ)</code></td>
+<td>描画ループの開始・終了処理。</td>
+</tr>
+<tr><td><code>テキスト(内容[, 設定])</code> ／ <code>見出し(内容[, レベル])</code></td>
+<td>文字の表示。テキストは幅・サイズ・行高さなど設定可能。</td>
+</tr>
+<tr><td><code>ボタン(ラベル[, 設定])</code></td>
+<td>クリック時に真。<code>{"補助": 真}</code>で補助ボタン。</td>
+</tr>
+<tr><td><code>チェックボックス(ラベル, 値)</code></td>
+<td>更新後の真偽値を返す。</td>
+</tr>
+<tr><td><code>テキスト入力(ラベル, 値[, 設定])</code> ／ <code>テキストエリア(ラベル, 値[, 行数])</code></td>
+<td>更新された文字列を返す。</td>
+</tr>
+<tr><td><code>数値入力(ラベル, 値[, 最小, 最大, ステップ])</code></td>
+<td>更新後の数値。正のステップ・有限値を指定。</td>
+</tr>
+<tr><td><code>コンボボックス(ラベル, 選択肢, 値[, 検索語])</code></td>
+<td>選択値。候補は最大8行表示、スクロールと検索対応。</td>
+</tr>
+<tr><td><code>スライダー(ラベル, 値, 最小, 最大)</code></td>
+<td>更新後の数値。</td>
+</tr>
+<tr><td><code>プログレスバー(値[, 最大])</code></td>
+<td>進捗を描画。最大の省略時は100。</td>
+</tr>
+<tr><td><code>横並び開始()</code> ／ <code>横並び終了()</code></td>
+<td>水平配置。開始と終了を対応させる。</td>
+</tr>
+<tr><td><code>パネル開始([タイトル, 設定])</code> ／ <code>パネル終了()</code></td>
+<td>関連部品をまとめる。</td>
+</tr>
+<tr><td><code>ID範囲開始(ID)</code> ／ <code>ID範囲終了()</code></td>
+<td>同一ラベルを持つ部品のIDを区別する。</td>
+</tr>
+<tr><td><code>セパレーター()</code> ／ <code>スペーサー([高さ])</code></td>
+<td>区切り線と余白。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="gui-api-status">登録・対応状態を調べる</h3>
+<p>API名の登録有無、引数数、状態、理由を取得できます。<code>API対応一覧()</code> は診断目的のため毎フレーム呼び出さないでください。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 状態 = GUI.API対応状態(&quot;ボタン&quot;)
+表示(状態[&quot;登録&quot;])
+表示(状態[&quot;最小引数&quot;])
+表示(状態[&quot;最大引数&quot;])
+表示(状態[&quot;状態&quot;])
+表示(長さ(GUI.API対応一覧()))</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">真
+1
+2
+未検証
+1163</code></pre></div>
+</details>
+<p>診断上の「未実装」「部分対応」「固定返却/要確認」「未検証」「未登録」などを区別します。「未検証」は動かないという意味ではなく、機能全体やOS別の動作をこの診断だけで保証しないという意味です。固定返却候補は自動抽出のため、意図した定数を含む場合があります。出力の登録数もバージョンによって変わります。</p>
+</section>
+<section id="gui-foundations"><h2>実用アプリへの発展</h2>
+<h3 id="gui-layout">制約幅と一覧の描画</h3>
+<p>横幅が変わっても部品の最小幅と伸縮比を使って配置し、狭い画面では縦方向に切り替える設計ができます。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 幅一覧 = GUI.制約幅([{&quot;最小&quot;: 120, &quot;伸縮&quot;: 1}, {&quot;最小&quot;: 200, &quot;伸縮&quot;: 2}], 620, 20)
+表示(幅一覧)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">[213.333, 386.667]</code></pre></div>
+</details>
+<p>制約幅は配列の幅を返す計算用APIで、レイアウトそのものやクリッピングを自動実行するわけではありません。幅が不足した場合は空配列です。</p>
+<p><code>仮想スクロール(総数, 行送り)</code>は固定高一覧の可視範囲を返すAPIです。<code>開始</code> は0始まり、<code>終了</code> は含みません。前余白・可視行・後余白の順に描画します。可変高行・ツリー管理や画面外へのキーボード移動は自動化しません。</p>
+<h3 id="gui-history">編集履歴を管理する</h3>
+<p>スナップショット文字列からUndo/Redoを管理します。戻り値を実際の文書へ適用し、保存時には保存点を設定します。</p>
+<div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_gui&quot; として GUI
+変数 履歴 = GUI.履歴作成(&quot;はじめ&quot;, 10)
+表明(履歴 &gt; 0, &quot;履歴を作れませんでした&quot;)
+表明(GUI.履歴追加(履歴, &quot;編集した内容&quot;, &quot;編集&quot;), &quot;追加できませんでした&quot;)
+表示(GUI.履歴戻す(履歴))
+表示(GUI.履歴やり直す(履歴))
+GUI.履歴破棄(履歴)</code></pre></div>
+<details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">はじめ
+編集した内容</code></pre></div>
+</details>
+<p>履歴APIは自動で文章を検出、永続化するものではありません。最大件数・バイト予算・破棄を管理して使います。</p>
+<h3 id="gui-actions">アクション、モーダル、バックグラウンド処理</h3>
+<ul><li><strong>共通アクション：</strong><code>アクション登録</code>、<code>アクションボタン</code>、<code>アクションメニュー</code>、<code>アクション受取</code>でボタン・メニューの要求を1回の実行へまとめます。登録は毎フレーム必要です。</li>
+<li><strong>フォーカス：</strong><code>フォーカス設定(0)</code>は次の対象部品へフォーカス要求。<code>フォーカストラバーサル</code>と組み合わせてキーボード操作を整えます。対象部品・IMEやモーダル等の制約があります。</li>
+<li><strong>モーダル：</strong><code>モーダル予約</code>から<code>ダイアログ開始</code>を呼び、真を返した場合に対応する<code>ダイアログ終了</code>を呼びます。前面だけを操作対象とする範囲付きAPIです。</li>
+<li><strong>別プロセスのタスク：</strong><code>非同期実行</code>は実行ファイルと引数を明示する形式に対応。<code>タスク状態</code>・<code>タスク通知</code>・<code>タスクキャンセル</code>・<code>タスク解放</code>を使い、取消要求と完了回収は区別してください。任意のはじむ関数をバックグラウンドで実行する形式は未対応です。信頼できる実行ファイルだけを指定します。</li>
+</ul>
+<h3 id="gui-application">実際のアプリ：棚番 Pro</h3>
+<p>GUIとSQLiteを組み合わせた公開教材。画面のイベントとデータベースの処理を分けることで、入力エラー・数量の制約・取引履歴・バックアップを実装しています。</p>
+<figure class="example-figure">
+<img src="../assets/examples/inventory-movement.webp" width="1200" height="872" loading="lazy" decoding="async" alt="棚番 Proの入庫・出庫画面、現数量・選択数量・用途と変更後の在庫の確認欄">
+<figcaption>棚番 Proの入出庫確認画面 · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/docs/movement.png">公開元の画像</a></figcaption>
+</figure>
+<p><code>./run.sh --demo</code> で専用の練習台帳を起動できます。先にREADMEの依存準備を実施してください。</p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/README.md">棚番の教材・起動手順</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/app.jp">画面のはじむコード</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/%E5%8F%B0%E5%B8%B3.jp">台帳のはじむコード</a></p>
+</section>
+<section id="gui-platforms"><h2>対応状況と制約</h2>
+<p>GUIは継続開発中です。以下は14.50.0の公式説明に基づきます。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">機能</th>
+<th scope="col">確認・制約</th>
+</tr>
+</thead>
+<tbody><tr><td>IME・日本語入力</td>
+<td>macOSのCocoa接続、LinuxのXIM確定文字、WindowsのIMM32経路を実装・回帰検査。実機IME操作・再変換やWindows TSF専用経路・Linuxの未確定文字/候補位置等は残課題。</td>
+</tr>
+<tr><td>アクセシビリティ</td>
+<td>macOSでボタン、通常入力等のNSAccessibility要素と入力通知を検証。一部の操作・役割に対応。VoiceOver実読み上げ、テーブル/ツリー構造、Windows UIA・Linux AT-SPIは未確認または未対応。</td>
+</tr>
+<tr><td>大きな一覧</td>
+<td>固定高行の仮想スクロール、コンボの可視候補最大8行。可変高行・ツリーやすべてのキーボード移動は自動化しない。</td>
+</tr>
+<tr><td>PDF・音声・3D等</td>
+<td>登録名があるだけで実用機能とは限らない。必要なAPIは <code>API対応状態</code> と仕様・実機動作で確認。</td>
+</tr>
+<tr><td>リロード・宣言的UI・開発ツール</td>
+<td>関連実装、利用方法、制約は公式のPhase別資料で確認。すべての機能・環境の完成を意味しない。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>ここでのGUI例は macOS arm64 上、はじむ v1.5.2 と公式レジストリ14.50.0で確認しました。ウィンドウ例ではテスト時のみ描画後に自動終了させ、初期化・描画・終了経路を確認。クリック・IME・支援技術の全操作、Windows/Linuxの実機動作は未確認です。</p>
+</section>
+<section id="gui-sources"><h2>公式資料</h2>
+<ul><li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">最新登録版のREADME（14.50.0）</a>：基盤APIと制約、環境準備。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/docs/TUTORIAL.md">チュートリアル</a>：ウィジェット、レイアウト、応用例。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/docs/REFERENCE.md">APIリファレンス</a>：Phase別一覧と新しい基盤API。過去版の表もあるため現在のAPI状態と照合。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/docs/APPLICATION_FOUNDATIONS_PLAN.md">アプリケーション基盤の設計・検証</a>：実装の範囲と進捗。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/CHANGELOG.md">変更履歴</a>／<a href="https://github.com/ReoShiozawa/hajimu_gui/tree/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/examples">公式サンプルコード</a>。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui">GitHubリポジトリ</a>。不具合は実行環境、登録版、再現できる最小のコードと一緒に報告すると調査しやすくなります。</li>
+</ul>
+</section>
         </div>
     </main>
 
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h4>ドキュメント</h4>
-                <ul>
-                    <li><a href="guide.html">始めるガイド</a></li>
-                    <li><a href="reference.html">リファレンス</a></li>
-                    <li><a href="examples.html">コード例</a></li>
-                    <li><a href="gui.html">GUI 開発</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>コミュニティ</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/discussions" target="_blank">ディスカッション</a></li>
-                </ul>
-            </div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.about">はじむについて</p><ul><li><a href="../index.html#features">言語の特徴</a></li><li><a href="guide.html">インストール</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.resources">ドキュメント</p><ul><li><a href="guide.html" data-i18n="footer.tutorial">入門ガイド</a></li><li><a href="reference.html" data-i18n="footer.api">リファレンス</a></li><li><a href="packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li><li><a href="examples.html" data-i18n="footer.codeex">コード例</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.community">コミュニティ</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu">GitHub</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues</a></li><li><a href="contributing.html" data-i18n="footer.contrib">貢献する</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.legal">ライセンス</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></li><li><a href="https://github.com/ReoShiozawa/hajimu-document">Documentation repository</a></li><li><a href="https://github.com/ReoShiozawa/hajimu_sample">Sample code</a></li></ul></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024-2026 はじむ プロジェクト. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>© 2024–2026 Hajimu Project / Reo Shiozawa</p></div>
     </footer>
 
     <button id="scrollTop">↑</button>
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/search-index.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

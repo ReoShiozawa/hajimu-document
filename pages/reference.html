@@ -3,625 +3,1301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ドキュメント - はじむ</title>
+    <title>言語リファレンス / Reference - はじむ</title>
+    <meta name="description" content="はじむ v1.5.2 言語仕様、全組み込みAPI名と引数数、数値計算、CLI、パッケージ管理、実行例。">
+    <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
     <noscript>
         <style>body { opacity: 1 !important; }</style>
     </noscript>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://reoshiozawa.github.io/hajimu-document/pages/reference.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="はじむ公式ドキュメント">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/reference.html">
+    <meta property="og:title" content="言語リファレンス / Reference - はじむ">
+    <meta property="og:description" content="はじむ v1.5.2 言語仕様、全組み込みAPI名と引数数、数値計算、CLI、パッケージ管理、実行例。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="言語リファレンス / Reference - はじむ">
+    <meta name="twitter:description" content="はじむ v1.5.2 言語仕様、全組み込みAPI名と引数数、数値計算、CLI、パッケージ管理、実行例。">
 </head>
 <body class="page-loading">
+    <a class="skip-link" href="#top">本文へ移動</a>
     <header>
         <div class="header-content">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">始</span>
-                <span>はじむ</span>
-            </a>
-            <button class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav>
+            <a href="../index.html" class="logo"><span class="logo-icon" aria-hidden="true">始</span><span>はじむ</span></a>
+            <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+            <nav id="site-navigation" aria-label="メインナビゲーション">
                 <a href="../index.html" data-i18n="nav.home">ホーム</a>
                 <a href="guide.html" data-i18n="nav.guide">始める</a>
-                <a href="reference.html" class="active" data-i18n="nav.reference">リファレンス</a>
-                <a href="examples.html" data-i18n="nav.examples">例</a>
-                <a href="gui.html">GUI</a>
+                <a href="reference.html" class="active" aria-current="page" data-i18n="nav.reference">リファレンス</a>
                 <a href="packages.html" data-i18n="nav.packages">パッケージ</a>
+                <a href="examples.html" data-i18n="nav.examples">作例</a>
+                <a href="gui.html">GUI</a>
                 <a href="plugins.html" data-i18n="nav.plugins">プラグイン開発</a>
                 <a href="faq.html" data-i18n="nav.faq">FAQ</a>
                 <a href="contributing.html" data-i18n="nav.contribute">貢献</a>
-                <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a>
-                <button id="lang-toggle" class="lang-toggle" data-i18n="lang.toggle">🇺🇸 English</button>
+                <a href="https://github.com/ReoShiozawa/hajimu">GitHub</a>
+                <button id="lang-toggle" class="lang-toggle" type="button" data-i18n="lang.toggle">English</button>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="top">
         <div class="page-section">
-            <h2 data-i18n="ref.title">リファレンスマニュアル</h2>
-            
-            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2rem; margin-top: 2rem;">
-                <div class="sidebar">
-                    <h3 data-i18n="ref.toc">目次</h3>
-                    <ul>
-                        <li><a href="#basics" data-i18n="ref.s.basics">基本構文</a></li>
-                        <li><a href="#types" data-i18n="ref.s.types">データ型</a></li>
-                        <li><a href="#operators" data-i18n="ref.s.operators">演算子</a></li>
-                        <li><a href="#control" data-i18n="ref.s.control">制御構造</a></li>
-                        <li><a href="#functions" data-i18n="ref.s.functions">関数</a></li>
-                        <li><a href="#arrays" data-i18n="ref.s.arrays">配列</a></li>
-                        <li><a href="#strings" data-i18n="ref.s.strings">文字列</a></li>
-                        <li><a href="#dicts" data-i18n="ref.s.dicts">辞書</a></li>
-                        <li><a href="#classes" data-i18n="ref.s.classes">クラス</a></li>
-                        <li><a href="#builtins" data-i18n="ref.s.builtins">組み込み関数</a></li>
-                        <li><a href="#platform" data-i18n="ref.s.platform">プラットフォーム定数</a></li>
-                        <li><a href="#plugins" data-i18n="ref.s.plugins">C拡張プラグイン</a></li>
-                        <li><a href="#packages" data-i18n="ref.s.packages">パッケージ管理</a></li>
-                    </ul>
-                </div>
+<h1><span class="i18n-ja-inline">言語リファレンス</span><span class="i18n-en-inline">Language reference</span></h1>
+<p><span class="i18n-ja-inline">対象：<strong>はじむ v1.5.2</strong>。文法・組み込み関数・システム機能の索引です。初めての方は <a href="guide.html"><span class="i18n-ja-inline">始めるガイド</span><span class="i18n-en-inline">Get started</span></a> から読むことを推奨します。</span><span class="i18n-en-inline">For <strong>Hajimu v1.5.2</strong>. Reference for syntax, built-ins and system features. If you are new to the language, begin with <a href="guide.html"><span class="i18n-ja-inline">始めるガイド</span><span class="i18n-en-inline">Get started</span></a>.</span></p>
+<p><span class="i18n-ja-inline">重要：型名・関数名・プラットフォーム名・引数順は公開版で確認しています。動作環境に依存する機能には注意を記載します。</span><span class="i18n-en-inline">Important: type/function/platform names and parameter order are checked against the published runtime. Platform-dependent features are noted.</span></p>
 
-                <div>
-                    <!-- 基本構文 -->
-                    <section id="basics">
-                        <h3>基本構文</h3>
-                        
-                        <h4>コメント</h4>
-                        <div class="code-example">
-<pre>// 単一行コメント
-/* 複数行
-   コメント */</pre>
-                        </div>
+<div role="navigation" aria-label="目次 / Contents" class="sidebar"><h2><span class="i18n-ja-inline">目次</span><span class="i18n-en-inline">Contents</span></h2>
+<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 .8rem"><li><a href="#basics"><span class="i18n-ja-inline">基本構文・字句・実行</span><span class="i18n-en-inline">Syntax, lexing and execution</span></a></li>
+<li><a href="#types"><span class="i18n-ja-inline">データ型・型の確認</span><span class="i18n-en-inline">Types and type checks</span></a></li>
+<li><a href="#operators"><span class="i18n-ja-inline">演算子と優先順位</span><span class="i18n-en-inline">Operators and precedence</span></a></li>
+<li><a href="#control"><span class="i18n-ja-inline">制御構造</span><span class="i18n-en-inline">Control flow</span></a></li>
+<li><a href="#functions"><span class="i18n-ja-inline">関数・スコープ・クロージャ</span><span class="i18n-en-inline">Functions, scope and closures</span></a></li>
+<li><a href="#arrays"><span class="i18n-ja-inline">配列・高階関数</span><span class="i18n-en-inline">Arrays and higher-order functions</span></a></li>
+<li><a href="#strings"><span class="i18n-ja-inline">UTF-8文字列・正規表現</span><span class="i18n-en-inline">UTF-8 strings and regular expressions</span></a></li>
+<li><a href="#dicts"><span class="i18n-ja-inline">辞書と集合</span><span class="i18n-en-inline">Dictionaries and sets</span></a></li>
+<li><a href="#classes"><span class="i18n-ja-inline">クラス・継承・メソッド</span><span class="i18n-en-inline">Classes, inheritance and methods</span></a></li>
+<li><a href="#errors"><span class="i18n-ja-inline">例外処理・診断</span><span class="i18n-en-inline">Exceptions and diagnostics</span></a></li>
+<li><a href="#modules"><span class="i18n-ja-inline">モジュール・名前空間</span><span class="i18n-en-inline">Modules and namespaces</span></a></li>
+<li><a href="#builtins"><span class="i18n-ja-inline">標準ライブラリ：基本API</span><span class="i18n-en-inline">Standard library: core API</span></a></li>
+<li><a href="#math"><span class="i18n-ja-inline">数学・ビット演算</span><span class="i18n-en-inline">Math and bitwise operations</span></a></li>
+<li><a href="#numeric"><span class="i18n-ja-inline">研究計算・統計・機械学習</span><span class="i18n-en-inline">Numerical computing, statistics and ML</span></a></li>
+<li><a href="#io"><span class="i18n-ja-inline">ファイル・CSV・JSON・システム</span><span class="i18n-en-inline">Files, CSV, JSON and system utilities</span></a></li>
+<li><a href="#network"><span class="i18n-ja-inline">HTTP・Webhook・WebSocket</span><span class="i18n-en-inline">HTTP, webhooks and WebSocket</span></a></li>
+<li><a href="#concurrency"><span class="i18n-ja-inline">非同期・並列・同期プリミティブ</span><span class="i18n-en-inline">Async, parallel and synchronization</span></a></li>
+<li><a href="#advanced"><span class="i18n-ja-inline">拡張構文・テスト</span><span class="i18n-en-inline">Advanced syntax and tests</span></a></li>
+<li><a href="#platform"><span class="i18n-ja-inline">プラットフォーム定数・移植性</span><span class="i18n-en-inline">Platform constants and portability</span></a></li>
+<li><a href="#cli"><span class="i18n-ja-inline">CLI・バイトコード・診断</span><span class="i18n-en-inline">CLI, HJPB and diagnostics</span></a></li>
+<li><a href="#plugins"><span class="i18n-ja-inline">C拡張プラグイン</span><span class="i18n-en-inline">Native extension plugins</span></a></li>
+<li><a href="#packages"><span class="i18n-ja-inline">パッケージ管理・再現可能性</span><span class="i18n-en-inline">Package management and reproducibility</span></a></li>
+<li><a href="#sources"><span class="i18n-ja-inline">仕様と検証範囲</span><span class="i18n-en-inline">Specification and verification scope</span></a></li>
+</ul>
+</div>
 
-                        <h4>変数宣言</h4>
-                        <div class="code-example">
-<pre>変数 名前 = "田中"
-変数 年齢 = 25
-定数 PI = 3.14159</pre>
-                        </div>
+<section id="basics"><h2><span class="i18n-ja-inline">基本構文・字句・実行</span><span class="i18n-en-inline">Syntax, lexing and execution</span></h2>
 
-                        <h4>表示（出力）</h4>
-                        <div class="code-example">
-<pre>表示("hello")
-表示("年齢:", 25)</pre>
-                        </div>
+<p><span class="i18n-ja-inline">このリファレンスは公開済み <strong>v1.5.2</strong> のAST実行系を対象とします。ソースはUTF-8で、改行・インデント・<code>終わり</code>（<code>end</code>）でブロックを構成します。</span><span class="i18n-en-inline">Targets the published <strong>v1.5.2</strong> AST runtime. Sources are UTF-8. Newlines and indentation delimit statements and block bodies; <code>終わり</code> (<code>end</code>) closes blocks.</span></p>
+<h3><span class="i18n-ja-inline">コメント・拡張子・名前</span><span class="i18n-en-inline">Comments, extensions and names</span></h3>
+<p><span class="i18n-ja-inline">行コメントは <code>#</code> と <code>//</code>。C言語形式の <code>/* ... */</code> コメントはv1.5.2で使用できません。識別子の先頭に数字は置けず、予約語と組み込み関数名・ランタイム定数は保護されています。</span><span class="i18n-en-inline">Line comments use <code>#</code> and <code>//</code>. C-style <code>/* ... */</code> comments are not supported by v1.5.2. Identifiers cannot begin with digits; keywords, built-in names and runtime constants are protected.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="comments" data-example-output="OK"># コメント
+// コメント
+// 複数行の内容も
+// 各行をコメントにする
+表示(&quot;OK&quot;)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>OK</pre></div>
+</details>
+<p><span class="i18n-ja-inline">ソースの拡張子は <code>.jp</code>、<code>.haj</code>、<code>.hajimu</code>。同じコードをどの拡張子でも扱えます。<code>変数</code> と <code>定数</code> はそれぞれ再代入可・不可です。</span><span class="i18n-en-inline">Source extensions are <code>.jp</code>, <code>.haj</code> and <code>.hajimu</code>. The same code can use any of these. <code>var</code> is reassignable, <code>const</code> is not.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="variables" data-example-output="太郎 75 100">変数 名前 = &quot;太郎&quot;
+変数 点数 = 70
+定数 満点 = 100
+点数 += 5
+表示(名前, 点数, 満点)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>太郎 75 100</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">日本語と英語の主要対応</span><span class="i18n-en-inline">Japanese and English keywords</span></h3>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語</span><span class="i18n-en-inline">Japanese</span></th><th scope="col"><span class="i18n-ja-inline">英語 alias</span><span class="i18n-en-inline">English aliases</span></th><th scope="col"><span class="i18n-ja-inline">意味</span><span class="i18n-en-inline">Meaning</span></th></tr>
+</thead><tbody><tr><td><code>変数 / 定数</code></td><td><code>var, let / const</code></td><td><span class="i18n-ja-inline">変数・定数の宣言</span><span class="i18n-en-inline">Declare variables/constants</span></td></tr>
+<tr><td><code>関数 / 戻す / 終わり</code></td><td><code>function, fn / return / end</code></td><td><span class="i18n-ja-inline">関数・戻り値・終端</span><span class="i18n-en-inline">Function/return/end</span></td></tr>
+<tr><td><code>もし / なら / それ以外もし / それ以外</code></td><td><code>if / then / elif, else_if / else</code></td><td><span class="i18n-ja-inline">条件分岐</span><span class="i18n-en-inline">Conditions</span></td></tr>
+<tr><td><code>条件 / の間</code></td><td><code>while / do</code></td><td><span class="i18n-ja-inline">条件ループ</span><span class="i18n-en-inline">Condition loop</span></td></tr>
+<tr><td><code>各 / の中 / 繰り返す</code></td><td><code>each / in / for, repeat</code></td><td><span class="i18n-ja-inline">反復</span><span class="i18n-en-inline">Iteration</span></td></tr>
+<tr><td><code>抜ける / 続ける</code></td><td><code>break / continue</code></td><td><span class="i18n-ja-inline">ループ制御</span><span class="i18n-en-inline">Loop control</span></td></tr>
+<tr><td><code>型 / 新規 / 初期化 / 自分 / 継承 / 親</code></td><td><code>class, type / new / init, constructor / self, this / extends / super</code></td><td><span class="i18n-ja-inline">オブジェクト指向</span><span class="i18n-en-inline">Object-oriented code</span></td></tr>
+<tr><td><code>試行 / 捕獲 / 最終 / 投げる</code></td><td><code>try / catch, except / finally / throw, raise</code></td><td><span class="i18n-ja-inline">例外処理</span><span class="i18n-en-inline">Exceptions</span></td></tr>
+<tr><td><code>取り込む / として</code></td><td><code>import, use / as</code></td><td><span class="i18n-ja-inline">モジュールの取り込み</span><span class="i18n-en-inline">Imports</span></td></tr>
+<tr><td><code>真 / 偽 / 無</code></td><td><code>true / false / null, nil, none</code></td><td><span class="i18n-ja-inline">リテラル</span><span class="i18n-en-inline">Literals</span></td></tr>
+<tr><td><code>かつ / または / でない</code></td><td><code>and / or / not</code></td><td><span class="i18n-ja-inline">論理演算</span><span class="i18n-en-inline">Logic</span></td></tr>
+</tbody></table>
+</div>
+<p><span class="i18n-ja-inline">主要aliasは同一のトークン・AST・評価器に接続します。英語構文はPythonやJavaScriptの完全互換でなく、字句の完全な対応は公開版の <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/src/lexer.c"><span class="i18n-ja-inline">lexer.c</span><span class="i18n-en-inline">lexer.c</span></a> を参照してください。</span><span class="i18n-en-inline">Aliases share tokens, AST and evaluator. English syntax is not fully Python or JavaScript compatible. See the released <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/src/lexer.c"><span class="i18n-ja-inline">lexer.c</span><span class="i18n-en-inline">lexer.c</span></a> for the complete keyword table.</span></p>
+<p><span class="i18n-ja-inline">スコープは現在の環境から親環境へ名前解決します。トップレベル文が順に実行され、その後 <code>メイン</code> 関数が存在すれば呼ばれます。</span><span class="i18n-en-inline">Names resolve through the current and parent scopes. Top-level statements execute in sequence, then a function named <code>メイン</code> is invoked if present.</span></p>
 
-                        <h4>ソース拡張子</h4>
-                        <p><code>.jp</code>、<code>.haj</code>、<code>.hajimu</code> をはじむソースとして利用できます。<code>.haj</code> / <code>.hajimu</code> は英語 alias を含む教材や海外向けコードにも向いています。</p>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <h4>英語 alias</h4>
-                        <p>v1.4.0 以降、主要な構文は英語 alias でも書けます。日本語構文と英語 alias は同じ実行系につながります。</p>
-                        <div class="code-example">
-<pre>function add(a, b):
-    return a + b
-end
+<section id="types"><h2><span class="i18n-ja-inline">データ型・型の確認</span><span class="i18n-en-inline">Types and type checks</span></h2>
 
-var total = 0
-for value in [1, 2, 3]:
-    total += value
-end
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">値の型</span><span class="i18n-en-inline">Type</span></th><th scope="col"><span class="i18n-ja-inline">例</span><span class="i18n-en-inline">Example</span></th><th scope="col"><span class="i18n-ja-inline">性質</span><span class="i18n-en-inline">Semantics</span></th></tr>
+</thead><tbody><tr><td><span class="i18n-ja-inline">数値</span><span class="i18n-en-inline">Number</span></td><td><code>1, 3.14, -3</code></td><td><span class="i18n-ja-inline">浮動小数点数、整数性を区別</span><span class="i18n-en-inline">Floating-point with integer distinction</span></td></tr>
+<tr><td><span class="i18n-ja-inline">文字列</span><span class="i18n-en-inline">String</span></td><td><code>&quot;こんにちは&quot;</code></td><td><span class="i18n-ja-inline">UTF-8テキスト</span><span class="i18n-en-inline">UTF-8 text</span></td></tr>
+<tr><td><span class="i18n-ja-inline">真偽値</span><span class="i18n-en-inline">Boolean</span></td><td><code>真, 偽</code></td><td><span class="i18n-ja-inline">論理値</span><span class="i18n-en-inline">Boolean values</span></td></tr>
+<tr><td><span class="i18n-ja-inline">無</span><span class="i18n-en-inline">Null</span></td><td><code>無, null</code></td><td><span class="i18n-ja-inline">値なし（表示はnull）</span><span class="i18n-en-inline">No value (prints as null)</span></td></tr>
+<tr><td><span class="i18n-ja-inline">配列</span><span class="i18n-en-inline">Array</span></td><td><code>[1, 2, 3]</code></td><td><span class="i18n-ja-inline">順序付きの値</span><span class="i18n-en-inline">Ordered values</span></td></tr>
+<tr><td><span class="i18n-ja-inline">辞書</span><span class="i18n-en-inline">Dictionary</span></td><td><code>{&quot;key&quot;: 1}</code></td><td><span class="i18n-ja-inline">キーと値</span><span class="i18n-en-inline">Key/value pairs</span></td></tr>
+<tr><td><span class="i18n-ja-inline">関数／組み込み</span><span class="i18n-en-inline">Function/built-in</span></td><td><code>関数 ...</code></td><td><span class="i18n-ja-inline">呼び出せる値</span><span class="i18n-en-inline">Callable values</span></td></tr>
+<tr><td><span class="i18n-ja-inline">型／インスタンス</span><span class="i18n-en-inline">Class/instance</span></td><td><code>新規 人(...)</code></td><td><span class="i18n-ja-inline">オブジェクト</span><span class="i18n-en-inline">Object</span></td></tr>
+<tr><td><span class="i18n-ja-inline">ジェネレータ</span><span class="i18n-en-inline">Generator</span></td><td><code>生成関数</code></td><td><span class="i18n-ja-inline">状態を持つ遅延生成</span><span class="i18n-en-inline">Stateful lazy generation</span></td></tr>
+<tr><td><span class="i18n-ja-inline">数値ベクトル／行列</span><span class="i18n-en-inline">Vector/matrix</span></td><td><code>ベクトル([1,2])</code></td><td><span class="i18n-ja-inline">連続数値バッファ</span><span class="i18n-en-inline">Numeric storage buffer</span></td></tr>
+</tbody></table>
+</div>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="numeric_literals" data-example-output="整数&#10;数値&#10;真&#10;真&#10;真&#10;512">表示(typeof(1))
+表示(typeof(1.5))
+表示(数値か(1.5))
+表示(型判定(1, &quot;整数&quot;))
+表示(型判定(1.5, &quot;小数&quot;))
+表示(2 ** 3 ** 2)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>整数
+数値
+真
+真
+真
+512</pre></div>
+</details>
+<p><span class="i18n-ja-inline">型注釈 <code>変数 数 は 数値 = 42</code> や関数引数の <code>は</code>（英語 <code>is</code>）は任意で付けられます。ただしv1.5.2は動的型の言語であり、例えば型注釈付き変数への異なる型の代入が受理される場合があります。静的な型保証に頼らず、<code>数値か</code> 等の判定・入力検査を行います。</span><span class="i18n-en-inline">Annotations such as <code>var x is number = 42</code> are optional. v1.5.2 is dynamically typed; an annotated variable may accept a value of another type. Do not rely on static type guarantees; use explicit checks.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="types" data-example-output="整数&#10;文字列&#10;真偽&#10;配列&#10;辞書&#10;null&#10;3.5&#10;6">変数 値 = 42
+表示(typeof(値))
+表示(typeof(&quot;文字&quot;))
+表示(typeof(真))
+表示(typeof([1, 2]))
+表示(typeof({&quot;名前&quot;: &quot;太郎&quot;}))
+表示(typeof(無))
+表示(文字列化(3.5))
+表示(数値化(&quot;5&quot;) + 1)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>整数
+文字列
+真偽
+配列
+辞書
+null
+3.5
+6</pre></div>
+</details>
+<p><span class="i18n-ja-inline">配列添字には整数値を使用。数値への変換に失敗すると <code>無</code> が返ることがあります。空の文字列・配列・辞書、数値0、NaN、無は真偽判定で偽になります。</span><span class="i18n-en-inline">Array indices must be integers. Number conversion can return null on invalid input. Empty strings/arrays/dictionaries, zero, NaN and null are false in condition tests.</span></p>
 
-print(add(total, 4))</pre>
-                        </div>
-                    </section>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                    <!-- データ型 -->
-                    <section id="types">
-                        <h3>データ型</h3>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>型</th>
-                                    <th>説明</th>
-                                    <th>例</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>数値</td>
-                                    <td>整数・小数</td>
-                                    <td>42, 3.14, -10</td>
-                                </tr>
-                                <tr>
-                                    <td>文字列</td>
-                                    <td>テキスト</td>
-                                    <td>"hello", '世界'</td>
-                                </tr>
-                                <tr>
-                                    <td>真偽値</td>
-                                    <td>論理値</td>
-                                    <td>真, 偽</td>
-                                </tr>
-                                <tr>
-                                    <td>配列</td>
-                                    <td>順序付きコレクション</td>
-                                    <td>[1, 2, 3]</td>
-                                </tr>
-                                <tr>
-                                    <td>辞書</td>
-                                    <td>キー・バリューペア</td>
-                                    <td>{"名前": "田中"}</td>
-                                </tr>
-                                <tr>
-                                    <td>無</td>
-                                    <td>空の値</td>
-                                    <td>無</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </section>
+<section id="operators"><h2><span class="i18n-ja-inline">演算子と優先順位</span><span class="i18n-en-inline">Operators and precedence</span></h2>
 
-                    <!-- 演算子 -->
-                    <section id="operators">
-                        <h3>演算子</h3>
-                        
-                        <h4>算術演算</h4>
-                        <table>
-                            <thead>
-                                <tr><th>演算子</th><th>説明</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>+</td><td>加算</td></tr>
-                                <tr><td>-</td><td>減算</td></tr>
-                                <tr><td>*</td><td>乗算</td></tr>
-                                <tr><td>/</td><td>除算</td></tr>
-                                <tr><td>%</td><td>剰余</td></tr>
-                                <tr><td>^</td><td>べき乗</td></tr>
-                            </tbody>
-                        </table>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">構文</span><span class="i18n-en-inline">Syntax</span></th><th scope="col"><span class="i18n-ja-inline">意味</span><span class="i18n-en-inline">Meaning</span></th></tr>
+</thead><tbody><tr><td><code>+ - * / %</code></td><td><span class="i18n-ja-inline">加減乗除・剰余（除算は実数を返し得る）</span><span class="i18n-en-inline">Arithmetic (division may produce a fraction)</span></td></tr>
+<tr><td><code>**</code></td><td><span class="i18n-ja-inline">べき乗。右結合：2 ** 3 ** 2 = 512</span><span class="i18n-en-inline">Exponentiation. Right associative: 2 ** 3 ** 2 = 512</span></td></tr>
+<tr><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td><span class="i18n-ja-inline">比較。等価比較は==、代入は=</span><span class="i18n-en-inline">Comparison, equality == versus assignment =</span></td></tr>
+<tr><td><code>かつ / and</code></td><td><span class="i18n-ja-inline">短絡論理積（真偽値を返す）</span><span class="i18n-en-inline">Short-circuit AND (returns boolean)</span></td></tr>
+<tr><td><code>または / or</code></td><td><span class="i18n-ja-inline">短絡論理和（真と評価された左辺、または右辺値）</span><span class="i18n-en-inline">Short-circuit OR (returns truthy left or right operand)</span></td></tr>
+<tr><td><code>でない / not</code></td><td><span class="i18n-ja-inline">論理否定</span><span class="i18n-en-inline">Logical NOT</span></td></tr>
+<tr><td><code>??</code></td><td><span class="i18n-ja-inline">左辺が無の場合のみ右辺</span><span class="i18n-en-inline">Null coalescing</span></td></tr>
+<tr><td><code>cond ? a : b</code></td><td><span class="i18n-ja-inline">三項条件演算</span><span class="i18n-en-inline">Conditional expression</span></td></tr>
+<tr><td><code>|&gt;</code></td><td><span class="i18n-ja-inline">左辺の値を右辺関数に渡す</span><span class="i18n-en-inline">Pipeline into function</span></td></tr>
+<tr><td><code>= += -= *= /=</code></td><td><span class="i18n-ja-inline">代入・複合代入</span><span class="i18n-en-inline">Assignment/compound assignment</span></td></tr>
+<tr><td><code>() [] .</code></td><td><span class="i18n-ja-inline">呼出・添字・メンバー</span><span class="i18n-en-inline">Call/index/member</span></td></tr>
+</tbody></table>
+</div>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="arithmetic" data-example-output="3.33333&#10;8&#10;1&#10;14&#10;20">表示(10 / 3)
+表示(2 ** 3)
+表示(10 % 3)
+表示(2 + 3 * 4)
+表示((2 + 3) * 4)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>3.33333
+8
+1
+14
+20</pre></div>
+</details>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="operators" data-example-output="ゲスト&#10;正&#10;真&#10;偽&#10;真&#10;8&#10;10">変数 名前 = 無
+表示(名前 ?? &quot;ゲスト&quot;)
+表示(5 &gt; 0 ? &quot;正&quot; : &quot;非正&quot;)
+表示(でない 偽)
+表示(真 かつ 偽)
+表示(偽 または 真)
+表示(ビット積(12, 10))
+関数 二倍(x):
+    戻す x * 2
+終わり
+表示(5 |&gt; 二倍)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>ゲスト
+正
+真
+偽
+真
+8
+10</pre></div>
+</details>
+<p><span class="i18n-ja-inline">主な優先順位は低い側から代入、パイプ、null合体、論理OR、論理AND、比較、加減、乗除剰余、べき乗、単項、後置呼出・添字・メンバーです。複数種類の演算が混じるときは括弧を明示してください。</span><span class="i18n-en-inline">Broad precedence from low to high: assignment, pipeline, null coalescing, OR, AND, comparisons, addition/subtraction, multiplication/division/remainder, power, unary, postfix operations. Use parentheses when mixing operators.</span></p>
+<p><span class="i18n-ja-inline">ゼロ除算、無効な演算、添字範囲外は診断を生じる場合があります。<code>型判定</code> や入力検証で防いでください。ビット演算は <a href="#math"><span class="i18n-ja-inline">数学・ビット演算</span><span class="i18n-en-inline">math and bitwise</span></a> の組み込み関数を参照。</span><span class="i18n-en-inline">Division by zero and invalid operations/indexing may raise runtime diagnostics. Validate input. For bitwise operations see <a href="#math"><span class="i18n-ja-inline">数学・ビット演算</span><span class="i18n-en-inline">math and bitwise</span></a>.</span></p>
 
-                        <h4>比較演算</h4>
-                        <table>
-                            <thead>
-                                <tr><th>演算子</th><th>説明</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>==</td><td>等しい</td></tr>
-                                <tr><td>!=</td><td>等しくない</td></tr>
-                                <tr><td>&lt;</td><td>より小さい</td></tr>
-                                <tr><td>&gt;</td><td>より大きい</td></tr>
-                                <tr><td>&lt;=</td><td>以下</td></tr>
-                                <tr><td>&gt;=</td><td>以上</td></tr>
-                            </tbody>
-                        </table>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <h4>論理演算</h4>
-                        <table>
-                            <thead>
-                                <tr><th>演算子</th><th>説明</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>かつ</td><td>AND</td></tr>
-                                <tr><td>または</td><td>OR</td></tr>
-                                <tr><td>ではない</td><td>NOT</td></tr>
-                            </tbody>
-                        </table>
-                    </section>
+<section id="control"><h2><span class="i18n-ja-inline">制御構造</span><span class="i18n-en-inline">Control flow</span></h2>
 
-                    <!-- 制御構造 -->
-                    <section id="control">
-                        <h3>制御構造</h3>
-
-                        <h4>条件分岐（if）</h4>
-                        <div class="code-example">
-<pre>もし x > 10 なら
-    表示("大きい")
-それ以外 もし x > 5 なら
-    表示("中くらい")
+<h3><span class="i18n-ja-inline">条件分岐</span><span class="i18n-en-inline">Conditions</span></h3>
+<p><span class="i18n-ja-inline">最初に真となった条件のブロックを実行します。<code>それ以外もし</code>（<code>elif</code>）を複数続けられます。</span><span class="i18n-en-inline">The first true branch runs. Chain multiple <code>それ以外もし</code> (<code>elif</code>) branches.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="if" data-example-output="良">変数 点数 = 85
+もし 点数 &gt;= 90 なら
+    表示(&quot;優&quot;)
+それ以外もし 点数 &gt;= 70 なら
+    表示(&quot;良&quot;)
 それ以外
-    表示("小さい")
-終わり</pre>
-                        </div>
-
-                        <h4>ループ（while）</h4>
-                        <div class="code-example">
-<pre>変数 i = 0
-繰り返す i &lt; 5:
-    表示(i)
-    i = i + 1
-終わり</pre>
-                        </div>
-
-                        <h4>ループ（for）</h4>
-                        <div class="code-example">
-<pre>繰り返す i から 0 まで 10:
-    表示(i)
-終わり</pre>
-                        </div>
-
-                        <h4>各要素ループ（foreach）</h4>
-                        <div class="code-example">
-<pre>変数 配列 = [1, 2, 3]
-各 n を 配列 の中:
-    表示(n)
-終わり</pre>
-                        </div>
-                    </section>
-
-                    <!-- 関数 -->
-                    <section id="functions">
-                        <h3>関数</h3>
-
-                        <h4>関数定義</h4>
-                        <div class="code-example">
-<pre>関数 足す(a, b):
-    戻す a + b
+    表示(&quot;再挑戦&quot;)
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>良</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">条件・範囲・要素ループ</span><span class="i18n-en-inline">Condition, range and element loops</span></h3>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">例</span><span class="i18n-en-inline">Form</span></th><th scope="col"><span class="i18n-ja-inline">反復の条件</span><span class="i18n-en-inline">Semantics</span></th></tr>
+</thead><tbody><tr><td><code>条件 条件式 の間</code></td><td><span class="i18n-ja-inline">真の間繰り返す。英語while/do</span><span class="i18n-en-inline">Repeat while true, English while/do</span></td></tr>
+<tr><td><code>i を 1 から 3 繰り返す</code></td><td><span class="i18n-ja-inline">1〜3（両端を含む）</span><span class="i18n-en-inline">Inclusive counting loop 1 to 3</span></td></tr>
+<tr><td><code>for item in items:</code></td><td><span class="i18n-ja-inline">配列・文字列の要素、辞書のキーを走査</span><span class="i18n-en-inline">Iterate arrays/strings or dictionary keys</span></td></tr>
+<tr><td><code>抜ける / 続ける</code></td><td><span class="i18n-ja-inline">最内側ループを終了／次の反復へ</span><span class="i18n-en-inline">Break/continue the current loop</span></td></tr>
+</tbody></table>
+</div>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="loops" data-example-output="3&#10;1&#10;2&#10;3&#10;赤&#10;青">変数 合計 = 0
+条件 合計 &lt; 3 の間
+    合計 += 1
 終わり
+表示(合計)
+i を 1 から 3 繰り返す
+    表示(i)
+終わり
+for item in [&quot;赤&quot;, &quot;青&quot;]:
+    表示(item)
+end</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>3
+1
+2
+3
+赤
+青</pre></div>
+</details>
+<p><span class="i18n-ja-inline">範囲生成関数 <code>range</code>（<code>範囲</code>）は終端を含まないため、範囲ループと使い分けます。</span><span class="i18n-en-inline">The range function produces a half-open interval, unlike counting loops.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="range" data-example-output="[0, 1, 2, 3, 4]&#10;[2, 3, 4]&#10;[0, 2, 4, 6, 8]">表示(範囲(5))
+表示(範囲(2, 5))
+表示(範囲(0, 10, 2))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[0, 1, 2, 3, 4]
+[2, 3, 4]
+[0, 2, 4, 6, 8]</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">選択文とループ制御</span><span class="i18n-en-inline">Switch and loop control</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="control_advanced" data-example-output="1&#10;3&#10;二">変数 数列 = [1, 2, 3, 4, 5]
+for n in 数列:
+    if n == 2 then
+        continue
+    end
+    if n == 4 then
+        break
+    end
+    print(n)
+end
+変数 選択値 = 2
+選択 選択値:
+    場合 1:
+        表示(&quot;一&quot;)
+    場合 2:
+        表示(&quot;二&quot;)
+    既定:
+        表示(&quot;その他&quot;)
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>1
+3
+二</pre></div>
+</details>
 
-表示(足す(3, 5))  // → 8</pre>
-                        </div>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <h4>デフォルト引数</h4>
-                        <div class="code-example">
-<pre>関数 挨拶(名前, 敬語 = 偽):
-    もし 敬語 なら
-        表示("いらっしゃいませ、" + 名前 + "様")
-    それ以外
-        表示("こんにちは、" + 名前)
+<section id="functions"><h2><span class="i18n-ja-inline">関数・スコープ・クロージャ</span><span class="i18n-en-inline">Functions, scope and closures</span></h2>
+
+<h3><span class="i18n-ja-inline">引数と戻り値</span><span class="i18n-en-inline">Parameters and return values</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="function" data-example-output="こんにちは、ゲスト&#10;こんにちは、太郎">関数 挨拶(名前 = &quot;ゲスト&quot;):
+    戻す &quot;こんにちは、&quot; + 名前
+終わり
+表示(挨拶())
+表示(挨拶(&quot;太郎&quot;))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>こんにちは、ゲスト
+こんにちは、太郎</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">型注釈、可変長引数、スプレッド、分解代入</span><span class="i18n-en-inline">Annotations, variadics, spreading and destructuring</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="typed" data-example-output="24">関数 二倍(数 は 数値) は 数値:
+    戻す 数 * 2
+終わり
+表示(二倍(12))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>24</pre></div>
+</details>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="variadic" data-example-output="10&#10;1 2 3">関数 合計(*数列):
+    変数 結果 = 0
+    for value in 数列:
+        結果 += value
+    end
+    戻す 結果
+終わり
+変数 元 = [1, 2, 3]
+表示(合計(...元, 4))
+変数 [a, b, c] = 元
+表示(a, b, c)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>10
+1 2 3</pre></div>
+</details>
+<p><span class="i18n-ja-inline"><code>*引数</code> は残りの引数を配列として受け取り、<code>...配列</code> は配列を呼び出し時に展開します。<code>変数 [a,b,c] = 元</code> は配列要素を変数に分解します。</span><span class="i18n-en-inline">A starred parameter gathers remaining arguments; <code>...array</code> spreads values into a call. Array destructuring binds individual elements.</span></p>
+<h3><span class="i18n-ja-inline">ラムダとクロージャ</span><span class="i18n-en-inline">Lambdas and closures</span></h3>
+<p><span class="i18n-ja-inline">無名関数 <code>関数(x): ... 終わり</code> は値として扱えます。定義時の親環境を保持するため、関数を返してからも外側の変数を参照できます。</span><span class="i18n-en-inline">An anonymous function is a first-class value. It retains its defining environment, letting it use captured variables after the outer function returns.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="closures" data-example-output="15">関数 掛け算器(倍率):
+    戻す 関数(x):
+        戻す x * 倍率
     終わり
 終わり
+変数 三倍 = 掛け算器(3)
+表示(三倍(5))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>15</pre></div>
+</details>
+<p><span class="i18n-ja-inline">通常の関数引数は評価して渡されます。値型ごとのコピー・変更・状態共有の挙動が異なるため、可変なコレクションや並行処理での変更には注意してください。</span><span class="i18n-en-inline">Ordinary arguments are evaluated before calling. Copying, mutation and state sharing vary by value type, so take care with mutable collections and concurrent operations.</span></p>
 
-挨拶("田中")           // こんにちは、田中
-挨拶("田中", 真)      // いらっしゃいませ、田中様</pre>
-                        </div>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <h4>可変長引数</h4>
-                        <div class="code-example">
-<pre>関数 合計(*数字):
-    変数 合 = 0
-    各 n を 数字 の中:
-        合 = 合 + n
-    終わり
-    戻す 合
+<section id="arrays"><h2><span class="i18n-ja-inline">配列・高階関数</span><span class="i18n-en-inline">Arrays and higher-order functions</span></h2>
+
+<p><span class="i18n-ja-inline">添字は0始まりで、負の添字は末尾から数えます。通常の配列は異なる型の値を混在できます。<code>追加</code>・<code>削除</code>・<code>末尾削除</code> は配列を変更し、<code>ソート</code>・<code>逆順</code>・<code>スライス</code> は結果の配列を返します。</span><span class="i18n-en-inline">Array indices are zero-based; negative indices count from the end. Arrays can hold mixed types. append/remove/pop mutate the array, while sort/reverse/slice return arrays.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="array" data-example-output="70 90&#10;[70, 85, 90, 100]&#10;100&#10;4&#10;[70, 85]">変数 得点 = [70, 80, 90]
+表示(得点[0], 得点[-1])
+追加(得点, 100)
+得点[1] = 85
+表示(得点)
+表示(末尾削除(得点))
+表示(長さ(得点))
+表示(スライス(得点, 0, 2))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>70 90
+[70, 85, 90, 100]
+100
+4
+[70, 85]</pre></div>
+</details>
+<p><span class="i18n-ja-inline">通常配列を別の変数へ代入した場合、添字への代入は元の配列に反映されないことをv1.5.2で確認しています。ネイティブプラグインやジェネレータ状態は同様とは限りません。</span><span class="i18n-en-inline">With an ordinary array copied into a second variable, indexed assignment does not change the original in the tested v1.5.2 code. Native plugin and generator state need not behave this way.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="array_copy" data-example-output="[3, 1, 2] [8, 1, 2]&#10;[1, 2, 3] [3, 1, 2]">var original = [3, 1, 2]
+var changed = original
+changed[0] = 8
+print(original, changed)
+print(sort(original), original)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[3, 1, 2] [8, 1, 2]
+[1, 2, 3] [3, 1, 2]</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">配列内包表記</span><span class="i18n-en-inline">Array comprehensions</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="comprehension" data-example-output="[4, 16]&#10;[2, 4, 6, 8, 10]">変数 数列 = [1, 2, 3, 4, 5]
+変数 二乗 = [n * n を n から 数列 もし n % 2 == 0]
+表示(二乗)
+変数 doubled = [n * 2 to n from 数列]
+表示(doubled)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[4, 16]
+[2, 4, 6, 8, 10]</pre></div>
+</details>
+<p><span class="i18n-ja-inline">基本形式は <code>[式 を 変数 から 元配列 もし 条件]</code>、英語aliasでは <code>[式 to 変数 from 元配列 if 条件]</code>。Pythonの <code>[x for x in xs]</code> は使用できません。条件は省略できます。</span><span class="i18n-en-inline">Form: <code>[expression を variable から array もし condition]</code>, or aliases <code>[expression to variable from array if condition]</code>. Python-style <code>[x for x in xs]</code> is not supported. The condition is optional.</span></p>
+<h3><span class="i18n-ja-inline">map・filter・reduce</span><span class="i18n-en-inline">map, filter and reduce</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="higher_order" data-example-output="[2, 4, 6, 8]&#10;[2, 4]&#10;10">関数 二倍(x):
+    戻す x * 2
 終わり
+関数 偶数か(x):
+    戻す x % 2 == 0
+終わり
+関数 合計(acc, x):
+    戻す acc + x
+終わり
+変数 数列 = [1, 2, 3, 4]
+表示(変換(数列, 二倍))
+表示(抽出(数列, 偶数か))
+表示(集約(数列, 合計, 0))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[2, 4, 6, 8]
+[2, 4]
+10</pre></div>
+</details>
+<details><summary><span class="i18n-ja-inline">配列・高階関数の全API（v1.5.2）</span><span class="i18n-en-inline">Array and higher-order API (v1.5.2)</span></summary><div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>追加</code></td><td><code>append</code>、<code>push</code></td><td>2</td><td><span class="i18n-ja-inline">配列の末尾に追加</span><span class="i18n-en-inline">Append to array</span></td></tr>
+<tr><td><code>削除</code></td><td><code>remove</code>、<code>delete</code></td><td>2</td><td><span class="i18n-ja-inline">指定添字の要素を削除</span><span class="i18n-en-inline">Remove element by index</span></td></tr>
+<tr><td><code>末尾削除</code></td><td><code>pop</code></td><td>1</td><td><span class="i18n-ja-inline">末尾要素を削除して返す</span><span class="i18n-en-inline">Remove and return last item</span></td></tr>
+<tr><td><code>挿入</code></td><td><code>insert</code></td><td>3</td><td><span class="i18n-ja-inline">指定位置に挿入</span><span class="i18n-en-inline">Insert at position</span></td></tr>
+<tr><td><code>ソート</code></td><td><code>sort</code></td><td>1</td><td><span class="i18n-ja-inline">整列した配列を返す</span><span class="i18n-en-inline">Return sorted array</span></td></tr>
+<tr><td><code>逆順</code></td><td><code>reverse</code></td><td>1</td><td><span class="i18n-ja-inline">逆順の配列を返す</span><span class="i18n-en-inline">Return reversed array</span></td></tr>
+<tr><td><code>スライス</code></td><td><code>slice</code></td><td>2–3</td><td><span class="i18n-ja-inline">開始〜終了未満を取り出す</span><span class="i18n-en-inline">Slice from start to exclusive end</span></td></tr>
+<tr><td><code>位置</code></td><td><code>index_of</code></td><td>2</td><td><span class="i18n-ja-inline">値を探し添字または-1を返す</span><span class="i18n-en-inline">Find index, or -1</span></td></tr>
+<tr><td><code>存在</code></td><td><code>contains</code></td><td>2</td><td><span class="i18n-ja-inline">配列内に値が存在するか</span><span class="i18n-en-inline">Check array membership</span></td></tr>
+<tr><td><code>範囲</code></td><td><code>range</code></td><td>1–3</td><td><span class="i18n-ja-inline">半開区間の数列を作る</span><span class="i18n-en-inline">Make a half-open range</span></td></tr>
+<tr><td><code>探す</code></td><td><code>find_item</code></td><td>2</td><td><span class="i18n-ja-inline">条件に合う最初の要素</span><span class="i18n-en-inline">Find first matching item</span></td></tr>
+<tr><td><code>全て</code></td><td><code>every</code></td><td>2</td><td><span class="i18n-ja-inline">全要素が条件を満たすか</span><span class="i18n-en-inline">Check all items</span></td></tr>
+<tr><td><code>一つでも</code></td><td><code>some</code></td><td>2</td><td><span class="i18n-ja-inline">一つでも条件を満たすか</span><span class="i18n-en-inline">Check any item</span></td></tr>
+<tr><td><code>一意</code></td><td><code>unique</code></td><td>1</td><td><span class="i18n-ja-inline">重複のない配列</span><span class="i18n-en-inline">Unique items</span></td></tr>
+<tr><td><code>圧縮</code></td><td><code>zip</code></td><td>2</td><td><span class="i18n-ja-inline">2配列の要素を組み合わせる</span><span class="i18n-en-inline">Zip two arrays</span></td></tr>
+<tr><td><code>平坦化</code></td><td><code>flat</code></td><td>1</td><td><span class="i18n-ja-inline">配列の平坦化</span><span class="i18n-en-inline">Flatten array</span></td></tr>
+<tr><td><code>比較ソート</code></td><td><code>sort_by</code></td><td>2</td><td><span class="i18n-ja-inline">比較関数で整列</span><span class="i18n-en-inline">Sort with comparator</span></td></tr>
+<tr><td><code>変換</code></td><td><code>map</code></td><td>2</td><td><span class="i18n-ja-inline">各要素を関数で変換</span><span class="i18n-en-inline">Map each item</span></td></tr>
+<tr><td><code>抽出</code></td><td><code>filter</code></td><td>2</td><td><span class="i18n-ja-inline">条件に合う要素を抽出</span><span class="i18n-en-inline">Filter matching items</span></td></tr>
+<tr><td><code>集約</code></td><td><code>reduce</code></td><td>3</td><td><span class="i18n-ja-inline">配列・関数・初期値で集約</span><span class="i18n-en-inline">Reduce with callback and initial value</span></td></tr>
+<tr><td><code>反復</code></td><td><code>for_each_value</code></td><td>2</td><td><span class="i18n-ja-inline">各要素に関数を適用</span><span class="i18n-en-inline">Invoke function for each item</span></td></tr>
+</tbody></table>
+</div>
+</details>
 
-表示(合計(1, 2, 3, 4, 5))  // → 15</pre>
-                        </div>
-                    </section>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                    <!-- 配列 -->
-                    <section id="arrays">
-                        <h3>配列</h3>
+<section id="strings"><h2><span class="i18n-ja-inline">UTF-8文字列・正規表現</span><span class="i18n-en-inline">UTF-8 strings and regular expressions</span></h2>
 
-                        <h4>配列の作成と操作</h4>
-                        <div class="code-example">
-<pre>変数 配列 = [1, 2, 3, 4, 5]
+<p><span class="i18n-ja-inline">文字列の長さと添字はUTF-8のUnicode文字単位で、負の添字にも対応します。<code>部分文字列(文字列, 開始 [, 文字数])</code> の第3引数は終了位置ではなく長さです。結合文字や絵文字の書記素と、コードポイントの数は一致しない場合があります。</span><span class="i18n-en-inline">UTF-8 string length and indexing count Unicode characters and allow negative indexing. The third <code>substring(text, start [, count])</code> argument is a count, not an ending index. Grapheme clusters can differ from code-point counts.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="strings" data-example-output="5&#10;こ は&#10;んにち&#10;さようにちは&#10;a-b-c&#10;花子さん、3回目">変数 文 = &quot;こんにちは&quot;
+表示(長さ(文))
+表示(文[0], 文[-1])
+表示(部分文字列(文, 1, 3))
+表示(置換(文, &quot;こん&quot;, &quot;さよう&quot;))
+表示(結合(分割(&quot;a,b,c&quot;, &quot;,&quot;), &quot;-&quot;))
+変数 名前 = &quot;花子&quot;
+表示(&quot;{名前}さん、{1 + 2}回目&quot;)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>5
+こ は
+んにち
+さようにちは
+a-b-c
+花子さん、3回目</pre></div>
+</details>
+<p><span class="i18n-ja-inline">注意：<code>検索</code>（<code>find</code>）の返却値はv1.5.2ではUTF-8バイト位置です。日本語の文字添字と直接同じとして使わないでください。</span><span class="i18n-en-inline">In v1.5.2, <code>find</code> returns a UTF-8 byte offset, not a character index. Do not mix them.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="string_search" data-example-output="3&#10;い&#10;cde">表示(検索(&quot;あいう&quot;, &quot;い&quot;))
+表示(部分文字列(&quot;あいう&quot;, 1, 1))
+表示(部分文字列(&quot;abcdef&quot;, 2, 3))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>3
+い
+cde</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">文字コード・補間・複数行文字列</span><span class="i18n-en-inline">Character codes, interpolation, multiline strings</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="utf8" data-example-output="3&#10;い&#10;12354&#10;あ">表示(長さ(&quot;あいう&quot;))
+表示(&quot;あいう&quot;[1])
+表示(文字コード(&quot;あ&quot;))
+表示(コード文字(12354))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>3
+い
+12354
+あ</pre></div>
+</details>
+<p><span class="i18n-ja-inline">文字列の <code>{式}</code> に値を展開できます。複数行は三重引用符の文字列で表現できます。正規表現はPOSIX拡張形式を基本とし、他言語の拡張構文を前提としないでください。</span><span class="i18n-en-inline">String interpolation uses <code>{expression}</code>; triple quotes hold multiline text. Regular expressions use POSIX extended syntax; do not assume extensions from other engines.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="regex" data-example-output="真&#10;[123, 123]&#10;AX BX">表示(正規一致(&quot;abc123&quot;, &quot;^[a-z]+[0-9]+$&quot;))
+表示(正規検索(&quot;id=123&quot;, &quot;([0-9]+)&quot;))
+表示(正規置換(&quot;A12 B34&quot;, &quot;[0-9]+&quot;, &quot;X&quot;))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>真
+[123, 123]
+AX BX</pre></div>
+</details>
+<details><summary><span class="i18n-ja-inline">文字列・正規表現の全API（v1.5.2）</span><span class="i18n-en-inline">String and regex API (v1.5.2)</span></summary><div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>部分文字列</code></td><td><code>substring</code>、<code>slice_text</code></td><td>2–3</td><td><span class="i18n-ja-inline">開始文字位置と任意の文字数で抽出</span><span class="i18n-en-inline">Substring by start and optional character count</span></td></tr>
+<tr><td><code>始まる</code></td><td><code>starts_with</code>、<code>startsWith</code></td><td>2</td><td><span class="i18n-ja-inline">接頭辞の一致</span><span class="i18n-en-inline">Check prefix</span></td></tr>
+<tr><td><code>終わる</code></td><td><code>ends_with</code>、<code>endsWith</code></td><td>2</td><td><span class="i18n-ja-inline">接尾辞の一致</span><span class="i18n-en-inline">Check suffix</span></td></tr>
+<tr><td><code>文字コード</code></td><td><code>char_code</code>、<code>charCodeAt</code></td><td>1–2</td><td><span class="i18n-ja-inline">Unicodeコードポイントを取得</span><span class="i18n-en-inline">Get character code point</span></td></tr>
+<tr><td><code>コード文字</code></td><td><code>from_char_code</code>、<code>fromCharCode</code></td><td>1</td><td><span class="i18n-ja-inline">コードポイントから文字を作る</span><span class="i18n-en-inline">Character from code point</span></td></tr>
+<tr><td><code>繰り返し</code></td><td><code>repeat_string</code></td><td>2</td><td><span class="i18n-ja-inline">文字列の反復</span><span class="i18n-en-inline">Repeat string</span></td></tr>
+<tr><td><code>分割</code></td><td><code>split</code></td><td>2</td><td><span class="i18n-ja-inline">区切り文字列で分割</span><span class="i18n-en-inline">Split string</span></td></tr>
+<tr><td><code>結合</code></td><td><code>join</code></td><td>2</td><td><span class="i18n-ja-inline">配列の要素を連結</span><span class="i18n-en-inline">Join array items</span></td></tr>
+<tr><td><code>検索</code></td><td><code>find</code></td><td>2</td><td><span class="i18n-ja-inline">UTF-8バイト位置（未発見-1）</span><span class="i18n-en-inline">UTF-8 byte offset, or -1</span></td></tr>
+<tr><td><code>置換</code></td><td><code>replace</code></td><td>3</td><td><span class="i18n-ja-inline">文字列を置換</span><span class="i18n-en-inline">Replace occurrences</span></td></tr>
+<tr><td><code>大文字</code></td><td><code>upper</code></td><td>1</td><td><span class="i18n-ja-inline">大文字化</span><span class="i18n-en-inline">Uppercase</span></td></tr>
+<tr><td><code>小文字</code></td><td><code>lower</code></td><td>1</td><td><span class="i18n-ja-inline">小文字化</span><span class="i18n-en-inline">Lowercase</span></td></tr>
+<tr><td><code>空白除去</code></td><td><code>trim</code></td><td>1</td><td><span class="i18n-ja-inline">前後の空白を除去</span><span class="i18n-en-inline">Trim leading/trailing whitespace</span></td></tr>
+<tr><td><code>正規一致</code></td><td><code>regex_match</code></td><td>2</td><td><span class="i18n-ja-inline">正規表現の一致判定</span><span class="i18n-en-inline">Regex matching</span></td></tr>
+<tr><td><code>正規検索</code></td><td><code>regex_search</code></td><td>2</td><td><span class="i18n-ja-inline">マッチと捕獲グループ</span><span class="i18n-en-inline">Match and groups</span></td></tr>
+<tr><td><code>正規置換</code></td><td><code>regex_replace</code></td><td>3</td><td><span class="i18n-ja-inline">正規表現による置換</span><span class="i18n-en-inline">Regex replacement</span></td></tr>
+</tbody></table>
+</div>
+</details>
 
-// アクセス
-表示(配列[0])      // → 1
-表示(配列[-1])     // → 5
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-// 追加
-追加(配列, 6)
+<section id="dicts"><h2><span class="i18n-ja-inline">辞書と集合</span><span class="i18n-en-inline">Dictionaries and sets</span></h2>
 
-// 削除
-削除(配列, 0)
+<p><span class="i18n-ja-inline">辞書は文字列キーを使って値に名前を付けるコレクションです。存在確認は <code>含む</code>、値の一覧には <code>値一覧</code> を使用します。<code>長さ(辞書)</code> は要素数を返す関数として使えないため、<code>長さ(キー(辞書))</code> を使います。</span><span class="i18n-en-inline">Dictionaries map string keys to values. Use <code>has</code> for membership and <code>values</code> for values. Use <code>len(keys(dict))</code> to count entries; <code>len(dict)</code> does not give the dictionary size.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="dictionary" data-example-output="太郎&#10;90&#10;真&#10;偽&#10;[名前, 点数, 学年]&#10;[太郎, 90, 3]">変数 生徒 = {&quot;名前&quot;: &quot;太郎&quot;, &quot;点数&quot;: 85}
+表示(生徒[&quot;名前&quot;])
+生徒[&quot;点数&quot;] = 90
+生徒[&quot;学年&quot;] = 3
+表示(生徒[&quot;点数&quot;])
+表示(含む(生徒, &quot;学年&quot;))
+表示(含む(生徒, &quot;住所&quot;))
+表示(キー(生徒))
+表示(値一覧(生徒))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>太郎
+90
+真
+偽
+[名前, 点数, 学年]
+[太郎, 90, 3]</pre></div>
+</details>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="dict_missing" data-example-output="null&#10;偽&#10;1">変数 情報 = {&quot;名前&quot;: &quot;花子&quot;}
+表示(情報[&quot;不明&quot;])
+表示(含む(情報, &quot;不明&quot;))
+表示(長さ(キー(情報)))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>null
+偽
+1</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">集合演算</span><span class="i18n-en-inline">Set operations</span></h3>
+<p><span class="i18n-ja-inline">集合は重複を除いた値のまとまりです。集合の表示形式や順序に依存せず、要素の有無・集合演算で扱います。</span><span class="i18n-en-inline">A set contains unique values. Use membership and set operations instead of depending on display order.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="sets" data-example-output="真&#10;[2, 3]&#10;[1]">変数 A = 集合(1, 2, 2, 3)
+変数 B = 集合(2, 3, 4)
+表示(集合含む(A, 2))
+表示(積集合(A, B))
+表示(差集合(A, B))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>真
+[2, 3]
+[1]</pre></div>
+</details>
+<details><summary><span class="i18n-ja-inline">辞書・集合の全API（v1.5.2）</span><span class="i18n-en-inline">Dictionary and set API (v1.5.2)</span></summary><div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>キー</code></td><td><code>keys</code></td><td>1</td><td><span class="i18n-ja-inline">キーの配列</span><span class="i18n-en-inline">Array of keys</span></td></tr>
+<tr><td><code>値一覧</code></td><td><code>values</code></td><td>1</td><td><span class="i18n-ja-inline">値の配列</span><span class="i18n-en-inline">Array of values</span></td></tr>
+<tr><td><code>含む</code></td><td><code>has</code></td><td>2</td><td><span class="i18n-ja-inline">キーの存在を確認</span><span class="i18n-en-inline">Test key membership</span></td></tr>
+<tr><td><code>集合</code></td><td><code>set</code></td><td>0+</td><td><span class="i18n-ja-inline">集合を作成</span><span class="i18n-en-inline">Create set</span></td></tr>
+<tr><td><code>集合追加</code></td><td><code>set_add</code></td><td>2</td><td><span class="i18n-ja-inline">集合へ追加</span><span class="i18n-en-inline">Add to set</span></td></tr>
+<tr><td><code>集合削除</code></td><td><code>set_remove</code></td><td>2</td><td><span class="i18n-ja-inline">集合から削除</span><span class="i18n-en-inline">Remove from set</span></td></tr>
+<tr><td><code>集合含む</code></td><td><code>set_contains</code></td><td>2</td><td><span class="i18n-ja-inline">集合に要素があるか</span><span class="i18n-en-inline">Set membership</span></td></tr>
+<tr><td><code>和集合</code></td><td><code>set_union</code></td><td>2</td><td><span class="i18n-ja-inline">和集合</span><span class="i18n-en-inline">Set union</span></td></tr>
+<tr><td><code>積集合</code></td><td><code>set_intersection</code></td><td>2</td><td><span class="i18n-ja-inline">積集合</span><span class="i18n-en-inline">Set intersection</span></td></tr>
+<tr><td><code>差集合</code></td><td><code>set_difference</code></td><td>2</td><td><span class="i18n-ja-inline">差集合</span><span class="i18n-en-inline">Set difference</span></td></tr>
+</tbody></table>
+</div>
+</details>
 
-// 長さ
-表示(長さ(配列))</pre>
-                        </div>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <h4>リスト内包表記</h4>
-                        <div class="code-example">
-<pre>// 基本形式
-変数 倍 = [n * 2 を n から [1, 2, 3]]
-表示(倍)  // → [2, 4, 6]
+<section id="classes"><h2><span class="i18n-ja-inline">クラス・継承・メソッド</span><span class="i18n-en-inline">Classes, inheritance and methods</span></h2>
 
-// 条件付き
-変数 偶数 = [n を n から [1, 2, 3, 4, 5] もし n % 2 == 0]
-表示(偶数)  // → [2, 4]
-
-// 複合
-変数 処理 = [n * n を n から [1, 2, 3] もし n > 1]
-表示(処理)  // → [4, 9]</pre>
-                        </div>
-
-                        <h4>配列メソッド</h4>
-                        <table>
-                            <thead>
-                                <tr><th>メソッド</th><th>説明</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>ソート(配列)</td><td>ソート</td></tr>
-                                <tr><td>逆順(配列)</td><td>逆順</td></tr>
-                                <tr><td>スライス(配列, 開始, 終了)</td><td>部分配列</td></tr>
-                                <tr><td>位置(配列, 値)</td><td>インデックス取得</td></tr>
-                                <tr><td>存在(配列, 値)</td><td>存在確認</td></tr>
-                            </tbody>
-                        </table>
-                    </section>
-
-                    <!-- 文字列 -->
-                    <section id="strings">
-                        <h3>文字列</h3>
-
-                        <h4>文字列操作</h4>
-                        <div class="code-example">
-<pre>変数 文 = "こんにちは"
-
-// 長さ
-表示(長さ(文))  // → 5
-
-// 部分文字列
-表示(部分文字列(文, 0, 3))  // → こんに
-
-// 置換
-変数 新文 = 置換(文, "こん", "さよう")
-表示(新文)  // → さようにちは
-
-// 大文字・小文字
-表示(大文字("hello"))  // → HELLO
-表示(小文字("HELLO"))  // → hello</pre>
-                        </div>
-
-                        <h4>文字列メソッド</h4>
-                        <table>
-                            <thead>
-                                <tr><th>メソッド</th><th>説明</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>始まる(文字列, 接頭辞)</td><td>開始確認</td></tr>
-                                <tr><td>終わる(文字列, 接尾辞)</td><td>終了確認</td></tr>
-                                <tr><td>繰り返し(文字列, 回数)</td><td>繰り返し</td></tr>
-                                <tr><td>分割(文字列, 区切り文字)</td><td>分割</td></tr>
-                                <tr><td>結合(配列, 区切り文字)</td><td>結合</td></tr>
-                            </tbody>
-                        </table>
-                    </section>
-
-                    <!-- 辞書 -->
-                    <section id="dicts">
-                        <h3>辞書（ハッシュ）</h3>
-
-                        <h4>辞書の操作</h4>
-                        <div class="code-example">
-<pre>変数 辞書 = {"名前": "田中", "年齢": 25, "職業": "エンジニア"}
-
-// アクセス
-表示(辞書["名前"])  // → 田中
-
-// 設定
-辞書["年齢"] = 26
-
-// キー一覧
-表示(キー(辞書))
-
-// 値一覧
-表示(値(辞書))
-
-// サイズ
-表示(長さ(辞書))</pre>
-                        </div>
-                    </section>
-
-                    <!-- クラス -->
-                    <section id="classes">
-                        <h3>クラス</h3>
-
-                        <h4>クラス定義</h4>
-                        <div class="code-example">
-<pre>クラス 人:
-    関数 初期化(名前, 年齢):
+<p><span class="i18n-ja-inline"><code>型</code> / <code>クラス</code> / <code>class</code> でクラス、<code>初期化</code> / <code>init</code> でコンストラクター、<code>自分</code> / <code>self</code> でインスタンスを参照します。生成には <code>新規</code> / <code>new</code> を使います。初期化には <code>関数</code> を付けない形式を推奨します。</span><span class="i18n-en-inline">Define a class with <code>型</code> / <code>class</code>, a constructor with <code>初期化</code> / <code>init</code>, and refer to its instance with <code>自分</code> / <code>self</code>. Instantiate with <code>新規</code> / <code>new</code>. Use the initializer syntax without a function prefix.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="class" data-example-output="太郎: 85">型 生徒:
+    初期化(名前, 点数):
         自分.名前 = 名前
-        自分.年齢 = 年齢
+        自分.点数 = 点数
     終わり
-    
     関数 紹介():
-        戻す 自分.名前 + "は" + 文字列化(自分.年齢) + "歳です"
+        戻す 自分.名前 + &quot;: &quot; + 文字列化(自分.点数)
     終わり
 終わり
-
-変数 田中 = 新規 人("田中", 25)
-表示(田中.紹介())</pre>
-                        </div>
-                    </section>
-
-                    <!-- 組み込み関数 -->
-                    <section id="builtins">
-                        <h3>組み込み関数（主要）</h3>
-                        <table>
-                            <thead>
-                                <tr><th>関数</th><th>説明</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>表示(...)</td><td>出力</td></tr>
-                                <tr><td>入力()</td><td>入力</td></tr>
-                                <tr><td>長さ(値)</td><td>長さ取得</td></tr>
-                                <tr><td>型判定(値, 型名)</td><td>型確認</td></tr>
-                                <tr><td>文字列化(値)</td><td>文字列変換</td></tr>
-                                <tr><td>数値化(値)</td><td>数値変換</td></tr>
-                                <tr><td>絶対値(数値)</td><td>絶対値</td></tr>
-                                <tr><td>最大値(...)</td><td>最大値</td></tr>
-                                <tr><td>最小値(...)</td><td>最小値</td></tr>
-                                <tr><td>丸め(数値, 桁数)</td><td>四捨五入</td></tr>
-                            </tbody>
-                        </table>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/REFERENCE.md" target="_blank"><span class="i18n-ja">完全なリストを見る →</span><span class="i18n-en">View full list →</span></a></p>
-                    </section>
-
-                    <!-- プラットフォーム定数 -->
-                    <section id="platform">
-                        <h3><span class="i18n-ja">プラットフォーム定数 (v1.3.1+)</span><span class="i18n-en">Platform Constants (v1.3.1+)</span></h3>
-                        <p>
-                            <span class="i18n-ja">v1.3.1 から、実行環境を自動検出する組み込み定数が追加されました。</span>
-                            <span class="i18n-en">Since v1.3.1, built-in constants are available for detecting the runtime platform.</span>
-                        </p>
-
-                        <h4><span class="i18n-ja">定数一覧</span><span class="i18n-en">Constants</span></h4>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th><span class="i18n-ja">定数名</span><span class="i18n-en">Constant</span></th>
-                                    <th><span class="i18n-ja">型</span><span class="i18n-en">Type</span></th>
-                                    <th><span class="i18n-ja">内容</span><span class="i18n-en">Value</span></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td><code>システム名</code></td><td><span class="i18n-ja">文字列</span><span class="i18n-en">string</span></td><td><code>"macos"</code> / <code>"linux"</code> / <code>"windows"</code></td></tr>
-                                <tr><td><code>アーキテクチャ</code></td><td><span class="i18n-ja">文字列</span><span class="i18n-en">string</span></td><td><code>"x86_64"</code> / <code>"arm64"</code> など</td></tr>
-                                <tr><td><code>はじむバージョン</code></td><td><span class="i18n-ja">文字列</span><span class="i18n-en">string</span></td><td><code>"1.4.0"</code> など</td></tr>
-                                <tr><td><code>システム{}</code></td><td><span class="i18n-ja">辞書</span><span class="i18n-en">dict</span></td><td><span class="i18n-ja">プラットフォーム情報全体</span><span class="i18n-en">All platform info</span></td></tr>
-                            </tbody>
-                        </table>
-
-                        <h4><span class="i18n-ja">使用例</span><span class="i18n-en">Examples</span></h4>
-                        <div class="code-example">
-<pre><span class="i18n-ja">// プラットフォーム別の分岐</span><span class="i18n-en">// Branch by platform</span>
-もし システム名 == "macos" なら
-    表示("macOS で実行中")
-それ以外 もし システム名 == "linux" なら
-    表示("Linux で実行中")
-それ以外
-    表示("Windows で実行中")
+変数 一人 = 新規 生徒(&quot;太郎&quot;, 85)
+表示(一人.紹介())</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>太郎: 85</pre></div>
+</details>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="oop_en" data-example-output="Hello, Aki">class Person:
+    init(name):
+        self.name = name
+    end
+    function greet():
+        return &quot;Hello, &quot; + self.name
+    end
+end
+var user = new Person(&quot;Aki&quot;)
+print(user.greet())</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>Hello, Aki</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">継承と親メソッド</span><span class="i18n-en-inline">Inheritance and super calls</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="inheritance" data-example-output="ポチです。ワン&#10;真">型 動物:
+    初期化(名前):
+        自分.名前 = 名前
+    終わり
+    関数 挨拶():
+        戻す 自分.名前 + &quot;です&quot;
+    終わり
 終わり
+型 犬 継承 動物:
+    初期化(名前):
+        親.初期化(名前)
+    終わり
+    関数 挨拶():
+        戻す 親.挨拶() + &quot;。ワン&quot;
+    終わり
+終わり
+変数 一匹 = 新規 犬(&quot;ポチ&quot;)
+表示(一匹.挨拶())
+表示(型判定(一匹, &quot;動物&quot;))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>ポチです。ワン
+真</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">静的メソッド</span><span class="i18n-en-inline">Static methods</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="static" data-example-output="5">型 道具:
+    静的 関数 足す(a, b):
+        戻す a + b
+    終わり
+終わり
+表示(道具.足す(2, 3))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>5</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">内部フィールド</span><span class="i18n-en-inline">Internal fields</span></h3>
+<p><span class="i18n-ja-inline">先頭にアンダースコアを付けたフィールドを内部用にし、公開メソッドを通して状態へのアクセスを整理します。アクセス修飾子は実行系による制約であり、セキュリティ境界ではありません。</span><span class="i18n-en-inline">Use underscore-prefixed internal fields and public methods to organize access. Access restrictions are a language mechanism, not a security boundary.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="class_private" data-example-output="100">型 財布:
+    初期化(残高):
+        自分._残高 = 残高
+    終わり
+    関数 金額():
+        戻す 自分._残高
+    終わり
+終わり
+var purse = 新規 財布(100)
+表示(purse.金額())</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>100</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">演算子のオーバーロード</span><span class="i18n-en-inline">Operator overloading</span></h3>
+<p><span class="i18n-ja-inline">クラスに特定のメソッド（例えば加算の <code>足す(他)</code>）を定義すると、インスタンス同士の演算を定義できます。組み込み名をクラス名に使用しないでください。</span><span class="i18n-en-inline">Define an operator method such as <code>足す(other)</code> for addition between instances. Avoid protected built-in class names.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="overload" data-example-output="5">型 点:
+    初期化(x):
+        自分.x = x
+    終わり
+    関数 足す(他):
+        戻す 新規 点(自分.x + 他.x)
+    終わり
+終わり
+変数 p = 新規 点(2)
+変数 q = 新規 点(3)
+変数 r = p + q
+表示(r.x)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>5</pre></div></details>
 
-<span class="i18n-ja">// 詳細情報</span><span class="i18n-en">// Detailed info</span>
-表示(はじむバージョン)  <span class="i18n-ja">// → 1.4.0</span><span class="i18n-en">// → 1.4.0</span>
-表示(アーキテクチャ)    <span class="i18n-ja">// → arm64</span><span class="i18n-en">// → arm64</span>
 
-<span class="i18n-ja">// プラットフォーム情報辞書</span><span class="i18n-en">// Platform info dict</span>
-変数 情報 = システム{}
-表示(情報["os"])     <span class="i18n-ja">// → macos</span><span class="i18n-en">// → macos</span>
-表示(情報["arch"])   <span class="i18n-ja">// → arm64</span><span class="i18n-en">// → arm64</span></pre>
-                        </div>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <h4><span class="i18n-ja">プラットフォーム別 .hjp 自動選択</span><span class="i18n-en">Automatic .hjp Selection by Platform</span></h4>
-                        <p>
-                            <span class="i18n-ja">パッケージに <code>hajimu.json</code> でプラットフォーム別ファイルを指定すると、実行時に自動選択されます。</span>
-                            <span class="i18n-en">Specify platform-specific files in <code>hajimu.json</code> and the correct binary is selected automatically at runtime.</span>
-                        </p>
-                        <div class="code-example">
-<pre>{
-  "名前": "my_pkg",
-  "バージョン": "1.0.0",
-  "システム": {
-    "macos":   "my_pkg_macos.hjp",
-    "linux":   "my_pkg_linux.hjp",
-    "windows": "my_pkg_windows.hjp"
-  }
-}</pre>
-                        </div>
-                    </section>
+<section id="errors"><h2><span class="i18n-ja-inline">例外処理・診断</span><span class="i18n-en-inline">Exceptions and diagnostics</span></h2>
 
-                    <!-- C拡張プラグイン -->
-                    <section id="plugins">
-                        <h3><span class="i18n-ja">C拡張プラグイン（.hjp）</span><span class="i18n-en">C Extension Plugins (.hjp)</span></h3>
-                        <p><span class="i18n-ja">C言語等で書かれたネイティブプラグインを統一拡張子 <code>.hjp</code>（Hajimu Plugin）で読み込めます。Windows/macOS/Linux 共通で使用可能です。</span><span class="i18n-en">Load native plugins written in C etc. via the unified <code>.hjp</code> (Hajimu Plugin) extension. Works across Windows/macOS/Linux.</span></p>
+<p><span class="i18n-ja-inline"><code>試行</code>、<code>捕獲</code>、<code>最終</code>、<code>投げる</code>（try/catch/finally/throw）で例外処理を構成します。文字列など任意の値を投げることができます。</span><span class="i18n-en-inline">Use try/catch/finally/throw for exception handling. Throw a value such as a string.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="errors" data-example-output="入力エラー&#10;後片付け">試行:
+    投げる &quot;入力エラー&quot;
+捕獲 理由:
+    表示(理由)
+最終:
+    表示(&quot;後片付け&quot;)
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>入力エラー
+後片付け</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">構造化例外と実行時診断</span><span class="i18n-en-inline">Structured exception and runtime diagnostics</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="custom_exception" data-example-output="入力エラー&#10;数値が必要">試行:
+    投げる 例外作成(&quot;入力エラー&quot;, &quot;数値が必要&quot;)
+捕獲 理由:
+    表示(理由[&quot;種類&quot;])
+    表示(理由[&quot;メッセージ&quot;])
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>入力エラー
+数値が必要</pre></div>
+</details>
+<p><span class="i18n-ja-inline">捕獲した実行時診断は <code>message</code>、<code>file</code>、<code>line</code>、<code>column</code>、<code>kind</code> などのフィールドを持ちます。捕獲しても元の診断が標準エラーに出ることがあります。</span><span class="i18n-en-inline">Caught runtime diagnostics expose fields such as message, file, line, column and kind. The original diagnostic may still appear on standard error.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="runtime_catch" data-example-output="真&#10;終了" data-example-diagnostic="true">試行:
+    表示(1 / 0)
+捕獲 理由:
+    表示(含む(理由, &quot;message&quot;))
+最終:
+    表示(&quot;終了&quot;)
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>真
+終了</pre></div>
+</details>
+<p><span class="i18n-ja-inline">この例はゼロ除算の診断を標準エラーにも表示しますが、捕獲後に処理を続けます。</span><span class="i18n-en-inline">This produces a division-by-zero diagnostic on stderr, then continues after catching it.</span></p>
+<p><span class="i18n-ja-inline">全ての例外を無視する実装ではなく、予測可能な入力の誤りを検査し、捕獲した診断は必要に応じて報告します。</span><span class="i18n-en-inline">Validate predictable input issues; handle and report exceptions instead of silently swallowing them.</span></p>
 
-                        <h4>プラグインの使用</h4>
-                        <div class="code-example">
-<pre>// 拡張子なしでインポート（自動検索）
-取り込む "math_plugin" として 数学P
-表示(数学P["二乗"](5))       // → 25
-表示(数学P["階乗"](6))       // → 720
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-// 拡張子を明示的に指定してもOK
-取り込む "math_plugin.hjp" として 数学P</pre>
-                        </div>
+<section id="modules"><h2><span class="i18n-ja-inline">モジュール・名前空間</span><span class="i18n-en-inline">Modules and namespaces</span></h2>
 
-                        <h4>検索順序</h4>
-                        <table>
-                            <thead>
-                                <tr><th>優先度</th><th>検索場所</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>1</td><td>呼び出し元ファイルからの相対パス</td></tr>
-                                <tr><td>2</td><td>カレントディレクトリ</td></tr>
-                                <tr><td>3</td><td>hajimu_packages/ 内</td></tr>
-                                <tr><td>4</td><td>~/.hajimu/plugins/（グローバル）</td></tr>
-                            </tbody>
-                        </table>
+<p><span class="i18n-ja-inline">取り込み元ファイルからの相対パスを優先し、カレントディレクトリやパッケージ検索へ進みます。同一ファイルの重複取り込みや循環参照の検出が実装されています。明確な相対パスと名前空間指定を推奨します。</span><span class="i18n-en-inline">Imports resolve relative to the importing file, then search the working directory and packages. Duplicate and circular imports are detected. Prefer explicit relative paths and an alias.</span></p>
+<h3><span class="i18n-ja-inline">math.jp</span><span class="i18n-en-inline">math.jp</span></h3>
+<div class="code-example" data-language="hajimu"><pre>関数 二倍(x):
+    戻す x * 2
+終わり</pre></div>
+<h3><span class="i18n-ja-inline">main.jp（同じフォルダー）</span><span class="i18n-en-inline">main.jp (same folder)</span></h3>
+<div class="code-example" data-language="hajimu"><pre>取り込む &quot;./math.jp&quot; として 計算
+表示(計算.二倍(6))</pre></div>
+<div class="code-example" data-language="shell"><pre>hajimu main.jp
+12</pre></div>
+<p><span class="i18n-ja-inline">ネイティブプラグインとスクリプトモジュールでは関数呼び出し・配布方式が異なります。 <a href="#plugins"><span class="i18n-ja-inline">ネイティブプラグイン</span><span class="i18n-en-inline">native plugins</span></a> と <a href="#packages"><span class="i18n-ja-inline">パッケージ管理</span><span class="i18n-en-inline">package management</span></a> を参照。</span><span class="i18n-en-inline">Script modules and native plugins have different distribution and call mechanisms. See <a href="#plugins"><span class="i18n-ja-inline">ネイティブプラグイン</span><span class="i18n-en-inline">native plugins</span></a> and <a href="#packages"><span class="i18n-ja-inline">パッケージ管理</span><span class="i18n-en-inline">package management</span></a>.</span></p>
 
-                        <h4>メタ情報アクセス</h4>
-                        <div class="code-example">
-<pre>取り込む "my_plugin" として P
-表示(P["__名前__"])        // プラグイン名
-表示(P["__バージョン__"])  // バージョン
-表示(P["__作者__"])        // 作者
-表示(P["__説明__"])        // 説明</pre>
-                        </div>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <p><a href="plugins.html">プラグイン開発ガイドを見る →</a></p>
-                    </section>
+<section id="builtins"><h2><span class="i18n-ja-inline">標準ライブラリ：基本API</span><span class="i18n-en-inline">Standard library: core API</span></h2>
 
-                    <!-- パッケージ管理 -->
-                    <section id="packages">
-                        <h3><span class="i18n-ja">パッケージ管理</span><span class="i18n-en">Package Management</span></h3>
-                        <p><span class="i18n-ja">内蔵パッケージマネージャで外部パッケージを管理できます。</span><span class="i18n-en">Manage external packages with the built-in package manager.</span></p>
+<p><span class="i18n-ja-inline">以下のAPI名と引数数は公開済み v1.5.2 の組み込み登録表に基づきます。英語aliasは同じ実装に対応します。<code>0+</code> は可変個引数、<code>1–3</code> は1〜3個を意味します。登録引数数は入力型の許容範囲とは別です。</span><span class="i18n-en-inline">Names and arities come from the published v1.5.2 built-in registration table. English aliases map to the same implementation. <code>0+</code> means variadic and <code>1–3</code> means one to three arguments. Arity is distinct from accepted argument types.</span></p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>表示</code></td><td><code>print</code>、<code>println</code></td><td>0+</td><td><span class="i18n-ja-inline">複数の値を出力・改行</span><span class="i18n-en-inline">Print values with a newline</span></td></tr>
+<tr><td><code>入力</code></td><td><code>input</code></td><td>0–1</td><td><span class="i18n-ja-inline">端末から文字列を入力（任意のプロンプト）</span><span class="i18n-en-inline">Read a line, optional prompt</span></td></tr>
+<tr><td><code>長さ</code></td><td><code>len</code>、<code>length</code></td><td>1</td><td><span class="i18n-ja-inline">文字列・配列・数値ベクトルの長さ</span><span class="i18n-en-inline">Length of string, array or vector</span></td></tr>
+<tr><td><code>型</code></td><td><code>typeof</code></td><td>1</td><td><span class="i18n-ja-inline">実行時の型名（typeof を推奨）</span><span class="i18n-en-inline">Runtime type name (prefer typeof)</span></td></tr>
+<tr><td><code>数値化</code></td><td><code>to_number</code></td><td>1</td><td><span class="i18n-ja-inline">数値への変換</span><span class="i18n-en-inline">Convert to number</span></td></tr>
+<tr><td><code>文字列化</code></td><td><code>to_string</code></td><td>1</td><td><span class="i18n-ja-inline">文字列への変換</span><span class="i18n-en-inline">Convert to string</span></td></tr>
+<tr><td><code>配列化</code></td><td><code>to_array</code></td><td>1</td><td><span class="i18n-ja-inline">数値ベクトル・行列を通常配列へ</span><span class="i18n-en-inline">Numeric vector/matrix to array</span></td></tr>
+<tr><td><code>数値か</code></td><td><code>is_number</code></td><td>1</td><td><span class="i18n-ja-inline">数値か</span><span class="i18n-en-inline">Is numeric</span></td></tr>
+<tr><td><code>文字列か</code></td><td><code>is_string</code></td><td>1</td><td><span class="i18n-ja-inline">文字列か</span><span class="i18n-en-inline">Is a string</span></td></tr>
+<tr><td><code>真偽か</code></td><td><code>is_bool</code>、<code>is_boolean</code></td><td>1</td><td><span class="i18n-ja-inline">真偽値か</span><span class="i18n-en-inline">Is boolean</span></td></tr>
+<tr><td><code>配列か</code></td><td><code>is_array</code>、<code>is_list</code></td><td>1</td><td><span class="i18n-ja-inline">通常配列か</span><span class="i18n-en-inline">Is an ordinary array</span></td></tr>
+<tr><td><code>数値ベクトルか</code></td><td><code>is_numeric_array</code>、<code>is_vector</code></td><td>1</td><td><span class="i18n-ja-inline">数値ベクトルか</span><span class="i18n-en-inline">Is numeric vector</span></td></tr>
+<tr><td><code>行列か</code></td><td><code>is_matrix</code></td><td>1</td><td><span class="i18n-ja-inline">数値行列か</span><span class="i18n-en-inline">Is matrix</span></td></tr>
+<tr><td><code>辞書か</code></td><td><code>is_dict</code>、<code>is_object</code></td><td>1</td><td><span class="i18n-ja-inline">辞書か</span><span class="i18n-en-inline">Is dictionary</span></td></tr>
+<tr><td><code>関数か</code></td><td><code>is_function</code></td><td>1</td><td><span class="i18n-ja-inline">関数か（組み込みを含む）</span><span class="i18n-en-inline">Is function, including built-ins</span></td></tr>
+<tr><td><code>無か</code></td><td><code>is_null</code></td><td>1</td><td><span class="i18n-ja-inline">無か</span><span class="i18n-en-inline">Is null</span></td></tr>
+<tr><td><code>型判定</code></td><td><code>instanceof</code>、<code>is_instance</code></td><td>2</td><td><span class="i18n-ja-inline">値と型名の照合</span><span class="i18n-en-inline">Check value against type name</span></td></tr>
+<tr><td><code>表明</code></td><td><code>assert</code></td><td>1–2</td><td><span class="i18n-ja-inline">条件の表明、任意メッセージ</span><span class="i18n-en-inline">Assert condition, optional message</span></td></tr>
+</tbody></table>
+</div>
+<p><span class="i18n-ja-inline">分野別API： <a href="#arrays"><span class="i18n-ja-inline">配列</span><span class="i18n-en-inline">Arrays</span></a> ・ <a href="#strings"><span class="i18n-ja-inline">文字列</span><span class="i18n-en-inline">Strings</span></a> ・ <a href="#dicts"><span class="i18n-ja-inline">辞書</span><span class="i18n-en-inline">Dictionaries</span></a> ・ <a href="#math"><span class="i18n-ja-inline">数学</span><span class="i18n-en-inline">Math</span></a> ・ <a href="#numeric"><span class="i18n-ja-inline">研究計算</span><span class="i18n-en-inline">Numerics</span></a> ・ <a href="#io"><span class="i18n-ja-inline">入出力</span><span class="i18n-en-inline">I/O</span></a> ・ <a href="#network"><span class="i18n-ja-inline">通信</span><span class="i18n-en-inline">Networking</span></a> ・ <a href="#concurrency"><span class="i18n-ja-inline">非同期</span><span class="i18n-en-inline">Concurrency</span></a> ・ <a href="#advanced"><span class="i18n-ja-inline">拡張・テスト</span><span class="i18n-en-inline">Advanced/testing</span></a></span><span class="i18n-en-inline">API groups: <a href="#arrays"><span class="i18n-ja-inline">配列</span><span class="i18n-en-inline">Arrays</span></a> · <a href="#strings"><span class="i18n-ja-inline">文字列</span><span class="i18n-en-inline">Strings</span></a> · <a href="#dicts"><span class="i18n-ja-inline">辞書</span><span class="i18n-en-inline">Dictionaries</span></a> · <a href="#math"><span class="i18n-ja-inline">数学</span><span class="i18n-en-inline">Math</span></a> · <a href="#numeric"><span class="i18n-ja-inline">研究計算</span><span class="i18n-en-inline">Numerics</span></a> · <a href="#io"><span class="i18n-ja-inline">入出力</span><span class="i18n-en-inline">I/O</span></a> · <a href="#network"><span class="i18n-ja-inline">通信</span><span class="i18n-en-inline">Networking</span></a> · <a href="#concurrency"><span class="i18n-ja-inline">非同期</span><span class="i18n-en-inline">Concurrency</span></a> · <a href="#advanced"><span class="i18n-ja-inline">拡張・テスト</span><span class="i18n-en-inline">Advanced/testing</span></a></span></p>
+<p><span class="i18n-ja-inline">型名を取得するには <code>typeof</code> を推奨します（<code>型</code> はクラスのキーワードでもあります）。数学定数 <code>円周率</code> / <code>pi</code> / <code>PI</code>、<code>自然対数の底</code> / <code>e</code> は保護されています。</span><span class="i18n-en-inline">Prefer <code>typeof</code> for runtime type names (型 is also a class keyword). Math constants <code>pi</code>, <code>PI</code> and <code>e</code> are protected.</span></p>
 
-                        <h4>コマンド一覧</h4>
-                        <table>
-                            <thead>
-                                <tr><th>コマンド</th><th>説明</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td><code>hajimu パッケージ 初期化</code></td><td>プロジェクトを初期化（hajimu.json作成）</td></tr>
-                                <tr><td><code>hajimu パッケージ 追加 &lt;URL&gt;</code></td><td>パッケージをインストール</td></tr>
-                                <tr><td><code>hajimu パッケージ 削除 &lt;名前&gt;</code></td><td>パッケージを削除</td></tr>
-                                <tr><td><code>hajimu パッケージ 一覧</code></td><td>インストール済み一覧</td></tr>
-                                <tr><td><code>hajimu パッケージ インストール</code></td><td>全依存をインストール</td></tr>
-                            </tbody>
-                        </table>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                        <h4>パッケージの使用</h4>
-                        <div class="code-example">
-<pre>// パッケージをインポート
-取り込む "パッケージ名" として PKG
+<section id="math"><h2><span class="i18n-ja-inline">数学・ビット演算</span><span class="i18n-en-inline">Math and bitwise operations</span></h2>
 
-// パッケージ内の関数を使用
-PKG.関数名()</pre>
-                        </div>
+<p><span class="i18n-ja-inline">標準の数学関数は角度にラジアンを使います。<code>四捨五入/round</code> は1引数で整数への丸めです。桁数指定の関数としては使えません。ビット演算関数は整数に対して使い、シフト幅などの入力範囲に注意してください。</span><span class="i18n-en-inline">Trigonometric functions use radians. <code>round</code> takes one argument and rounds to an integer; it is not a digits-argument API. Use bitwise functions with integers and valid shift widths.</span></p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>ビット積</code></td><td><code>bit_and</code></td><td>2</td><td><span class="i18n-ja-inline">整数のビット積</span><span class="i18n-en-inline">Bitwise AND</span></td></tr>
+<tr><td><code>ビット和</code></td><td><code>bit_or</code></td><td>2</td><td><span class="i18n-ja-inline">整数のビット和</span><span class="i18n-en-inline">Bitwise OR</span></td></tr>
+<tr><td><code>ビット排他</code></td><td><code>bit_xor</code></td><td>2</td><td><span class="i18n-ja-inline">整数のビット排他</span><span class="i18n-en-inline">Bitwise XOR</span></td></tr>
+<tr><td><code>ビット否定</code></td><td><code>bit_not</code></td><td>1</td><td><span class="i18n-ja-inline">整数のビット否定</span><span class="i18n-en-inline">Bitwise NOT</span></td></tr>
+<tr><td><code>左シフト</code></td><td><code>left_shift</code></td><td>2</td><td><span class="i18n-ja-inline">左ビットシフト</span><span class="i18n-en-inline">Left shift</span></td></tr>
+<tr><td><code>右シフト</code></td><td><code>right_shift</code></td><td>2</td><td><span class="i18n-ja-inline">右ビットシフト</span><span class="i18n-en-inline">Right shift</span></td></tr>
+<tr><td><code>正弦</code></td><td><code>sin</code></td><td>1</td><td><span class="i18n-ja-inline">正弦（ラジアン）</span><span class="i18n-en-inline">Sine (radians)</span></td></tr>
+<tr><td><code>余弦</code></td><td><code>cos</code></td><td>1</td><td><span class="i18n-ja-inline">余弦（ラジアン）</span><span class="i18n-en-inline">Cosine (radians)</span></td></tr>
+<tr><td><code>正接</code></td><td><code>tan</code></td><td>1</td><td><span class="i18n-ja-inline">正接（ラジアン）</span><span class="i18n-en-inline">Tangent (radians)</span></td></tr>
+<tr><td><code>対数</code></td><td><code>log</code></td><td>1</td><td><span class="i18n-ja-inline">自然対数</span><span class="i18n-en-inline">Natural logarithm</span></td></tr>
+<tr><td><code>常用対数</code></td><td><code>log10</code></td><td>1</td><td><span class="i18n-ja-inline">常用対数</span><span class="i18n-en-inline">Base-10 logarithm</span></td></tr>
+<tr><td><code>乱数整数</code></td><td><code>random_int</code>、<code>randint</code></td><td>2</td><td><span class="i18n-ja-inline">整数乱数</span><span class="i18n-en-inline">Random integer</span></td></tr>
+<tr><td><code>絶対値</code></td><td><code>abs</code></td><td>1</td><td><span class="i18n-ja-inline">絶対値</span><span class="i18n-en-inline">Absolute value</span></td></tr>
+<tr><td><code>平方根</code></td><td><code>sqrt</code></td><td>1</td><td><span class="i18n-ja-inline">平方根</span><span class="i18n-en-inline">Square root</span></td></tr>
+<tr><td><code>切り捨て</code></td><td><code>floor</code></td><td>1</td><td><span class="i18n-ja-inline">負の無限大方向への丸め</span><span class="i18n-en-inline">Floor</span></td></tr>
+<tr><td><code>切り上げ</code></td><td><code>ceil</code></td><td>1</td><td><span class="i18n-ja-inline">正の無限大方向への丸め</span><span class="i18n-en-inline">Ceiling</span></td></tr>
+<tr><td><code>四捨五入</code></td><td><code>round</code></td><td>1</td><td><span class="i18n-ja-inline">整数への四捨五入（1引数）</span><span class="i18n-en-inline">Round to integer (one argument)</span></td></tr>
+<tr><td><code>乱数</code></td><td><code>random</code></td><td>0</td><td><span class="i18n-ja-inline">乱数</span><span class="i18n-en-inline">Random number</span></td></tr>
+<tr><td><code>最大</code></td><td><code>max</code></td><td>1+</td><td><span class="i18n-ja-inline">最大値（複数数値、または数値ベクトル）</span><span class="i18n-en-inline">Maximum of numbers or numeric vector</span></td></tr>
+<tr><td><code>最小</code></td><td><code>min</code></td><td>1+</td><td><span class="i18n-ja-inline">最小値（複数数値、または数値ベクトル）</span><span class="i18n-en-inline">Minimum of numbers or numeric vector</span></td></tr>
+</tbody></table>
+</div>
 
-                        <h4>hajimu.json</h4>
-                        <div class="code-example">
-<pre>{
-  "名前": "プロジェクト名",
-  "バージョン": "1.0.0",
-  "説明": "説明文",
-  "作者": "作者名",
-  "メイン": "main.jp",
-  "依存": {
-    "パッケージ名": "ユーザー名/リポジトリ名"
-  }
-}</pre>
-                        </div>
-                    </section>
-                </div>
-            </div>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="numeric"><h2><span class="i18n-ja-inline">研究計算・統計・機械学習</span><span class="i18n-en-inline">Numerical computing, statistics and ML</span></h2>
+
+<p><span class="i18n-ja-inline">通常の配列に加え、連続メモリの数値ベクトル・数値行列があります。C側でまとめて計算でき、統計や機械学習の前処理に向きます。dtypes は <code>f64</code>、<code>f32</code>、<code>i64</code>、<code>i32</code>、<code>bool</code>。型変換では精度・範囲の変化に注意します。</span><span class="i18n-en-inline">In addition to ordinary arrays, numeric vectors and matrices store contiguous numeric data for batched computations. Dtypes include f64, f32, i64, i32 and bool. Conversions may change precision and range.</span></p>
+<h3><span class="i18n-ja-inline">ベクトル・統計量</span><span class="i18n-en-inline">Vectors and statistics</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="vectors" data-example-output="10&#10;2.5&#10;1.25&#10;3.25&#10;30&#10;i32&#10;16">変数 v = ベクトル([1, 2, 3, 4])
+表示(ベクトル合計(v))
+表示(平均(v))
+表示(分散(v))
+表示(分位点(v, 0.75))
+表示(内積(v, v))
+変数 w = 型変換(v, &quot;i32&quot;)
+表示(データ型(w))
+表示(論理バイト数(w))</pre></div>
+<h3><span class="i18n-ja-inline">主要な数値APIのシグネチャ</span><span class="i18n-en-inline">Selected numerical signatures</span></h3>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語 / 英語</span><span class="i18n-en-inline">Japanese / English</span></th><th scope="col"><span class="i18n-ja-inline">引数・返却値</span><span class="i18n-en-inline">Arguments and result</span></th></tr></thead><tbody>
+<tr><td><code>ベクトル(配列) / vector(array)</code></td><td><span class="i18n-ja-inline">数値だけを保持するベクトル; 既定dtypeはf64。</span><span class="i18n-en-inline">Numeric vector; default dtype f64.</span></td></tr>
+<tr><td><code>型変換(値, dtype) / astype(value, dtype)</code></td><td><span class="i18n-ja-inline">型変更後のベクトルまたは行列。</span><span class="i18n-en-inline">Converted vector or matrix.</span></td></tr>
+<tr><td><code>行列(2次元配列) / matrix(rows)</code></td><td><span class="i18n-ja-inline">矩形の2次元数値データを行列化。</span><span class="i18n-en-inline">Rectangular numeric data as matrix.</span></td></tr>
+<tr><td><code>行列積(A, B) / matmul(A, B)</code></td><td><span class="i18n-ja-inline">Aの列数とBの行数が一致する行列積。</span><span class="i18n-en-inline">Matrix product; inner dimensions match.</span></td></tr>
+<tr><td><code>線形方程式を解く(A, b) / solve_linear(A, b)</code></td><td><span class="i18n-ja-inline">Ax=bの解。bは数値ベクトルまたは行列。</span><span class="i18n-en-inline">Solve Ax=b, with vector or matrix b.</span></td></tr>
+<tr><td><code>線形回帰(X, y[, 切片あり]) / linear_regression(X, y[, intercept])</code></td><td><span class="i18n-ja-inline">モデル辞書。weights、interceptを参照できる。</span><span class="i18n-en-inline">Model dictionary with weights and intercept.</span></td></tr>
+<tr><td><code>線形予測(model, X) / predict_linear(model, X)</code></td><td><span class="i18n-ja-inline">特徴量が単一ベクトルなら単一予測、行列なら複数予測。</span><span class="i18n-en-inline">Predict a single feature vector or a matrix of rows.</span></td></tr>
+<tr><td><code>訓練テスト分割(data, 比率[, seed]) / train_test_split(data, ratio[, seed])</code></td><td><span class="i18n-ja-inline">train/testを持つ辞書。seed省略時は先頭/末尾で分割。</span><span class="i18n-en-inline">Dictionary with train/test; splits head/tail without seed.</span></td></tr>
+<tr><td><code>ヒストグラム(v, ビン数) / histogram(v, bins)</code></td><td><span class="i18n-ja-inline">counts、edgesを持つ辞書。</span><span class="i18n-en-inline">Dictionary with counts and edges.</span></td></tr>
+<tr><td><code>ロジスティック回帰(X, y[, 学習率[, 回数]]) / logistic_regression(X, y[, lr[, iterations]])</code></td><td><span class="i18n-ja-inline">2値分類モデル。確率予測と分類は別API。</span><span class="i18n-en-inline">Binary classification model; probability and label predictions are separate.</span></td></tr>
+<tr><td><code>k平均法(X, k[, 回数]) / kmeans(X, k[, iterations])</code></td><td><span class="i18n-ja-inline">centers、labelsを持つクラスタリング結果。</span><span class="i18n-en-inline">Clustering result with centers and labels.</span></td></tr>
+<tr><td><code>平均絶対誤差(y, pred) / mae(y, pred)</code></td><td><span class="i18n-ja-inline">対応する数値ベクトルの平均絶対誤差。</span><span class="i18n-en-inline">Mean absolute error between paired vectors.</span></td></tr>
+</tbody></table></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>10
+2.5
+1.25
+3.25
+30
+i32
+16</pre></div>
+</details>
+<p><span class="i18n-ja-inline"><code>分散</code> は母分散（例では1.25）。<code>分位点(v, q)</code> はqを0〜1で指定する線形補間です。論理バイト数と実際の保存バイト数はAPIで個別に取得できます。<code>最大</code>・<code>最小</code> については数学API一覧も参照。</span><span class="i18n-en-inline">Variance is population variance (1.25 above). Quantile linearly interpolates at q in [0,1]. Logical bytes and storage bytes are separate APIs. See Math for max/min.</span></p>
+<h3><span class="i18n-ja-inline">行列と線形代数</span><span class="i18n-en-inline">Matrices and linear algebra</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="matrix" data-example-output="[2, 2]&#10;22&#10;[[22, 28], [49, 64]]">変数 a = 行列([[1, 2, 3], [4, 5, 6]])
+変数 b = 行列([[1, 2], [3, 4], [5, 6]])
+変数 c = 行列積(a, b)
+表示(形状(c))
+表示(行列取得(c, 0, 0))
+表示(配列化(c))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[2, 2]
+22
+[[22, 28], [49, 64]]</pre></div>
+</details>
+<p><span class="i18n-ja-inline">行列の形状は <code>[行数, 列数]</code>、行列取得・設定の添字は0始まりです。塗り間違いを防ぐため、行列積の左右の形状、逆行列・行列式で必要な正方行列、数値の定義域を確認します。転置は共有バッファのビューを使う実装があります。</span><span class="i18n-en-inline">Shape is [rows, columns]; element indices are zero-based. Check conforming dimensions for multiplication, square matrices for determinants/inverses, and valid numeric domains. Transposition uses a shared-buffer view in the runtime.</span></p>
+<h3><span class="i18n-ja-inline">線形回帰：学習と評価を分離する</span><span class="i18n-en-inline">Linear regression: separate fit and evaluation</span></h3>
+<p><span class="i18n-ja-inline">特徴量行列の行を観測、列を特徴とします。訓練データでモデルを学習し、別の入力で予測を行います。次は理論的な直線 y=2x+1 から作った架空データで、実測の性能結果ではありません。</span><span class="i18n-en-inline">Each row is an observation and each column a feature. Fit a model on training data and predict different inputs. These are synthetic points on y=2x+1, not experimental performance results.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="regression" data-example-output="[9, 11]&#10;1.77636e-15">変数 x_train = 行列([[0], [1], [2], [3]])
+変数 y_train = ベクトル([1, 3, 5, 7])
+変数 fitted = 線形回帰(x_train, y_train)
+変数 pred = 線形予測(fitted, 行列([[4], [5]]))
+表示(配列化(pred))
+表示(平均絶対誤差(ベクトル([9, 11]), pred))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[9, 11]
+1.77636e-15</pre></div>
+</details>
+<p><span class="i18n-ja-inline">出力の誤差は浮動小数点演算の影響で厳密な0ではない場合があります。<code>訓練テスト分割(data, ratio[, seed])</code> はseed指定で再現可能な分割を作れますが、複数データの対応や漏洩を防ぐ実験設計は利用者の責任です。分類指標の実装は2値分類を基本とします。</span><span class="i18n-en-inline">Floating-point rounding may produce a very small nonzero error. Train/test split supports an optional seed; preventing leakage and preserving row correspondence is the user's responsibility. Classification metrics target binary classification.</span></p>
+<details><summary><span class="i18n-ja-inline">数値ベクトル・行列・統計・MLの全API</span><span class="i18n-en-inline">Numeric, matrix, statistics and ML API</span></summary><div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>データ型</code></td><td><code>dtype</code></td><td>1</td><td><span class="i18n-ja-inline">数値ベクトル・行列のdtype</span><span class="i18n-en-inline">Get numeric dtype</span></td></tr>
+<tr><td><code>データ型サイズ</code></td><td><code>dtype_size</code></td><td>1</td><td><span class="i18n-ja-inline">dtypeの要素サイズ</span><span class="i18n-en-inline">Bytes per logical element</span></td></tr>
+<tr><td><code>論理バイト数</code></td><td><code>nbytes</code></td><td>1</td><td><span class="i18n-ja-inline">論理バイト数</span><span class="i18n-en-inline">Logical byte count</span></td></tr>
+<tr><td><code>保存バイト数</code></td><td><code>storage_bytes</code></td><td>1</td><td><span class="i18n-ja-inline">保存領域のバイト数</span><span class="i18n-en-inline">Storage bytes</span></td></tr>
+<tr><td><code>型変換</code></td><td><code>astype</code></td><td>2</td><td><span class="i18n-ja-inline">指定dtypeに変換</span><span class="i18n-en-inline">Convert dtype</span></td></tr>
+<tr><td><code>ベクトル</code></td><td><code>vector</code></td><td>1</td><td><span class="i18n-ja-inline">通常配列から数値ベクトル</span><span class="i18n-en-inline">Create numeric vector</span></td></tr>
+<tr><td><code>ゼロ配列</code></td><td><code>zeros</code></td><td>1</td><td><span class="i18n-ja-inline">0で埋めたベクトル</span><span class="i18n-en-inline">Zero vector</span></td></tr>
+<tr><td><code>一配列</code></td><td><code>ones</code></td><td>1</td><td><span class="i18n-ja-inline">1で埋めたベクトル</span><span class="i18n-en-inline">Ones vector</span></td></tr>
+<tr><td><code>範囲ベクトル</code></td><td><code>range_vector</code></td><td>1–3</td><td><span class="i18n-ja-inline">半開区間の数値ベクトル</span><span class="i18n-en-inline">Numeric range vector</span></td></tr>
+<tr><td><code>ベクトル合計</code></td><td><code>vector_sum</code></td><td>1</td><td><span class="i18n-ja-inline">要素の合計</span><span class="i18n-en-inline">Vector sum</span></td></tr>
+<tr><td><code>平均</code></td><td><code>mean</code></td><td>1</td><td><span class="i18n-ja-inline">平均</span><span class="i18n-en-inline">Mean</span></td></tr>
+<tr><td><code>分散</code></td><td><code>variance</code></td><td>1</td><td><span class="i18n-ja-inline">分散（母分散）</span><span class="i18n-en-inline">Population variance</span></td></tr>
+<tr><td><code>標準偏差</code></td><td><code>std</code></td><td>1</td><td><span class="i18n-ja-inline">標準偏差</span><span class="i18n-en-inline">Standard deviation</span></td></tr>
+<tr><td><code>分位点</code></td><td><code>quantile</code></td><td>2</td><td><span class="i18n-ja-inline">q∈[0,1]の線形補間分位点</span><span class="i18n-en-inline">Interpolated quantile</span></td></tr>
+<tr><td><code>中央値</code></td><td><code>median</code></td><td>1</td><td><span class="i18n-ja-inline">中央値</span><span class="i18n-en-inline">Median</span></td></tr>
+<tr><td><code>標準化</code></td><td><code>normalize</code>、<code>Zスコア</code>、<code>z_score</code></td><td>1</td><td><span class="i18n-ja-inline">標準化（Zスコア）</span><span class="i18n-en-inline">Z-score normalization</span></td></tr>
+<tr><td><code>ノルム</code></td><td><code>norm</code></td><td>1–2</td><td><span class="i18n-ja-inline">pノルム（既定L2）</span><span class="i18n-en-inline">p-norm, default L2</span></td></tr>
+<tr><td><code>最小最大スケール</code></td><td><code>minmax_scale</code></td><td>1</td><td><span class="i18n-ja-inline">最小0・最大1へ線形変換</span><span class="i18n-en-inline">Min-max scaling</span></td></tr>
+<tr><td><code>クリップ</code></td><td><code>clip</code></td><td>3</td><td><span class="i18n-ja-inline">要素を指定範囲に制限</span><span class="i18n-en-inline">Clip to bounds</span></td></tr>
+<tr><td><code>共分散</code></td><td><code>covariance</code></td><td>2</td><td><span class="i18n-ja-inline">母共分散</span><span class="i18n-en-inline">Population covariance</span></td></tr>
+<tr><td><code>相関</code></td><td><code>correlation</code></td><td>2</td><td><span class="i18n-ja-inline">Pearson相関係数</span><span class="i18n-en-inline">Pearson correlation</span></td></tr>
+<tr><td><code>ヒストグラム</code></td><td><code>histogram</code></td><td>2</td><td><span class="i18n-ja-inline">ヒストグラム辞書</span><span class="i18n-en-inline">Histogram dictionary</span></td></tr>
+<tr><td><code>訓練テスト分割</code></td><td><code>train_test_split</code></td><td>2–3</td><td><span class="i18n-ja-inline">訓練・評価分割（任意seed）</span><span class="i18n-en-inline">Train/test split, optional seed</span></td></tr>
+<tr><td><code>欠損削除</code></td><td><code>drop_missing</code></td><td>1</td><td><span class="i18n-ja-inline">NaN要素/行を除く</span><span class="i18n-en-inline">Drop NaN items/rows</span></td></tr>
+<tr><td><code>欠損補完</code></td><td><code>fill_missing</code></td><td>2</td><td><span class="i18n-ja-inline">NaNを指定値に置換</span><span class="i18n-en-inline">Fill missing values</span></td></tr>
+<tr><td><code>NaNか</code></td><td><code>is_nan</code></td><td>1</td><td><span class="i18n-ja-inline">NaN判定</span><span class="i18n-en-inline">Test NaN</span></td></tr>
+<tr><td><code>平均二乗誤差</code></td><td><code>mse</code></td><td>2</td><td><span class="i18n-ja-inline">平均二乗誤差</span><span class="i18n-en-inline">Mean squared error</span></td></tr>
+<tr><td><code>平均絶対誤差</code></td><td><code>mae</code></td><td>2</td><td><span class="i18n-ja-inline">平均絶対誤差</span><span class="i18n-en-inline">Mean absolute error</span></td></tr>
+<tr><td><code>決定係数</code></td><td><code>r2_score</code></td><td>2</td><td><span class="i18n-ja-inline">決定係数</span><span class="i18n-en-inline">R² score</span></td></tr>
+<tr><td><code>正解率</code></td><td><code>accuracy</code></td><td>2</td><td><span class="i18n-ja-inline">正解率</span><span class="i18n-en-inline">Accuracy</span></td></tr>
+<tr><td><code>適合率</code></td><td><code>precision</code></td><td>2</td><td><span class="i18n-ja-inline">適合率</span><span class="i18n-en-inline">Precision</span></td></tr>
+<tr><td><code>再現率</code></td><td><code>recall</code></td><td>2</td><td><span class="i18n-ja-inline">再現率</span><span class="i18n-en-inline">Recall</span></td></tr>
+<tr><td><code>F1スコア</code></td><td><code>f1_score</code></td><td>2</td><td><span class="i18n-ja-inline">F1スコア</span><span class="i18n-en-inline">F1 score</span></td></tr>
+<tr><td><code>混同行列</code></td><td><code>confusion_matrix</code></td><td>2</td><td><span class="i18n-ja-inline">2値の混同行列</span><span class="i18n-en-inline">Binary confusion matrix</span></td></tr>
+<tr><td><code>ベクトル加算</code></td><td><code>vector_add</code></td><td>2</td><td><span class="i18n-ja-inline">ベクトル要素の加算</span><span class="i18n-en-inline">Elementwise add</span></td></tr>
+<tr><td><code>ベクトル減算</code></td><td><code>vector_sub</code></td><td>2</td><td><span class="i18n-ja-inline">ベクトル要素の減算</span><span class="i18n-en-inline">Elementwise subtraction</span></td></tr>
+<tr><td><code>ベクトル乗算</code></td><td><code>vector_mul</code></td><td>2</td><td><span class="i18n-ja-inline">ベクトル要素の乗算</span><span class="i18n-en-inline">Elementwise multiplication</span></td></tr>
+<tr><td><code>ベクトル除算</code></td><td><code>vector_div</code></td><td>2</td><td><span class="i18n-ja-inline">ベクトル要素の除算</span><span class="i18n-en-inline">Elementwise division</span></td></tr>
+<tr><td><code>ベクトル絶対値</code></td><td><code>vector_abs</code></td><td>1</td><td><span class="i18n-ja-inline">要素の絶対値</span><span class="i18n-en-inline">Elementwise absolute value</span></td></tr>
+<tr><td><code>ベクトル平方根</code></td><td><code>vector_sqrt</code></td><td>1</td><td><span class="i18n-ja-inline">要素の平方根</span><span class="i18n-en-inline">Elementwise square root</span></td></tr>
+<tr><td><code>ベクトル正弦</code></td><td><code>vector_sin</code></td><td>1</td><td><span class="i18n-ja-inline">要素のsin</span><span class="i18n-en-inline">Elementwise sine</span></td></tr>
+<tr><td><code>ベクトル余弦</code></td><td><code>vector_cos</code></td><td>1</td><td><span class="i18n-ja-inline">要素のcos</span><span class="i18n-en-inline">Elementwise cosine</span></td></tr>
+<tr><td><code>ベクトル対数</code></td><td><code>vector_log</code></td><td>1</td><td><span class="i18n-ja-inline">要素の自然対数</span><span class="i18n-en-inline">Elementwise natural log</span></td></tr>
+<tr><td><code>内積</code></td><td><code>dot</code></td><td>2</td><td><span class="i18n-ja-inline">内積</span><span class="i18n-en-inline">Dot product</span></td></tr>
+<tr><td><code>行列</code></td><td><code>matrix</code></td><td>1</td><td><span class="i18n-ja-inline">2次元配列から数値行列</span><span class="i18n-en-inline">Create matrix</span></td></tr>
+<tr><td><code>形状</code></td><td><code>shape</code></td><td>1</td><td><span class="i18n-ja-inline">行数・列数</span><span class="i18n-en-inline">Matrix shape</span></td></tr>
+<tr><td><code>行列取得</code></td><td><code>matrix_get</code></td><td>3</td><td><span class="i18n-ja-inline">行・列を指定して取得</span><span class="i18n-en-inline">Get matrix element</span></td></tr>
+<tr><td><code>行列設定</code></td><td><code>matrix_set</code></td><td>4</td><td><span class="i18n-ja-inline">行・列を指定して変更</span><span class="i18n-en-inline">Set matrix element</span></td></tr>
+<tr><td><code>行取得</code></td><td><code>matrix_row</code></td><td>2</td><td><span class="i18n-ja-inline">行を取得</span><span class="i18n-en-inline">Get row</span></td></tr>
+<tr><td><code>列取得</code></td><td><code>matrix_column</code></td><td>2</td><td><span class="i18n-ja-inline">列を取得</span><span class="i18n-en-inline">Get column</span></td></tr>
+<tr><td><code>転置</code></td><td><code>transpose</code></td><td>1</td><td><span class="i18n-ja-inline">転置</span><span class="i18n-en-inline">Transpose</span></td></tr>
+<tr><td><code>行列積</code></td><td><code>matmul</code></td><td>2</td><td><span class="i18n-ja-inline">行列積</span><span class="i18n-en-inline">Matrix multiplication</span></td></tr>
+<tr><td><code>行列加算</code></td><td><code>matrix_add</code></td><td>2</td><td><span class="i18n-ja-inline">同じ形の行列の加算</span><span class="i18n-en-inline">Matrix addition</span></td></tr>
+<tr><td><code>行列減算</code></td><td><code>matrix_sub</code></td><td>2</td><td><span class="i18n-ja-inline">同じ形の行列の減算</span><span class="i18n-en-inline">Matrix subtraction</span></td></tr>
+<tr><td><code>行列スケール</code></td><td><code>matrix_scale</code></td><td>2</td><td><span class="i18n-ja-inline">行列のスカラー倍</span><span class="i18n-en-inline">Matrix scale</span></td></tr>
+<tr><td><code>行列要素積</code></td><td><code>matrix_hadamard</code></td><td>2</td><td><span class="i18n-ja-inline">要素ごとの積</span><span class="i18n-en-inline">Hadamard product</span></td></tr>
+<tr><td><code>単位行列</code></td><td><code>identity</code></td><td>1</td><td><span class="i18n-ja-inline">単位行列</span><span class="i18n-en-inline">Identity matrix</span></td></tr>
+<tr><td><code>行列式</code></td><td><code>determinant</code></td><td>1</td><td><span class="i18n-ja-inline">正方行列の行列式</span><span class="i18n-en-inline">Determinant</span></td></tr>
+<tr><td><code>逆行列</code></td><td><code>inverse</code></td><td>1</td><td><span class="i18n-ja-inline">正方行列の逆行列</span><span class="i18n-en-inline">Inverse matrix</span></td></tr>
+<tr><td><code>線形方程式を解く</code></td><td><code>solve_linear</code>、<code>solve</code></td><td>2</td><td><span class="i18n-ja-inline">連立一次方程式Ax=b</span><span class="i18n-en-inline">Solve linear system</span></td></tr>
+<tr><td><code>線形回帰</code></td><td><code>linear_regression</code></td><td>2–3</td><td><span class="i18n-ja-inline">線形回帰を学習</span><span class="i18n-en-inline">Fit linear regression</span></td></tr>
+<tr><td><code>線形予測</code></td><td><code>predict_linear</code></td><td>2</td><td><span class="i18n-ja-inline">線形回帰で予測</span><span class="i18n-en-inline">Predict linear regression</span></td></tr>
+<tr><td><code>k平均法</code></td><td><code>kmeans</code></td><td>2–3</td><td><span class="i18n-ja-inline">k-meansクラスタリング</span><span class="i18n-en-inline">K-means clustering</span></td></tr>
+<tr><td><code>k近傍予測</code></td><td><code>knn_predict</code></td><td>4</td><td><span class="i18n-ja-inline">k近傍法による予測</span><span class="i18n-en-inline">K-nearest neighbors</span></td></tr>
+<tr><td><code>ロジスティック回帰</code></td><td><code>logistic_regression</code></td><td>2–4</td><td><span class="i18n-ja-inline">2値ロジスティック回帰を学習</span><span class="i18n-en-inline">Fit logistic regression</span></td></tr>
+<tr><td><code>ロジスティック予測</code></td><td><code>predict_logistic</code></td><td>2</td><td><span class="i18n-ja-inline">ロジスティック確率予測</span><span class="i18n-en-inline">Predict probability</span></td></tr>
+<tr><td><code>ロジスティック分類</code></td><td><code>predict_logistic_class</code></td><td>2–3</td><td><span class="i18n-ja-inline">ロジスティック分類（任意閾値）</span><span class="i18n-en-inline">Predict binary class</span></td></tr>
+<tr><td><code>要約</code></td><td><code>describe</code></td><td>1</td><td><span class="i18n-ja-inline">ベクトル・行列の要約統計</span><span class="i18n-en-inline">Descriptive statistics</span></td></tr>
+</tbody></table>
+</div>
+</details>
+<p><span class="i18n-ja-inline">各APIの詳しい引数・返却型は <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/REFERENCE.md#数値ベクトル"><span class="i18n-ja-inline">公式数値計算リファレンス</span><span class="i18n-en-inline">official numeric reference</span></a>、<a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/PERFORMANCE_AND_COMPUTE_DESIGN.md"><span class="i18n-ja-inline">計算基盤設計</span><span class="i18n-en-inline">compute design</span></a> も参照してください。汎用のNumPyや全種類の機械学習アルゴリズムと同等ではありません。</span><span class="i18n-en-inline">See the <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/REFERENCE_en.md"><span class="i18n-ja-inline">公式数値計算リファレンス</span><span class="i18n-en-inline">official numeric reference</span></a> and <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/PERFORMANCE_AND_COMPUTE_DESIGN.md"><span class="i18n-ja-inline">計算基盤設計</span><span class="i18n-en-inline">compute design</span></a> for model details and design. This is not equivalent to the entire NumPy ecosystem.</span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="io"><h2><span class="i18n-ja-inline">ファイル・CSV・JSON・システム</span><span class="i18n-en-inline">Files, CSV, JSON and system utilities</span></h2>
+
+<h3><span class="i18n-ja-inline">ファイルI/O</span><span class="i18n-en-inline">File I/O</span></h3>
+<p><span class="i18n-ja-inline">次の例は新しい練習フォルダーで実行してください（practice.txtを作成または上書き）。パスは実行時の作業ディレクトリを基準にし、機種別の区切り文字は <code>パス結合</code> 等で処理します。</span><span class="i18n-en-inline">Run in a fresh practice folder: this creates or overwrites practice.txt. File paths use the working directory; helpers such as <code>path_join</code> handle platform separators.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="files" data-example-output="はじむ 計算&#10;真" data-example-isolated="true">書き込む(&quot;practice.txt&quot;, &quot;はじむ&quot;)
+追記(&quot;practice.txt&quot;, &quot; 計算&quot;)
+表示(読み込む(&quot;practice.txt&quot;))
+表示(ファイル存在(&quot;practice.txt&quot;))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>はじむ 計算
+真</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">JSONとJSON Lines</span><span class="i18n-en-inline">JSON and JSON Lines</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="json" data-example-output="{&quot;名前&quot;:&quot;太郎&quot;,&quot;点数&quot;:85}&#10;85">変数 データ = {&quot;名前&quot;: &quot;太郎&quot;, &quot;点数&quot;: 85}
+変数 文 = JSON化(データ)
+表示(文)
+変数 復元 = JSON解析(文)
+表示(復元[&quot;点数&quot;])</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>{&quot;名前&quot;:&quot;太郎&quot;,&quot;点数&quot;:85}
+85</pre></div>
+</details>
+<p><span class="i18n-ja-inline">JSON解析は不正なJSONで無を返します。JSONのnullとの区別には入力仕様や期待する型の検査が必要です。JSON行読込は非空行を個別に解析し、行番号付きの診断を出す場合があります。既定最大行数は100000です。</span><span class="i18n-en-inline">JSON decode returns null for invalid JSON; validate expected types because valid JSON null is also null. JSON Lines reads nonempty lines individually, with a default maximum of 100,000 lines and line-number diagnostics.</span></p>
+<h3><span class="i18n-ja-inline">CSV：一般データと数値行列</span><span class="i18n-en-inline">CSV: general rows and numeric matrices</span></h3>
+<p><span class="i18n-ja-inline">一般CSVは既定で見出しを使用して辞書行を返し、見出し無しの指定では配列行を返します。数値として解釈されるセルがあります。<code>CSV数値読込/TSV数値読込</code> は数値行列を生成し、欠損の扱いに <code>error</code> / <code>nan</code> / <code>zero</code> を指定可能。次の例は練習用のCSVを2ファイル作成します。</span><span class="i18n-en-inline">General CSV uses headers by default and returns dictionary rows; disabling headers yields array rows. Some cells are parsed as numbers. Numeric CSV/TSV yields matrices and supports missing modes error, nan and zero. The example creates two practice files.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="csv" data-example-output="A&#10;[80, 90]&#10;[2, 2]&#10;3" data-example-isolated="true">書き込む(&quot;scores.csv&quot;, &quot;name,score
+A,80
+B,90
+&quot;)
+変数 rows = CSV読込(&quot;scores.csv&quot;)
+表示(rows[0][&quot;name&quot;])
+表示(CSV列(rows, &quot;score&quot;))
+書き込む(&quot;numbers.csv&quot;, &quot;x,y
+1,2
+3,4
+&quot;)
+変数 data = CSV数値読込(&quot;numbers.csv&quot;, 真)
+表示(形状(data))
+表示(平均(列取得(data, 1)))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>A
+[80, 90]
+[2, 2]
+3</pre></div>
+</details>
+<p><span class="i18n-ja-inline">CSVからモデルを学習する場合、行数・列名・型・欠損・分割条件を検証します。評価データを訓練時の正規化や特徴選択に混ぜないでください。</span><span class="i18n-en-inline">When training from CSV, validate row counts, headers, types, missing values and split conditions. Do not mix evaluation rows into fit-time normalization or feature selection.</span></p>
+<h3><span class="i18n-ja-inline">日時・パス・環境変数</span><span class="i18n-en-inline">Time, paths and environment variables</span></h3>
+<p><span class="i18n-ja-inline">現在時刻、日付・時間、パス結合、環境変数の取得・設定等があります。外部コマンドの実行は実行ユーザーの権限で行われます。信頼できない入力をシェルコマンドに連結せず、秘密情報を表示・保存・公開しないでください。Base64は暗号化ではありません。</span><span class="i18n-en-inline">Time and path helpers and environment variables are available. External commands execute with the process user's permissions. Do not concatenate untrusted input into commands or expose secrets; Base64 does not encrypt data.</span></p>
+<details><summary><span class="i18n-ja-inline">ファイル・データ・システムの全API</span><span class="i18n-en-inline">File, data and system API</span></summary><div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>読み込む</code></td><td><code>read_file</code></td><td>1</td><td><span class="i18n-ja-inline">ファイル全体を読み込む</span><span class="i18n-en-inline">Read a file</span></td></tr>
+<tr><td><code>書き込む</code></td><td><code>write_file</code></td><td>2</td><td><span class="i18n-ja-inline">ファイルに書き込み（上書き）</span><span class="i18n-en-inline">Write/overwrite file</span></td></tr>
+<tr><td><code>ファイル存在</code></td><td><code>file_exists</code></td><td>1</td><td><span class="i18n-ja-inline">ファイルの存在確認</span><span class="i18n-en-inline">File exists</span></td></tr>
+<tr><td><code>追記</code></td><td><code>append_file</code></td><td>2</td><td><span class="i18n-ja-inline">ファイルに追記</span><span class="i18n-en-inline">Append to file</span></td></tr>
+<tr><td><code>ディレクトリ一覧</code></td><td><code>list_dir</code></td><td>1</td><td><span class="i18n-ja-inline">ディレクトリ一覧</span><span class="i18n-en-inline">List directory</span></td></tr>
+<tr><td><code>ディレクトリ作成</code></td><td><code>make_dir</code>、<code>mkdir</code></td><td>1</td><td><span class="i18n-ja-inline">ディレクトリ作成</span><span class="i18n-en-inline">Create directory</span></td></tr>
+<tr><td><code>パス結合</code></td><td><code>path_join</code></td><td>2</td><td><span class="i18n-ja-inline">2つのパスを結合</span><span class="i18n-en-inline">Join two path parts</span></td></tr>
+<tr><td><code>ファイル名</code></td><td><code>basename</code></td><td>1</td><td><span class="i18n-ja-inline">パスのファイル名</span><span class="i18n-en-inline">Basename</span></td></tr>
+<tr><td><code>ディレクトリ名</code></td><td><code>dirname</code></td><td>1</td><td><span class="i18n-ja-inline">親ディレクトリ名</span><span class="i18n-en-inline">Parent directory path</span></td></tr>
+<tr><td><code>拡張子</code></td><td><code>extension</code>、<code>extname</code></td><td>1</td><td><span class="i18n-ja-inline">拡張子</span><span class="i18n-en-inline">File extension</span></td></tr>
+<tr><td><code>CSV数値読込</code></td><td><code>read_csv_numeric</code></td><td>1–3</td><td><span class="i18n-ja-inline">CSVを数値行列として読む</span><span class="i18n-en-inline">Read numeric CSV matrix</span></td></tr>
+<tr><td><code>TSV数値読込</code></td><td><code>read_tsv_numeric</code></td><td>1–3</td><td><span class="i18n-ja-inline">TSVを数値行列として読む</span><span class="i18n-en-inline">Read numeric TSV matrix</span></td></tr>
+<tr><td><code>CSV読込</code></td><td><code>read_csv</code></td><td>1–2</td><td><span class="i18n-ja-inline">CSVを辞書行または配列行で読む</span><span class="i18n-en-inline">Read CSV rows</span></td></tr>
+<tr><td><code>CSV列</code></td><td><code>csv_column</code></td><td>2</td><td><span class="i18n-ja-inline">CSVの列を抽出</span><span class="i18n-en-inline">Extract CSV column</span></td></tr>
+<tr><td><code>JSON行読込</code></td><td><code>JSONL読込</code>、<code>read_json_lines</code></td><td>1–2</td><td><span class="i18n-ja-inline">JSON Linesを行ごとに読み込む</span><span class="i18n-en-inline">Read JSON Lines</span></td></tr>
+<tr><td><code>JSON化</code></td><td><code>json_encode</code></td><td>1</td><td><span class="i18n-ja-inline">値をJSON文字列に変換</span><span class="i18n-en-inline">Encode JSON</span></td></tr>
+<tr><td><code>JSON解析</code></td><td><code>json_decode</code></td><td>1</td><td><span class="i18n-ja-inline">JSON文字列を解析</span><span class="i18n-en-inline">Decode JSON</span></td></tr>
+<tr><td><code>Base64エンコード</code></td><td><code>base64_encode</code></td><td>1</td><td><span class="i18n-ja-inline">Base64にエンコード</span><span class="i18n-en-inline">Base64 encode</span></td></tr>
+<tr><td><code>Base64デコード</code></td><td><code>base64_decode</code></td><td>1</td><td><span class="i18n-ja-inline">Base64をデコード</span><span class="i18n-en-inline">Base64 decode</span></td></tr>
+<tr><td><code>現在時刻</code></td><td><code>now</code></td><td>0</td><td><span class="i18n-ja-inline">現在時刻</span><span class="i18n-en-inline">Current timestamp</span></td></tr>
+<tr><td><code>日付</code></td><td><code>date</code></td><td>0–1</td><td><span class="i18n-ja-inline">日付文字列</span><span class="i18n-en-inline">Date string</span></td></tr>
+<tr><td><code>時間</code></td><td><code>time</code></td><td>0–1</td><td><span class="i18n-ja-inline">時刻文字列</span><span class="i18n-en-inline">Time string</span></td></tr>
+<tr><td><code>待つ</code></td><td><code>sleep</code></td><td>1</td><td><span class="i18n-ja-inline">指定秒待つ</span><span class="i18n-en-inline">Sleep seconds</span></td></tr>
+<tr><td><code>実行</code></td><td><code>exec</code></td><td>1</td><td><span class="i18n-ja-inline">外部シェルコマンドを実行</span><span class="i18n-en-inline">Execute shell command</span></td></tr>
+<tr><td><code>環境変数</code></td><td><code>env_get</code>、<code>get_env</code></td><td>1</td><td><span class="i18n-ja-inline">環境変数取得</span><span class="i18n-en-inline">Get environment variable</span></td></tr>
+<tr><td><code>環境変数設定</code></td><td><code>env_set</code>、<code>set_env</code></td><td>2</td><td><span class="i18n-ja-inline">環境変数設定</span><span class="i18n-en-inline">Set environment variable</span></td></tr>
+<tr><td><code>終了</code></td><td><code>exit_program</code></td><td>0–1</td><td><span class="i18n-ja-inline">終了コードを指定して終了</span><span class="i18n-en-inline">Exit with optional code</span></td></tr>
+</tbody></table>
+</div>
+</details>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="network"><h2><span class="i18n-ja-inline">HTTP・Webhook・WebSocket</span><span class="i18n-en-inline">HTTP, webhooks and WebSocket</span></h2>
+
+<p><span class="i18n-ja-inline">HTTPクライアントはネイティブ環境でlibcurlを使用します。HTTPレスポンスは辞書で返され、<code>状態</code>、<code>本文</code>、<code>ヘッダー</code> を確認します。通信エラー時には状態0、エラー情報が入ります。HTTP 404などの応答と通信失敗は別に扱い、JSONに解析する前に状態を確認します。</span><span class="i18n-en-inline">Native HTTP client functions use libcurl. Responses are dictionaries with 状態 (status), 本文 (body) and ヘッダー (headers); transport failure yields status 0 and error information. Treat HTTP errors and transport failure separately and validate before parsing JSON.</span></p>
+<p><span class="i18n-ja-inline">Webhook/HTTPサーバー補助、WebSocket接続・送受信・切断も組み込みがあります。下記APIの実際の引数・レスポンスは公開版の <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/REFERENCE.md#http通信"><span class="i18n-ja-inline">HTTPとWebhookリファレンス</span><span class="i18n-en-inline">HTTP/webhook reference</span></a> を参照してください。このページでは外部接続・サーバー公開の実例を自動実行していません。</span><span class="i18n-en-inline">Server/webhook helpers and WebSocket operations are also available. See the released <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/REFERENCE_en.md"><span class="i18n-ja-inline">HTTPとWebhookリファレンス</span><span class="i18n-en-inline">HTTP/webhook reference</span></a> for detailed parameters and response keys. This page does not automatically run external connections or expose servers.</span></p>
+<p><span class="i18n-ja-inline">外部サービスと通信する前に利用条件・認証・入力検査・タイムアウト・秘密情報の管理を確認してください。開発用途のサーバーはインターネットに不用意に公開しないでください。WASM環境でのネットワーク・OS機能はホスト環境に依存します。</span><span class="i18n-en-inline">Check service terms, authentication, input validation, timeouts and secret management before live requests. Do not expose a development server unintentionally. WASM networking and OS features depend on the embedding host.</span></p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>HTTP取得</code></td><td><code>http_get</code></td><td>1–2</td><td><span class="i18n-ja-inline">HTTP GET</span><span class="i18n-en-inline">HTTP GET</span></td></tr>
+<tr><td><code>HTTP送信</code></td><td><code>http_post</code></td><td>1–3</td><td><span class="i18n-ja-inline">HTTP POST</span><span class="i18n-en-inline">HTTP POST</span></td></tr>
+<tr><td><code>HTTP更新</code></td><td><code>http_put</code></td><td>1–3</td><td><span class="i18n-ja-inline">HTTP PUT</span><span class="i18n-en-inline">HTTP PUT</span></td></tr>
+<tr><td><code>HTTP削除</code></td><td><code>http_delete</code></td><td>1–2</td><td><span class="i18n-ja-inline">HTTP DELETE</span><span class="i18n-en-inline">HTTP DELETE</span></td></tr>
+<tr><td><code>HTTPリクエスト</code></td><td><code>http_request</code></td><td>2–4</td><td><span class="i18n-ja-inline">メソッドを指定したHTTP要求</span><span class="i18n-en-inline">HTTP request by method</span></td></tr>
+<tr><td><code>サーバー起動</code></td><td><code>server_start</code>、<code>serve</code></td><td>1–2</td><td><span class="i18n-ja-inline">HTTPサーバーで要求を待つ</span><span class="i18n-en-inline">HTTP server request listener</span></td></tr>
+<tr><td><code>サーバー停止</code></td><td><code>server_stop</code></td><td>0</td><td><span class="i18n-ja-inline">HTTPサーバー停止</span><span class="i18n-en-inline">Stop server</span></td></tr>
+<tr><td><code>URLエンコード</code></td><td><code>url_encode</code></td><td>1</td><td><span class="i18n-ja-inline">URLエンコード</span><span class="i18n-en-inline">URL encode</span></td></tr>
+<tr><td><code>URLデコード</code></td><td><code>url_decode</code></td><td>1</td><td><span class="i18n-ja-inline">URLデコード</span><span class="i18n-en-inline">URL decode</span></td></tr>
+<tr><td><code>WS接続</code></td><td><code>ws_connect</code></td><td>1</td><td><span class="i18n-ja-inline">WebSocket接続</span><span class="i18n-en-inline">Connect WebSocket</span></td></tr>
+<tr><td><code>WS送信</code></td><td><code>ws_send</code></td><td>2</td><td><span class="i18n-ja-inline">WebSocket送信</span><span class="i18n-en-inline">Send WebSocket message</span></td></tr>
+<tr><td><code>WS受信</code></td><td><code>ws_receive</code></td><td>1–2</td><td><span class="i18n-ja-inline">WebSocket受信</span><span class="i18n-en-inline">Receive WebSocket message</span></td></tr>
+<tr><td><code>WS切断</code></td><td><code>ws_close</code></td><td>1</td><td><span class="i18n-ja-inline">WebSocket切断</span><span class="i18n-en-inline">Close WebSocket</span></td></tr>
+<tr><td><code>WS状態</code></td><td><code>ws_status</code></td><td>1</td><td><span class="i18n-ja-inline">WebSocket状態</span><span class="i18n-en-inline">WebSocket status</span></td></tr>
+</tbody></table>
+</div>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="concurrency"><h2><span class="i18n-ja-inline">非同期・並列・同期プリミティブ</span><span class="i18n-en-inline">Async, parallel and synchronization</span></h2>
+
+<p><span class="i18n-ja-inline">非同期実行はタスクを開始して待機関数で結果を得ます。並列マップは配列の要素へ関数を適用します。共有データへ無制御に書き込まず、結果の順序・タイムアウト・例外・タスク終了を設計します。</span><span class="i18n-en-inline">Start async tasks and await their results. Parallel map applies a function to elements. Plan ordering, timeouts, failures and task lifetime; avoid uncontrolled shared mutation.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="parallel" data-example-output="42&#10;[2, 4, 6]">function double(x):
+    return x * 2
+end
+var task = async_run(double, 21)
+print(await_task(task, 2))
+print(parallel_map([1, 2, 3], double))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>42
+[2, 4, 6]</pre></div>
+</details>
+<p><span class="i18n-ja-inline">同期プリミティブには排他、読書ロック、セマフォ、アトミックカウンター、チャネルがあります。定期・遅延実行のハンドルは停止処理も用意します。並列動作が必ず高速になるわけではなく、ロックや通信のコストがあります。</span><span class="i18n-en-inline">Synchronization primitives include mutexes, read/write locks, semaphores, atomic counters and channels. Keep the handle for recurring or delayed tasks and stop them when appropriate. Parallel execution does not guarantee speedup.</span></p>
+<p><span class="i18n-ja-inline">ブラウザーWASM、OS、ホストアプリの制約によりネイティブと同じ並列動作を保証できない場合があります。以下の名前・引数数は実装表と照合し、使用例は <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/examples/english_concurrency_aliases.jp"><span class="i18n-ja-inline">公式並列コード</span><span class="i18n-en-inline">official concurrency example</span></a> を参照してください。</span><span class="i18n-en-inline">Browser WASM and host/OS restrictions can differ from native behavior. The API names/arities are checked against the registration table; see the <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/examples/english_concurrency_aliases.jp"><span class="i18n-ja-inline">公式並列コード</span><span class="i18n-en-inline">official concurrency example</span></a> for more.</span></p>
+<details><summary><span class="i18n-ja-inline">非同期・並列・同期・スケジュール全API</span><span class="i18n-en-inline">Async, parallel, sync and scheduling API</span></summary><div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>非同期実行</code></td><td><code>async_run</code></td><td>1+</td><td><span class="i18n-ja-inline">非同期タスクを開始</span><span class="i18n-en-inline">Start asynchronous task</span></td></tr>
+<tr><td><code>待機</code></td><td><code>await_task</code></td><td>1–2</td><td><span class="i18n-ja-inline">タスクを待機（任意タイムアウト）</span><span class="i18n-en-inline">Await task with optional timeout</span></td></tr>
+<tr><td><code>全待機</code></td><td><code>await_all</code></td><td>1</td><td><span class="i18n-ja-inline">タスク配列の全待機</span><span class="i18n-en-inline">Await all tasks</span></td></tr>
+<tr><td><code>タスク状態</code></td><td><code>task_status</code></td><td>1</td><td><span class="i18n-ja-inline">タスク状態</span><span class="i18n-en-inline">Task status</span></td></tr>
+<tr><td><code>競争待機</code></td><td><code>race</code></td><td>1</td><td><span class="i18n-ja-inline">複数タスクの競争待機</span><span class="i18n-en-inline">Wait for race</span></td></tr>
+<tr><td><code>タスクキャンセル</code></td><td><code>task_cancel</code></td><td>1</td><td><span class="i18n-ja-inline">タスクのキャンセル要求</span><span class="i18n-en-inline">Request task cancellation</span></td></tr>
+<tr><td><code>成功時</code></td><td><code>then_do</code></td><td>2</td><td><span class="i18n-ja-inline">成功時のコールバック</span><span class="i18n-en-inline">Success callback</span></td></tr>
+<tr><td><code>失敗時</code></td><td><code>catch_do</code></td><td>2</td><td><span class="i18n-ja-inline">失敗時のコールバック</span><span class="i18n-en-inline">Failure callback</span></td></tr>
+<tr><td><code>プール作成</code></td><td><code>pool_create</code></td><td>0–1</td><td><span class="i18n-ja-inline">スレッドプール作成</span><span class="i18n-en-inline">Create thread pool</span></td></tr>
+<tr><td><code>プール情報</code></td><td><code>pool_stats</code></td><td>0</td><td><span class="i18n-ja-inline">スレッドプール情報</span><span class="i18n-en-inline">Thread pool stats</span></td></tr>
+<tr><td><code>並列実行</code></td><td><code>parallel_run</code></td><td>1</td><td><span class="i18n-ja-inline">関数配列を並列実行</span><span class="i18n-en-inline">Run functions in parallel</span></td></tr>
+<tr><td><code>並列マップ</code></td><td><code>parallel_map</code></td><td>2</td><td><span class="i18n-ja-inline">配列を関数で並列変換</span><span class="i18n-en-inline">Parallel map</span></td></tr>
+<tr><td><code>排他作成</code></td><td><code>mutex_create</code></td><td>0</td><td><span class="i18n-ja-inline">排他ロック作成</span><span class="i18n-en-inline">Create mutex</span></td></tr>
+<tr><td><code>排他実行</code></td><td><code>mutex_exec</code></td><td>2</td><td><span class="i18n-ja-inline">排他下で関数を実行</span><span class="i18n-en-inline">Execute under mutex</span></td></tr>
+<tr><td><code>読書ロック作成</code></td><td><code>rwlock_create</code></td><td>0</td><td><span class="i18n-ja-inline">読書ロック作成</span><span class="i18n-en-inline">Create read-write lock</span></td></tr>
+<tr><td><code>読取実行</code></td><td><code>rwlock_read</code></td><td>2</td><td><span class="i18n-ja-inline">読取ロック下で実行</span><span class="i18n-en-inline">Run under read lock</span></td></tr>
+<tr><td><code>書込実行</code></td><td><code>rwlock_write</code></td><td>2</td><td><span class="i18n-ja-inline">書込ロック下で実行</span><span class="i18n-en-inline">Run under write lock</span></td></tr>
+<tr><td><code>セマフォ作成</code></td><td><code>semaphore_create</code></td><td>1</td><td><span class="i18n-ja-inline">セマフォ作成</span><span class="i18n-en-inline">Create semaphore</span></td></tr>
+<tr><td><code>セマフォ獲得</code></td><td><code>semaphore_acquire</code></td><td>1</td><td><span class="i18n-ja-inline">セマフォ獲得</span><span class="i18n-en-inline">Acquire semaphore</span></td></tr>
+<tr><td><code>セマフォ解放</code></td><td><code>semaphore_release</code></td><td>1</td><td><span class="i18n-ja-inline">セマフォ解放</span><span class="i18n-en-inline">Release semaphore</span></td></tr>
+<tr><td><code>セマフォ実行</code></td><td><code>semaphore_exec</code></td><td>2</td><td><span class="i18n-ja-inline">セマフォ下で実行</span><span class="i18n-en-inline">Run under semaphore</span></td></tr>
+<tr><td><code>カウンター作成</code></td><td><code>atomic_create</code></td><td>0–1</td><td><span class="i18n-ja-inline">アトミックカウンター作成</span><span class="i18n-en-inline">Create atomic counter</span></td></tr>
+<tr><td><code>カウンター加算</code></td><td><code>atomic_add</code></td><td>1–2</td><td><span class="i18n-ja-inline">アトミック加算</span><span class="i18n-en-inline">Atomic add</span></td></tr>
+<tr><td><code>カウンター取得</code></td><td><code>atomic_get</code></td><td>1</td><td><span class="i18n-ja-inline">カウンター取得</span><span class="i18n-en-inline">Atomic get</span></td></tr>
+<tr><td><code>カウンター設定</code></td><td><code>atomic_set</code></td><td>2</td><td><span class="i18n-ja-inline">カウンター設定</span><span class="i18n-en-inline">Atomic set</span></td></tr>
+<tr><td><code>チャネル作成</code></td><td><code>channel_create</code></td><td>0–1</td><td><span class="i18n-ja-inline">チャネル作成</span><span class="i18n-en-inline">Create channel</span></td></tr>
+<tr><td><code>チャネル送信</code></td><td><code>channel_send</code></td><td>2</td><td><span class="i18n-ja-inline">チャネル送信</span><span class="i18n-en-inline">Channel send</span></td></tr>
+<tr><td><code>チャネル受信</code></td><td><code>channel_receive</code></td><td>1</td><td><span class="i18n-ja-inline">チャネル受信</span><span class="i18n-en-inline">Channel receive</span></td></tr>
+<tr><td><code>チャネル閉じる</code></td><td><code>channel_close</code></td><td>1</td><td><span class="i18n-ja-inline">チャネルを閉じる</span><span class="i18n-en-inline">Close channel</span></td></tr>
+<tr><td><code>チャネル試送信</code></td><td><code>channel_try_send</code></td><td>2</td><td><span class="i18n-ja-inline">非ブロッキング送信の試行</span><span class="i18n-en-inline">Try channel send</span></td></tr>
+<tr><td><code>チャネル試受信</code></td><td><code>channel_try_receive</code></td><td>1</td><td><span class="i18n-ja-inline">非ブロッキング受信の試行</span><span class="i18n-en-inline">Try channel receive</span></td></tr>
+<tr><td><code>チャネル残量</code></td><td><code>channel_count</code></td><td>1</td><td><span class="i18n-ja-inline">チャネル残量</span><span class="i18n-en-inline">Channel count</span></td></tr>
+<tr><td><code>チャネル選択</code></td><td><code>channel_select</code></td><td>1–2</td><td><span class="i18n-ja-inline">チャネル選択</span><span class="i18n-en-inline">Channel select</span></td></tr>
+<tr><td><code>定期実行</code></td><td><code>schedule_interval</code></td><td>2</td><td><span class="i18n-ja-inline">定期実行</span><span class="i18n-en-inline">Schedule repeating task</span></td></tr>
+<tr><td><code>遅延実行</code></td><td><code>schedule_delay</code></td><td>2</td><td><span class="i18n-ja-inline">遅延実行</span><span class="i18n-en-inline">Schedule delayed task</span></td></tr>
+<tr><td><code>スケジュール停止</code></td><td><code>schedule_stop</code></td><td>1</td><td><span class="i18n-ja-inline">個別の定期・遅延処理停止</span><span class="i18n-en-inline">Stop schedule</span></td></tr>
+<tr><td><code>全スケジュール停止</code></td><td><code>schedule_stop_all</code></td><td>0</td><td><span class="i18n-ja-inline">全スケジュール停止</span><span class="i18n-en-inline">Stop all schedules</span></td></tr>
+</tbody></table>
+</div>
+</details>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="advanced"><h2><span class="i18n-ja-inline">拡張構文・テスト</span><span class="i18n-en-inline">Advanced syntax and tests</span></h2>
+
+<h3><span class="i18n-ja-inline">列挙と照合</span><span class="i18n-en-inline">Enums and pattern matching</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="enum_match" data-example-output="止まる&#10;進む">列挙 信号:
+    赤
+    青
+終わり
+関数 分類(値):
+    照合 値:
+        場合 0 =&gt; 戻す &quot;止まる&quot;
+        場合 1 =&gt; 戻す &quot;進む&quot;
+        場合 _ =&gt; 戻す &quot;不明&quot;
+    終わり
+終わり
+表示(分類(信号[&quot;赤&quot;]))
+表示(分類(信号[&quot;青&quot;]))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>止まる
+進む</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">ジェネレータ</span><span class="i18n-en-inline">Generators</span></h3>
+<p><span class="i18n-ja-inline">生成関数は譲渡した値を逐次取得できる状態を持ちます。<code>次</code>、<code>完了</code> または <code>全値</code> を使用します。別変数への代入で読み取り位置を共有する点は配列のコピーと異なります。</span><span class="i18n-en-inline">Generators hold a stateful sequence. Use next, done or collect. Assigning the generator to another variable shares its reading position, unlike copying an array.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="generator" data-example-output="[1, 2, 3]">生成関数 数える():
+    譲渡 1
+    譲渡 2
+    譲渡 3
+終わり
+変数 生成器 = 数える()
+表示(全値(生成器))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[1, 2, 3]</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">デコレータ</span><span class="i18n-en-inline">Decorators</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="decorator" data-example-output="12">関数 二倍化(f):
+    戻す 関数(x):
+        戻す f(x) * 2
+    終わり
+終わり
+@二倍化
+関数 値取得(x):
+    戻す x + 1
+終わり
+表示(値取得(5))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>12</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">型別名・ドキュメント情報</span><span class="i18n-en-inline">Type aliases and documentation</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="doc_alias" data-example-output="名前を受け取る&#10;真">文書化(&quot;挨拶&quot;, &quot;名前を受け取る&quot;)
+関数 挨拶(名前):
+    戻す &quot;こんにちは、&quot; + 名前
+終わり
+表示(文書(&quot;挨拶&quot;))
+型別名(&quot;テキスト&quot;, &quot;文字列&quot;)
+表示(型判定(&quot;abc&quot;, &quot;テキスト&quot;))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>名前を受け取る
+真</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">組み込みテスト</span><span class="i18n-en-inline">Built-in testing</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="testing" data-example-output="=== テスト実行 ===&#10;  ✓ 二倍&#10;&#10;テスト結果: 1/1 成功">関数 二倍(x):
+    戻す x * 2
+終わり
+関数 二倍を検査():
+    期待(二倍(3), 6)
+終わり
+テスト(&quot;二倍&quot;, 二倍を検査)
+テスト実行()</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>=== テスト実行 ===
+  ✓ 二倍
+
+テスト結果: 1/1 成功</pre></div>
+</details>
+<p><span class="i18n-ja-inline">テスト関数を登録してテスト実行で結果を確認します。<code>テスト実行()</code> は成功・失敗・合計の辞書を返します。CIでは失敗数を確認し、必要なら明示的に非0の終了コードにしてください。</span><span class="i18n-en-inline">Register tests and run them. run_tests returns a dictionary with 成功, 失敗 and 合計. In CI, check the failure count and explicitly exit nonzero when necessary.</span></p>
+<details><summary><span class="i18n-ja-inline">拡張・テスト全API</span><span class="i18n-en-inline">Advanced/testing API</span></summary><div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">日本語名</span><span class="i18n-en-inline">Japanese name</span></th><th scope="col"><span class="i18n-ja-inline">英語alias・別名</span><span class="i18n-en-inline">Aliases</span></th><th scope="col"><span class="i18n-ja-inline">引数数</span><span class="i18n-en-inline">Arity</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>次</code></td><td><code>next</code></td><td>1</td><td><span class="i18n-ja-inline">ジェネレータの次の値</span><span class="i18n-en-inline">Next generated value</span></td></tr>
+<tr><td><code>完了</code></td><td><code>done</code></td><td>1</td><td><span class="i18n-ja-inline">ジェネレータの完了確認</span><span class="i18n-en-inline">Check generator completion</span></td></tr>
+<tr><td><code>全値</code></td><td><code>collect</code></td><td>1</td><td><span class="i18n-ja-inline">残りの値を配列へ</span><span class="i18n-en-inline">Collect remaining values</span></td></tr>
+<tr><td><code>例外作成</code></td><td><code>create_exception</code></td><td>2</td><td><span class="i18n-ja-inline">例外辞書を作る</span><span class="i18n-en-inline">Create exception object</span></td></tr>
+<tr><td><code>文書化</code></td><td><code>doc_set</code>、<code>document</code></td><td>2</td><td><span class="i18n-ja-inline">文書情報を登録</span><span class="i18n-en-inline">Register documentation</span></td></tr>
+<tr><td><code>文書</code></td><td><code>doc_get</code>、<code>documentation</code></td><td>1</td><td><span class="i18n-ja-inline">文書情報を取得</span><span class="i18n-en-inline">Read documentation</span></td></tr>
+<tr><td><code>型別名</code></td><td><code>type_alias</code></td><td>2</td><td><span class="i18n-ja-inline">型名の別名を登録</span><span class="i18n-en-inline">Register type alias</span></td></tr>
+<tr><td><code>テスト</code></td><td><code>test</code></td><td>2</td><td><span class="i18n-ja-inline">テスト関数の登録</span><span class="i18n-en-inline">Register test</span></td></tr>
+<tr><td><code>テスト実行</code></td><td><code>run_tests</code></td><td>0</td><td><span class="i18n-ja-inline">登録したテストを実行</span><span class="i18n-en-inline">Run registered tests</span></td></tr>
+<tr><td><code>期待</code></td><td><code>expect</code></td><td>2–3</td><td><span class="i18n-ja-inline">期待値との一致確認</span><span class="i18n-en-inline">Expected-value assertion</span></td></tr>
+<tr><td><code>期待エラー</code></td><td><code>expect_error</code></td><td>1</td><td><span class="i18n-ja-inline">関数のエラー発生を確認</span><span class="i18n-en-inline">Assert function raises an error</span></td></tr>
+</tbody></table>
+</div>
+</details>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="platform"><h2><span class="i18n-ja-inline">プラットフォーム定数・移植性</span><span class="i18n-en-inline">Platform constants and portability</span></h2>
+
+<p><span class="i18n-ja-inline">OS名、CPUアーキテクチャ、処理系バージョンを組み込み定数で参照できます。値の大文字小文字・ハイフンに注意します。</span><span class="i18n-en-inline">The runtime exposes OS name, CPU architecture and version. Pay attention to case and punctuation.</span></p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">定数</span><span class="i18n-en-inline">Constant</span></th><th scope="col"><span class="i18n-ja-inline">形式・値の例</span><span class="i18n-en-inline">Example value</span></th></tr>
+</thead><tbody><tr><td><code>システム名 / system_name</code></td><td><code>&quot;macOS&quot; / &quot;Linux&quot; / &quot;Windows&quot;</code></td></tr>
+<tr><td><code>アーキテクチャ / architecture / arch</code></td><td><code>&quot;arm64&quot; / &quot;x86-64&quot; / &quot;x86&quot;</code></td></tr>
+<tr><td><code>はじむバージョン / hajimu_version</code></td><td><code>&quot;1.5.2&quot;</code></td></tr>
+<tr><td><code>システム[&quot;OS&quot;] / system[&quot;os&quot;]</code></td><td><span class="i18n-ja-inline">OS名</span><span class="i18n-en-inline">OS name</span></td></tr>
+<tr><td><code>システム[&quot;区切り文字&quot;] / system[&quot;path_separator&quot;]</code></td><td><code>/ / \</code></td></tr>
+<tr><td><code>システム[&quot;改行&quot;] / system[&quot;newline&quot;]</code></td><td><code>\n / \r\n</code></td></tr>
+</tbody></table>
+</div>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="platform" data-example-output="macOS&#10;arm64&#10;1.5.2&#10;macOS&#10;/">表示(システム名)
+表示(アーキテクチャ)
+表示(はじむバージョン)
+表示(システム[&quot;os&quot;])
+表示(システム[&quot;path_separator&quot;])</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>macOS
+arm64
+1.5.2
+macOS
+/</pre></div>
+</details>
+<p><span class="i18n-ja-inline">実行結果はmacOS arm64での例です。OSやCPUが違えば出力も変わります。</span><span class="i18n-en-inline">Output shown was recorded on macOS arm64. Other OS/CPU combinations differ.</span></p>
+<p><span class="i18n-ja-inline">純粋なソースとHJPB形式の配布は機種をまたいで扱えますが、ファイル・正規表現・ネットワーク・シェルコマンド・ネイティブプラグインは環境に依存します。Windowsパスの引用符、OS名の比較、改行、依存ライブラリ、CPU別バイナリを確認してください。WASM版はホスト側が実装する機能に依存します。</span><span class="i18n-en-inline">Pure source and HJPB artifacts may be portable, but file systems, regex, networking, shell commands and native plugins depend on their environment. Check Windows path quoting, OS compare strings, newlines, libraries and architecture-specific binaries. WASM depends on its embedding host.</span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="cli"><h2><span class="i18n-ja-inline">CLI・バイトコード・診断</span><span class="i18n-en-inline">CLI, HJPB and diagnostics</span></h2>
+
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">コマンド</span><span class="i18n-en-inline">Command</span></th><th scope="col"><span class="i18n-ja-inline">説明</span><span class="i18n-en-inline">Description</span></th></tr>
+</thead><tbody><tr><td><code>hajimu main.jp [args...]</code></td><td><span class="i18n-ja-inline">ソースを実行し、後続引数を引数配列へ</span><span class="i18n-en-inline">Run source; trailing args populate 引数</span></td></tr>
+<tr><td><code>hajimu</code></td><td><span class="i18n-ja-inline">REPLを起動</span><span class="i18n-en-inline">Start REPL</span></td></tr>
+<tr><td><code>hajimu -h / --help</code></td><td><span class="i18n-ja-inline">ヘルプ</span><span class="i18n-en-inline">Help</span></td></tr>
+<tr><td><code>hajimu -v / --version</code></td><td><span class="i18n-ja-inline">版情報</span><span class="i18n-en-inline">Version</span></td></tr>
+<tr><td><code>hajimu -t main.jp / --tokens</code></td><td><span class="i18n-ja-inline">トークンを表示</span><span class="i18n-en-inline">Show tokens</span></td></tr>
+<tr><td><code>hajimu -a main.jp / --ast</code></td><td><span class="i18n-ja-inline">ASTを表示</span><span class="i18n-en-inline">Show AST</span></td></tr>
+<tr><td><code>hajimu -d main.jp / --debug</code></td><td><span class="i18n-ja-inline">デバッグ（Enterで一歩、vで変数、cで継続）</span><span class="i18n-en-inline">Debug: Enter step, v variables, c continue</span></td></tr>
+<tr><td><code>hajimu -p main.jp / --profile</code></td><td><span class="i18n-ja-inline">読み込み・構文解析・実行時間を表示</span><span class="i18n-en-inline">Profile read, parse and run time</span></td></tr>
+<tr><td><code>hajimu --profile-ast main.jp</code></td><td><span class="i18n-ja-inline">ASTノード別の評価時間を表示</span><span class="i18n-en-inline">Profile AST evaluation time</span></td></tr>
+<tr><td><code>hajimu --analyze main.jp &lt; main.jp</code></td><td><span class="i18n-ja-inline">標準入力のソースを同一パーサーで解析してJSONで診断（左記はPOSIX風シェル）</span><span class="i18n-en-inline">Analyze source from stdin; diagnostics as JSON (example in POSIX-style shell)</span></td></tr>
+<tr><td><code>hajimu build main.jp [app.hjp]</code></td><td><span class="i18n-ja-inline">HJPBに構築（構築 alias）</span><span class="i18n-en-inline">Build HJPB</span></td></tr>
+<tr><td><code>hajimu info app.hjp</code></td><td><span class="i18n-ja-inline">HJPBメタ情報（情報 alias）</span><span class="i18n-en-inline">Show HJPB metadata</span></td></tr>
+<tr><td><code>hajimu app.hjp</code></td><td><span class="i18n-ja-inline">HJPBを実行</span><span class="i18n-en-inline">Run HJPB</span></td></tr>
+<tr><td><code>hajimu pkg --help</code></td><td><span class="i18n-ja-inline">パッケージ用ヘルプ</span><span class="i18n-en-inline">Package help</span></td></tr>
+</tbody></table>
+</div>
+<h3><span class="i18n-ja-inline">コマンドライン引数</span><span class="i18n-en-inline">Command-line arguments</span></h3>
+<p><span class="i18n-ja-inline">次を <code>args.jp</code> に保存し、<code>hajimu args.jp Alice</code> を実行します。</span><span class="i18n-en-inline">Save the next example as args.jp and run <code>hajimu args.jp Alice</code>.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="main_args" data-example-output="Alice&#10;1" data-example-args="Alice">関数 メイン():
+    表示(引数[0])
+    表示(長さ(引数))
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>Alice
+1</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">HJPB形式の構築・実行</span><span class="i18n-en-inline">Build and run HJPB</span></h3>
+<div class="code-example" data-language="shell"><pre>hajimu build hello.jp hello.hjp
+hajimu info hello.hjp
+hajimu hello.hjp</pre></div>
+<p><span class="i18n-ja-inline">出力名省略時はソース拡張子を <code>.hjp</code> に変えます。HJPBはソースを内包する配布形式で、独立したネイティブ実行ファイルやソースの秘匿形式ではありません。実行には対応するはじむ本体が必要です。同じ <code>.hjp</code> 拡張子のネイティブプラグインとは異なります。</span><span class="i18n-en-inline">The default output replaces the source extension with .hjp. HJPB contains the source and is a distribution format, not an independent native executable or source protection. It requires a compatible runtime and differs from a native .hjp plugin.</span></p>
+<p><span class="i18n-ja-inline"><code>--analyze</code> は標準入力のソースを解析するツール連携用です。<code>--debug-protocol</code> は実行系とデバッガ連携用のプロトコルモードであり、通常の対話デバッグには <code>-d</code> を使用します。</span><span class="i18n-en-inline"><code>--analyze</code> analyzes source from stdin for tooling. <code>--debug-protocol</code> is for debugger integration; use <code>-d</code> for ordinary interactive debugging.</span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="plugins"><h2><span class="i18n-ja-inline">C拡張プラグイン</span><span class="i18n-en-inline">Native extension plugins</span></h2>
+
+<p><span class="i18n-ja-inline">ネイティブ拡張はC ABIを用い、OS/CPU別の共有ライブラリを <code>.hjp</code> に統一して扱います。HJPB形式とは異なるため、macOS用ネイティブhjpをWindowsにコピーして動かすことはできません。はじむ本体のABI・プラグイン版・実行時ライブラリに適合するものを選びます。</span><span class="i18n-en-inline">Native extensions use C ABI and platform-specific shared libraries with .hjp extension. They differ from HJPB: copying a macOS native plugin to Windows does not make it work. Match the ABI, plugin version and runtime libraries.</span></p>
+<p><span class="i18n-ja-inline">公式レジストリのパッケージを導入してから、パッケージ名を <code>取り込む</code> で指定できます。以下はGUIパッケージを別途導入済みのときの読み込み確認です。</span><span class="i18n-en-inline">After installing an official package, import it by package name. The example requires an installed GUI package.</span></p>
+<div class="code-example" data-language="hajimu"><pre>取り込む &quot;hajimu_gui&quot; として GUI
+表示(&quot;読み込み成功&quot;)</pre></div>
+<p><span class="i18n-ja-inline">ネイティブの場合は、各パッケージのREADMEに記載された関数キー・引数等を使います。任意の名前のAPIを仮定して呼び出さないでください。直接ファイルを読み込む場合は信頼できる対象OS/CPU向けファイルの明示的な相対パスを指定します。</span><span class="i18n-en-inline">Use the specific function keys and arguments documented by each package. Do not assume arbitrary API names. To load a direct file, use a trusted binary for the current OS/CPU with an explicit relative path.</span></p>
+<p><span class="i18n-ja-inline">ネイティブプラグインはプロセス内で動くため、信頼できないバイナリをロードしないでください。パッケージ管理の署名・ハッシュ確認とは別に配布元と依存関係を確認します。</span><span class="i18n-en-inline">Native plugins run in-process. Do not load untrusted binaries. Verify origin and dependencies as well as package signatures and hashes.</span></p>
+<p><span class="i18n-ja-inline"><a href="plugins.html"><span class="i18n-ja-inline">プラグイン開発ガイド</span><span class="i18n-en-inline">Plugin development guide</span></a></span><span class="i18n-en-inline"><a href="plugins.html"><span class="i18n-ja-inline">プラグイン開発ガイド</span><span class="i18n-en-inline">Plugin development guide</span></a></span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="packages"><h2><span class="i18n-ja-inline">パッケージ管理・再現可能性</span><span class="i18n-en-inline">Package management and reproducibility</span></h2>
+
+<p><span class="i18n-ja-inline">v2マニフェスト (<code>hajimu.json</code>) と固定情報 (<code>hajimu.lock</code>) を組み合わせて外部依存を管理します。インストール済みコマンドでは <code>hajimu pkg</code> または <code>hajimu パッケージ</code> を使います。</span><span class="i18n-en-inline">Manage external dependencies with the v2 manifest and lockfile. The installed CLI accepts <code>hajimu pkg</code> or <code>hajimu パッケージ</code>.</span></p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">コマンド</span><span class="i18n-en-inline">Command</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><code>init / 初期化</code></td><td><span class="i18n-ja-inline">新規マニフェスト生成</span><span class="i18n-en-inline">Initialize new project</span></td></tr>
+<tr><td><code>search [語句] / 検索</code></td><td><span class="i18n-ja-inline">公式レジストリを検索</span><span class="i18n-en-inline">Search registry</span></td></tr>
+<tr><td><code>info 名前 / 詳細</code></td><td><span class="i18n-ja-inline">登録版、配布方式、依存を確認</span><span class="i18n-en-inline">Inspect package/version/distribution</span></td></tr>
+<tr><td><code>add 名前 / 追加</code></td><td><span class="i18n-ja-inline">依存に追加し導入</span><span class="i18n-en-inline">Add dependency</span></td></tr>
+<tr><td><code>list / 一覧</code></td><td><span class="i18n-ja-inline">導入済み一覧</span><span class="i18n-en-inline">List installed packages</span></td></tr>
+<tr><td><code>install / インストール</code></td><td><span class="i18n-ja-inline">定義された全依存を導入</span><span class="i18n-en-inline">Install all declared dependencies</span></td></tr>
+<tr><td><code>outdated / 更新確認</code></td><td><span class="i18n-ja-inline">固定版と登録版を比較</span><span class="i18n-en-inline">Compare locked and registered version</span></td></tr>
+<tr><td><code>update [名前] / 更新</code></td><td><span class="i18n-ja-inline">依存の固定版を更新</span><span class="i18n-en-inline">Update selected/all dependencies</span></td></tr>
+<tr><td><code>remove 名前 / 削除</code></td><td><span class="i18n-ja-inline">依存を削除</span><span class="i18n-en-inline">Remove a dependency</span></td></tr>
+<tr><td><code>validate [ファイル] / 検証</code></td><td><span class="i18n-ja-inline">マニフェストを検証</span><span class="i18n-en-inline">Validate manifest</span></td></tr>
+<tr><td><code>audit / 監査</code></td><td><span class="i18n-ja-inline">lockと導入状態を確認</span><span class="i18n-en-inline">Audit lock/install state</span></td></tr>
+</tbody></table>
+</div>
+<h3><span class="i18n-ja-inline">v2マニフェストの最小例</span><span class="i18n-en-inline">Minimal v2 manifest</span></h3>
+<div class="code-example" data-language="json"><pre>{
+  &quot;schema_version&quot;: 2,
+  &quot;name&quot;: &quot;sample&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;entry&quot;: &quot;main.jp&quot;,
+  &quot;dependencies&quot;: {}
+}</pre></div>
+<p><span class="i18n-ja-inline">初期化コマンドは説明・作者の空欄を含むマニフェストを書きます。JSONで依存を管理し、登録名による依存解決は <code>source</code> を直接指定したGit依存と異なります。固定版、Gitコミット、OS別配布ハッシュを lock が記録します。</span><span class="i18n-en-inline">The initializer writes an empty description and author in its manifest. Registered-name resolution differs from a dependency with a directly specified Git source. Locked versions, commits and platform hashes are recorded.</span></p>
+<p><span class="i18n-ja-inline">共同開発ではマニフェストとlockをコミットし、生成フォルダー <code>hajimu_packages/</code> はコミットしません。信頼境界はパッケージの署名、コミット、配布ハッシュの確認です。必要な場合でもビルドスクリプトの許可は内容確認後に行います。</span><span class="i18n-en-inline">Commit manifest and lockfile, not generated hajimu_packages. Trust boundaries include signature, commit and artifact hash checks. Only authorize build scripts after reviewing them.</span></p>
+<p><span class="i18n-ja-inline">公式レジストリのパッケージ情報は本体リリース後も更新され得ます。現在の版・対応環境・依存ライブラリは <code>pkg info</code> と <a href="packages.html"><span class="i18n-ja-inline">パッケージ一覧</span><span class="i18n-en-inline">package catalog</span></a> で確認してください。</span><span class="i18n-en-inline">Registry package versions can evolve independently of the runtime. Check <code>pkg info</code> and the <a href="packages.html"><span class="i18n-ja-inline">パッケージ一覧</span><span class="i18n-en-inline">package catalog</span></a> for current version, platform and dependencies.</span></p>
+<p><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/PACKAGE_MANAGEMENT_V2.md"><span class="i18n-ja-inline">公開版のパッケージ管理v2仕様</span><span class="i18n-en-inline">Released package management v2 specification</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/PACKAGE_MANAGEMENT_V2.md"><span class="i18n-ja-inline">公開版のパッケージ管理v2仕様</span><span class="i18n-en-inline">Released package management v2 specification</span></a></span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="sources"><h2><span class="i18n-ja-inline">仕様と検証範囲</span><span class="i18n-en-inline">Specification and verification scope</span></h2>
+
+<p><span class="i18n-ja-inline">対象は公開された <strong>はじむ v1.5.2</strong>。言語コードの実行例は公式 Release の macOS arm64 配布バイナリで実行確認し、返却値・引数数・キーワードを公開タグの実装と照合しました。外部ネットワーク・GUIプラグイン・他OS・WASMの全動作はこのページでは実行確認していません。</span><span class="i18n-en-inline">Target: published <strong>Hajimu v1.5.2</strong>. Language examples were executed with the official macOS arm64 release binary and checked against the released implementation's keywords, arities and return behavior. External networking, GUI plugins, other operating systems and WASM are not all tested here.</span></p>
+<ul><li><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/releases/tag/v1.5.2"><span class="i18n-ja-inline">v1.5.2 リリースノートと配布ファイル</span><span class="i18n-en-inline">v1.5.2 release notes and binaries</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/releases/tag/v1.5.2"><span class="i18n-ja-inline">v1.5.2 リリースノートと配布ファイル</span><span class="i18n-en-inline">v1.5.2 release notes and binaries</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/LANGUAGE_SPECIFICATION.md"><span class="i18n-ja-inline">言語仕様1.5</span><span class="i18n-en-inline">Language specification 1.5</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/LANGUAGE_SPECIFICATION.md"><span class="i18n-ja-inline">言語仕様1.5</span><span class="i18n-en-inline">Language specification 1.5</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/REFERENCE.md"><span class="i18n-ja-inline">公式リファレンス（公開版）</span><span class="i18n-en-inline">Official Japanese reference</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/REFERENCE_en.md"><span class="i18n-ja-inline">公式英語リファレンス</span><span class="i18n-en-inline">Official English reference</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/ENGLISH_ALIAS_POLICY.md"><span class="i18n-ja-inline">alias方針</span><span class="i18n-en-inline">Alias policy</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/ENGLISH_ALIAS_POLICY.md"><span class="i18n-ja-inline">alias方針</span><span class="i18n-en-inline">Alias policy</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/src/evaluator.c"><span class="i18n-ja-inline">組み込みAPI登録表・実行実装</span><span class="i18n-en-inline">Built-in registry and evaluator</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/src/evaluator.c"><span class="i18n-ja-inline">組み込みAPI登録表・実行実装</span><span class="i18n-en-inline">Built-in registry and evaluator</span></a></span></li>
+</ul>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
         </div>
+
     </main>
 
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h4>ドキュメント</h4>
-                <ul>
-                    <li><a href="guide.html">始めるガイド</a></li>
-                    <li><a href="reference.html">リファレンス</a></li>
-                    <li><a href="examples.html">コード例</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>コミュニティ</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/discussions" target="_blank">ディスカッション</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>リソース</h4>
-                <ul>
-                    <li><a href="#">チュートリアル</a></li>
-                    <li><a href="#">API リファレンス</a></li>
-                </ul>
-            </div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.about">はじむについて</p><ul><li><a href="../index.html#features">言語の特徴</a></li><li><a href="guide.html">インストール</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.resources">ドキュメント</p><ul><li><a href="guide.html" data-i18n="footer.tutorial">入門ガイド</a></li><li><a href="reference.html" data-i18n="footer.api">リファレンス</a></li><li><a href="packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li><li><a href="examples.html" data-i18n="footer.codeex">コード例</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.community">コミュニティ</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu">GitHub</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues</a></li><li><a href="contributing.html" data-i18n="footer.contrib">貢献する</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.legal">ライセンス</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></li><li><a href="https://github.com/ReoShiozawa/hajimu-document">Documentation repository</a></li><li><a href="https://github.com/ReoShiozawa/hajimu_sample">Sample code</a></li></ul></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024-2026 はじむ プロジェクト. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>© 2024–2026 Hajimu Project / Reo Shiozawa</p></div>
     </footer>
 
     <button id="scrollTop">↑</button>
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/search-index.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

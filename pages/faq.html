@@ -4,441 +4,240 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>よくある質問 - はじむ</title>
+    <meta name="description" content="はじむのインストール、文法、開発、パッケージ導入、ABI・署名エラーと診断の実践的FAQ。">
+    <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://reoshiozawa.github.io/hajimu-document/pages/faq.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="はじむ公式ドキュメント">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/faq.html">
+    <meta property="og:title" content="よくある質問 - はじむ">
+    <meta property="og:description" content="はじむのインストール、文法、開発、パッケージ導入、ABI・署名エラーと診断の実践的FAQ。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="よくある質問 - はじむ">
+    <meta name="twitter:description" content="はじむのインストール、文法、開発、パッケージ導入、ABI・署名エラーと診断の実践的FAQ。">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header>
         <div class="header-content">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">始</span>
-                <span>はじむ</span>
-            </a>
-            <button class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav>
+            <a href="../index.html" class="logo"><span class="logo-icon" aria-hidden="true">始</span><span>はじむ</span></a>
+            <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+            <nav id="site-navigation" aria-label="メインナビゲーション">
                 <a href="../index.html" data-i18n="nav.home">ホーム</a>
                 <a href="guide.html" data-i18n="nav.guide">始める</a>
                 <a href="reference.html" data-i18n="nav.reference">リファレンス</a>
-                <a href="examples.html" data-i18n="nav.examples">例</a>
-                <a href="gui.html">GUI</a>
                 <a href="packages.html" data-i18n="nav.packages">パッケージ</a>
+                <a href="examples.html" data-i18n="nav.examples">作例</a>
+                <a href="gui.html">GUI</a>
                 <a href="plugins.html" data-i18n="nav.plugins">プラグイン開発</a>
-                <a href="faq.html" class="active" data-i18n="nav.faq">FAQ</a>
+                <a href="faq.html" class="active" aria-current="page" data-i18n="nav.faq">FAQ</a>
                 <a href="contributing.html" data-i18n="nav.contribute">貢献</a>
-                <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a>
-                <button id="lang-toggle" class="lang-toggle" data-i18n="lang.toggle">🇺🇸 English</button>
+                <a href="https://github.com/ReoShiozawa/hajimu">GitHub</a>
+                <button id="lang-toggle" class="lang-toggle" type="button" data-i18n="lang.toggle">English</button>
             </nav>
         </div>
     </header>
 
-    <main class="container">
-        <h1 data-i18n="faq.title">よくある質問 (FAQ)</h1>
-        
-        <section>
-            <h2>基本的な質問</h2>
-            
-            <div class="faq-item">
-                <h3>Q: なぜはじむを作ったのですか？</h3>
-                <p><strong>A:</strong> プログラミング教育の障壁を下げ、日本語話者がより直感的にプログラミングを学べるようにするためです。英語の予約語やシンタックスに慣れる前に、プログラミングの本質的な概念（変数、関数、ループなど）を理解できます。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: この言語の特徴は何ですか？</h3>
-                <p><strong>A:</strong></p>
-                <ul>
-                    <li>日本語中心の予約語とキーワード</li>
-                    <li>シンプルで直感的な構文</li>
-                    <li>143個の豊富な組み込み関数</li>
-                    <li>オブジェクト指向プログラミング対応</li>
-                    <li>リスト内包表記、ラムダ式などのモダンな機能</li>
-                    <li>非同期処理（async/await）対応</li>
-                    <li>HTTP通信ライブラリ内蔵</li>
-                    <li>C言語で実装された高速なインタープリタ</li>
-                    <li><code>function</code>、<code>if</code>、<code>for</code> などの英語 alias</li>
-                    <li><code>.jp</code> / <code>.haj</code> / <code>.hajimu</code> ソース拡張子</li>
-                </ul>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 実用的なプログラムを書けますか？</h3>
-                <p><strong>A:</strong> はい。Webスクレイピング、ファイル処理、データ分析、API開発など、実用的なプログラムが書けます。標準ライブラリには文字列処理、配列操作、辞書操作、ファイルI/O、HTTP通信などの機能が含まれています。</p>
-            </div>
-        </section>
-
-        <section>
-            <h2>インストールと環境</h2>
-            
-            <div class="faq-item">
-                <h3>Q: どのOSで動作しますか？</h3>
-                <p><strong>A:</strong> macOS、Linux、Windows で動作します。Windows では GitHub Releases のインストーラー、またはポータブル版の <code>hajimu-windows-x64.exe</code> を利用できます。ソースからビルドする場合は GCC / Clang / MinGW-w64 などを使います。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: インストール方法は？</h3>
-                <p><strong>A:</strong> Homebrew を使う方法が最も簡単です（macOS / Linux）。</p>
-                <div class="code-example">
-<pre>brew tap ReoShiozawa/hajimu
-brew install hajimu</pre>
-                </div>
-                <p>ソースからビルドする場合:</p>
-                <div class="code-example">
-<pre>git clone https://github.com/ReoShiozawa/hajimu.git
+    <main id="main-content"><div class="page-section">
+<h1 data-i18n="faq.title">よくある質問 (FAQ)</h1>
+<p>インストール、実行、パッケージ導入で困ったときの確認手順をまとめています。使用中の版をまず確認し、最新版と開発版を区別してください。</p>
+<p>対象: 公開v1.5.2を基本とします。環境によってコマンドや対応ライブラリが異なる場合は、<a href="https://github.com/ReoShiozawa/hajimu/releases">GitHub Releases</a> と使用中の版のヘルプを確認してください。</p>
+<section id="basics"><h2>はじむについて</h2>
+<div class="faq-item"><h3>何を学べて、何を作れますか？</h3>
+<p>変数、式、条件分岐、繰り返し、関数、配列・辞書、クラスなどを日本語中心の構文で学べます。ファイルやJSON、HTTP、統計・行列計算などの組み込み機能、外部パッケージを組み合わせて学習から実用的な小規模ツールへ進めます。</p>
+<p>最初は <a href="guide.html">入門ガイド</a>、実用プログラムは <a href="examples.html">コード例</a> と <a href="packages.html">公式パッケージ</a> から始めてください。</p>
+</div>
+<div class="faq-item"><h3>日本語だけで書けますか？ 英語も使えますか？</h3>
+<p>日本語キーワードを中心に書けます。英語aliasもあり、同じ言語として混在させて使用できます。</p>
+<div class="code-example"><pre><code class="language-hajimu">関数 合計値(a, b):
+    戻す a + b
+終わり
+print(合計値(2, 3))  // 5</code></pre></div>
+<p>すべての日本語を自由文として理解する自然言語インターフェースではありません。定められた構文と予約語を使用します。</p>
+</div>
+<div class="faq-item"><h3>Webブラウザだけでも使えますか？</h3>
+<p>公式のWebAssemblyビルドやブラウザ学習環境もあります。ただしネイティブ共有ライブラリ、ローカル端末のGUI、ファイルやOS固有の機能はデスクトップ実行系と同等ではありません。利用する環境の対応範囲を確認してください。</p>
+</div>
+</section>
+<section id="installation"><h2>インストールと環境</h2>
+<div class="faq-item"><h3>どの環境に対応していますか？</h3>
+<p>本体の配布情報は <a href="https://github.com/ReoShiozawa/hajimu/releases">公式リリース</a> を参照してください。公式のネイティブパッケージの事前ビルド対象はmacOS arm64、Linux x64、Windows x64です。本体の動作対象とパッケージの配布対象は同じではありません。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">環境</th><th scope="col">確認点</th></tr></thead><tbody>
+<tr><td>macOS</td><td>Apple Silicon/Intelの別、配布物の対応CPU、必要ならHomebrew。</td></tr>
+<tr><td>Linux</td><td>ディストリビューションとCPU。公式パッケージはUbuntu 24.04 x64での確認が基準で、古いglibcやmuslは保証外。</td></tr>
+<tr><td>Windows</td><td>公式x64インストーラーまたはポータブルZIP。付属DLLとPATH、Git for Windowsを確認。</td></tr>
+<tr><td>ブラウザ/WASM</td><td>ネイティブプラグインやOS機能は別。デスクトップ版の機能を前提にしない。</td></tr>
+</tbody></table></div>
+</div>
+<div class="faq-item"><h3>インストール後に hajimu が見つからない</h3>
+<p>新しいターミナルを開き、インストール先とPATHを確認してください。ソースからビルドした本体はリポジトリ内の <code>nihongo</code>（Windowsでは対応するexe）を直接実行できます。</p>
+<div class="code-example"><pre><code class="language-bash"># macOS / Linux (シェル)
+command -v hajimu
+hajimu --version
+# ソースからビルドした場合
+./nihongo --version</code></pre></div>
+<div class="code-example"><pre><code class="language-powershell"># Windows PowerShell
+Get-Command hajimu
+hajimu --version</code></pre></div>
+<p>ポータブル版はZIP全体を展開し、展開先をPATHへ追加するか、その中の実行ファイルを直接実行します。exe一つだけを他の場所に移すと依存DLLを見失うことがあります。</p>
+</div>
+<div class="faq-item"><h3>ソースからビルドするには？</h3>
+<p>コンパイラ、make、libcurl開発用ライブラリ等、OSごとに必要なものを用意します。macOSの公式ソースでは標準の開発ツールを利用します。</p>
+<div class="code-example"><pre><code class="language-bash">git clone https://github.com/ReoShiozawa/hajimu.git
 cd hajimu
 make
-sudo make install</pre>
-                </div>
-                <p>インストール後の動作確認:</p>
-                <div class="code-example">
-<pre>hajimu --version</pre>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 必要なシステム要件は？</h3>
-                <p><strong>A:</strong></p>
-                <ul>
-                    <li><strong>コンパイラ:</strong> GCC 9.0以上またはClang 10.0以上</li>
-                    <li><strong>メモリ:</strong> 最低256MB（推奨512MB以上）</li>
-                    <li><strong>ディスク:</strong> インストール時約50MB</li>
-                    <li><strong>OS:</strong> macOS 10.13+, Ubuntu 18.04+, または互換システム</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2>言語仕様</h2>
-            <div class="faq-item">
-                <h3>Q: 英語でも書けますか？</h3>
-                <p><strong>A:</strong> はい。v1.4.0 以降では <code>function</code>、<code>var</code>、<code>if</code>、<code>for</code>、<code>return</code>、<code>class</code>、<code>new</code>、<code>print</code> などの英語 alias を使えます。日本語構文と英語 alias は同じ AST / 同じ実行系につながるため、同じファイル内で混在させることもできます。</p>
-                <div class="code-example">
-<pre>function add(a, b):
-    return a + b
+./nihongo examples/hello.jp</code></pre></div>
+<p>Ubuntu等で <code>curl/curl.h</code> が見つからなければ、使用ディストリビューションのlibcurl開発用パッケージを確認します。権限を昇格して闇雲に再実行するのではなく、最初のコンパイルエラーを確認してください。<a href="contributing.html#setup">開発環境の詳細</a>。</p>
+</div>
+</section>
+<section id="language"><h2>文法と実行モデル</h2>
+<div class="faq-item"><h3>変数の型は固定ですか？</h3>
+<p>動的に値を扱う言語で、型注釈も利用できます。値には数値、真偽、文字列、配列、辞書、関数などの型があります。型を指定した関数や処理の違いは <a href="reference.html">言語リファレンス</a> を確認してください。</p>
+</div>
+<div class="faq-item"><h3>オブジェクト指向や非同期は使えますか？</h3>
+<p>クラス、コンストラクタ、継承などの機能があります。非同期タスクや並列処理も <code>async_run</code>、<code>await_task</code>、<code>parallel_map</code> 等で扱えます。通常の英語alias表記は <code>async/await</code> の予約語を持つ別言語と同じとは限りません。</p>
+<div class="code-example"><pre><code class="language-hajimu">function answer():
+    return 42
 end
+var task = async_run(answer)
+print(await_task(task, 2))  // 42</code></pre></div>
+<p>外部プラグインや共有データを並列に扱う際はスレッド安全性を確認してください。</p>
+</div>
+<div class="faq-item"><h3>名前エラーで print や map を変数名にできない</h3>
+<p>予約語や組み込み名は衝突防止のため保護されています。<code>print</code>、<code>len</code>、<code>map</code> 等には用途に合う別の変数名を使いましょう。例えば <code>mapped_items</code>、<code>item_count</code> です。</p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/ENGLISH_ALIAS_POLICY.md">英語aliasの衝突方針</a></p>
+</div>
+<div class="faq-item"><h3>.jp / .haj / .hajimu / .hjp の違いは？</h3>
+<p><code>.jp</code>、<code>.haj</code>、<code>.hajimu</code> はソースファイルです。英語・日本語のどちらでも書けます。<code>.hjp</code> にははじむのHJPB形式と外部ネイティブライブラリの2種類があり、後者のバイナリはOS/CPU別に作る必要があります。</p>
+<div class="code-example"><pre><code class="language-bash">hajimu 構築 hello.jp hello.hjp
+hajimu 情報 hello.hjp
+hajimu hello.hjp</code></pre></div>
+<p>不明な配布ファイルを実行する前に取得元を確認してください。<a href="plugins.html#overview">パッケージ方式の違い</a>。</p>
+</div>
+</section>
+<section id="packages"><h2>パッケージの導入・復元</h2>
+<div class="faq-item"><h3>パッケージをどう追加しますか？</h3>
+<p>空の作業用フォルダ、Gitが利用できる状態、対象版のはじむを用意します。</p>
+<div class="code-example"><pre><code class="language-bash">hajimu pkg init
+hajimu pkg search gui
+hajimu pkg info hajimu_gui
+hajimu pkg add hajimu_gui
+hajimu pkg audit</code></pre></div>
+<p>既に <code>hajimu.json</code> があるプロジェクトでは初期化を省略します。導入前に <code>pkg info</code> で配布方式・実行時依存を確認し、必要に応じて各パッケージのREADMEに従います。</p>
+</div>
+<div class="faq-item"><h3>別のPCに同じ依存を用意したい</h3>
+<p><code>hajimu.json</code> と <code>hajimu.lock</code> を一緒に共有し、新しい環境ではプロジェクト直下から <code>hajimu pkg install</code> を実行します。</p>
+<div class="code-example"><pre><code class="language-bash">hajimu pkg install
+hajimu pkg audit</code></pre></div>
+<p>ネイティブバイナリの <code>hajimu_packages/</code> はOSやCPUで異なる場合があるため、通常はGitに含めません。lockが固定する版とコミットを用いて、その環境で再導入します。</p>
+</div>
+<div class="faq-item"><h3>インストール中に --allow-scripts を求められた</h3>
+<p>そのまま許可しないでください。ソースビルド時に外部コマンドを実行するための明示的な許可です。取得元、固定コミット、ビルド時に実行する処理を確認して、信頼でき必要な場合にだけ利用します。許可は依存側にも及びます。事前ビルド済みの公式パッケージの場合は、通常この許可を付ける必要はありません。</p>
+</div>
+<div class="faq-item"><h3>最新版のパッケージが pkg search に出ない</h3>
+<p>本体に同梱されたレジストリの時点と公式の最新一覧は異なることがあります。v1.5.2では初期配布時点の一覧が使われる環境があります。</p>
+<div class="code-example"><pre><code class="language-bash">hajimu pkg help
+hajimu pkg search dataframe
+hajimu pkg info hajimu_dataframe</code></pre></div>
+<p>公式の <a href="https://github.com/ReoShiozawa/hajimu/blob/main/registry/index.json">登録一覧</a> と比較し、必要に応じて <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">署名付き最新レジストリの手順</a> に従って設定します。公開鍵や署名の確認を省略することで解決しようとしないでください。</p>
+</div>
+<div class="faq-item"><h3>パッケージを更新したい、または調子が悪くなった</h3>
+<p>まず <code>pkg outdated</code> で変更せずに固定版と登録版を比較できます。更新する場合はGitの別ブランチやバックアップで現在の依存定義・lockを保護してから実施してください。</p>
+<div class="code-example"><pre><code class="language-bash">hajimu pkg outdated
+hajimu pkg update hajimu_sqlite
+hajimu pkg audit</code></pre></div>
+<p>更新後は実際のアプリの回帰テストを行い、<code>hajimu.lock</code> の差分を確認します。導入が途中で失敗した場合はエラーの最初の原因を確認し、固定情報や本番ファイルを手動削除しないようにします。</p>
+</div>
+<div class="faq-item"><h3>OSの依存ライブラリが不足している</h3>
+<p>例えばmacOSのSQLiteはシステムライブラリを利用しますが、他のパッケージではImageMagick、cairo、Python共有ライブラリなどが別途必要な場合があります。公式パッケージのREADMEと <code>pkg info</code> を確認してください。</p>
+<p>通常の <code>pkg add</code> はOSのパッケージを自動導入しません。開発版だけに <code>pkg runtime</code> / <code>--with-runtime</code> があります。v1.5.2では公式管理ガイドに従い依存コマンドを確認します。</p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">OS別の実行時依存</a></p>
+</div>
+</section>
+<section id="troubleshooting"><h2>エラーを切り分ける</h2>
+<div class="faq-item"><h3>動作しないときに最初に確認すること</h3>
+<ol>
+<li>使用した版・OS・CPUを確認する。</li>
+<li>エラーメッセージの最初のエラーと該当行を読む。</li>
+<li>空のフォルダで「表示(1 + 2)」だけを実行する。</li>
+<li>最小再現へ絞り、本体のエラーと外部依存のエラーを分ける。</li>
+</ol>
+</div>
+<div class="faq-item"><h3>症状別の確認場所</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">症状</th><th scope="col">確認すること</th></tr></thead><tbody>
+<tr><td>構文エラー</td><td>対応する括弧・引用符・コロン・<code>終わり</code>、全角の記号紛れ、予約語。診断が示す行を起点に確認。</td></tr>
+<tr><td>名前エラー</td><td>関数や変数の定義範囲、タイプミス、組み込み名との衝突、インポートの名前空間。</td></tr>
+<tr><td>ファイルが見つからない</td><td>カレントディレクトリと呼び出し元パスの違い、拡張子、権限。</td></tr>
+<tr><td>関数がない／ライブラリが見つからない</td><td>対象版の <code>README</code> / <code>pkg info</code>、名前空間、<code>pkg list</code>、<code>pkg audit</code>。</td></tr>
+<tr><td>プラグインABI非互換</td><td>対象本体と同じ公開ヘッダーで再ビルド。対応OS/CPU、CRT、正式なレジストリ版を確認。</td></tr>
+<tr><td>共有ライブラリまたはDLLがない</td><td>対象パッケージの実行時依存とOSのローダー。Windowsでは配布先のDLLを含むPATH。</td></tr>
+<tr><td>署名・SHA-256の不一致</td><td>改変や誤った取得元の可能性がある。停止し、正規の取得元・公開鍵・固定コミットを再確認。</td></tr>
+<tr><td>ターミナルで日本語が崩れる</td><td>ソースをUTF-8で保存。ターミナルのUTF-8設定・フォントとIMEを確認。</td></tr>
+</tbody></table></div>
+</div>
+<div class="faq-item"><h3>プラグイン読み込み時のABIエラーを回避できますか？</h3>
+<p>互換性検査は安全のためにあります。回避ではなく、対応環境に合う公式配布物を再取得するか、同じ版の公開ヘッダーで再ビルドしてください。</p>
+<div class="code-example"><pre><code class="language-bash">hajimu --version
+hajimu pkg info hajimu_gui
+hajimu pkg audit</code></pre></div>
+<p>特に公式Windows v1.5.2はMSVCRTを使います。異なるCRTで構築されたプラグインはメモリ解放の問題が起きることがあります。<a href="plugins.html#api">ABIの説明</a> と <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">公式互換性情報</a>。</p>
+</div>
+</section>
+<section id="development"><h2>デバッグ、テスト、性能</h2>
+<div class="faq-item"><h3>実行のどこで失敗しているか調べたい</h3>
+<p>エラー表示には行番号、原因候補、直し方が含まれる場合があります。字句・構文・実行を切り分けるCLIオプションもあります。</p>
+<div class="code-example"><pre><code class="language-bash">hajimu --tokens repro.jp
+hajimu --ast repro.jp
+hajimu --debug repro.jp
+hajimu --profile repro.jp
+hajimu --profile-ast repro.jp</code></pre></div>
+<p>詳細は使用中の版の <code>hajimu --help</code> を確認してください。公開ログには実データ、ユーザーの絶対パス、認証情報を混ぜないようにします。</p>
+</div>
+<div class="faq-item"><h3>テストを書くには？</h3>
+<div class="code-example"><pre><code class="language-hajimu">テスト(&quot;計算&quot;, 関数():
+    期待(1 + 2, 3)
+終わり)
+変数 結果 = テスト実行()
+もし 結果[&quot;失敗&quot;] &gt; 0 なら
+    終了(1)
+終わり</code></pre></div>
+<p>繰り返し実行して期待値と実際の値を比較し、エラーになるべき入力も確認します。公開するパッケージのテストは新しい一時ファイル・見本データで行い、本番データは使わないでください。</p>
+</div>
+<div class="faq-item"><h3>速さはどの程度ですか？</h3>
+<p>実行内容、データ量、版、コンパイラの最適化と外部ライブラリに依存します。他言語との一律な優劣は断定できません。測定対象のコード・環境・版・反復条件を記録し、<code>--profile</code> 等で処理時間を確認してください。大きな数値計算では数値配列や行列API、用途に応じたネイティブ処理も検討できます。</p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PERFORMANCE_AND_COMPUTE_DESIGN.md">数値・性能設計と測定方法</a></p>
+</div>
+</section>
+<section id="community"><h2>ライセンス、支援、報告</h2>
+<div class="faq-item"><h3>無償で使えますか？ 商用の作品を作れますか？</h3>
+<p>本体は <a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MITライセンス</a> で提供されています。配布条件の全文と、利用する外部ライブラリやコンテンツの個別条件を確認してください。パッケージや第三者の素材まで一律にMITという意味ではありません。</p>
+</div>
+<div class="faq-item"><h3>質問・不具合・貢献の窓口は？</h3>
+<p>使用方法の相談や通常の不具合報告は <a href="https://github.com/ReoShiozawa/hajimu/issues">GitHub Issues</a> を利用し、環境、版、最小再現、期待動作と実際の結果を添えてください。公式 <a href="contributing.html">貢献ガイド</a> からも参加できます。</p>
+<p>悪用可能な脆弱性の報告は公開せず、<a href="https://github.com/ReoShiozawa/hajimu/blob/main/SECURITY.md">セキュリティポリシー</a> の非公開経路を利用してください。</p>
+</div>
+<div class="faq-item"><h3>新機能の予定や対応環境を知りたい</h3>
+<p>公開済み機能は <a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a>、開発中の方針は <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/ROADMAP.md">ロードマップ</a> を確認してください。ロードマップは確定したリリース予定ではありません。</p>
+</div>
+</section>
+</div></main>
 
-print(add(3, 5))</pre>
-                </div>
-            </div>
-
-            
-            <div class="faq-item">
-                <h3>Q: 変数の型は静的ですか、動的ですか？</h3>
-                <p><strong>A:</strong> 動的型付けです。変数の型は実行時に決定され、同じ変数に異なる型の値を代入できます。型推論により、明示的な型宣言は不要です。</p>
-                <div class="code-example">
-<pre>変数 x = 10      // 整数
-x = "文字列"     // 文字列に変更可能
-x = [1, 2, 3]   // 配列に変更可能</pre>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 関数は第一級オブジェクトですか？</h3>
-                <p><strong>A:</strong> はい。関数を変数に代入したり、引数として渡したり、戻り値として返したりできます。</p>
-                <div class="code-example">
-<pre>関数 適用(関数, 値):
-    戻す 関数(値)
-終わり
-
-変数 二倍 = ラムダ(x): 戻す x * 2 終わり
-表示(適用(二倍, 5))  // → 10</pre>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: オブジェクト指向プログラミングはできますか？</h3>
-                <p><strong>A:</strong> はい。クラス、継承、メソッド、コンストラクタなどが使えます。</p>
-                <div class="code-example">
-<pre>クラス 動物:
-    初期化(名前):
-        自分.名前 = 名前
-    終わり
-    
-    挨拶():
-        表示("こんにちは、" + 自分.名前 + "です")
-    終わり
-終わり
-
-変数 犬 = 新しい 動物("ポチ")
-犬.挨拶()  // → こんにちは、ポチです</pre>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 非同期処理はできますか？</h3>
-                <p><strong>A:</strong> はい。<code>非同期</code>キーワードと<code>待つ</code>キーワードで非同期処理が書けます。</p>
-                <div class="code-example">
-<pre>非同期 関数 データ取得(URL):
-    変数 応答 = 待つ HTTP取得(URL)
-    戻す 応答.本文
-終わり</pre>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: エラーハンドリングはどうなっていますか？</h3>
-                <p><strong>A:</strong> try-catch-finally構文（試す-捕捉-最後に）を使います。</p>
-                <div class="code-example">
-<pre>試す
-    変数 結果 = 10 / 0
-捕捉 エラー:
-    表示("エラー: " + エラー)
-最後に
-    表示("処理完了")
-終わり</pre>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2>開発とデバッグ</h2>
-            
-            <div class="faq-item">
-                <h3>Q: IDEやエディタのサポートはありますか？</h3>
-                <p><strong>A:</strong> VS Code 拡張機能が利用できます。<code>.jp</code> に加えて <code>.haj</code> / <code>.hajimu</code> も認識し、シンタックスハイライト、補完、ホバー、診断、ローマ字入力展開、英語 alias 補助に対応しています。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: デバッグ方法は？</h3>
-                <p><strong>A:</strong> 以下の方法があります：</p>
-                <ul>
-                    <li><code>表示()</code>関数でデバッグ出力</li>
-                    <li><code>型()</code>関数で変数の型を確認</li>
-                    <li>エラーメッセージの行番号で問題箇所を特定</li>
-                    <li><code>試す-捕捉</code>ブロックで例外をキャッチ</li>
-                </ul>
-                <div class="code-example">
-<pre>変数 値 = "テスト"
-表示("値 =", 値)
-表示("型 =", 型(値))  // → 型 = 文字列</pre>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: パフォーマンスはどのくらいですか？</h3>
-                <p><strong>A:</strong> C言語で実装されたインタープリタで、Pythonと同等かそれ以上の速度です。大規模データ処理やパフォーマンスクリティカルな処理にも対応できます。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: テストフレームワークはありますか？</h3>
-                <p><strong>A:</strong> 現在は組み込みのテストフレームワークはありませんが、アサーション関数を自作してテストを書けます。将来的にはテストフレームワークの追加を予定しています。</p>
-                <div class="code-example">
-<pre>関数 アサート(条件, メッセージ):
-    もし 条件 でなければ
-        表示("テスト失敗:", メッセージ)
-        戻す 偽
-    終わり
-    戻す 真
-終わり
-
-アサート(足す(2, 3) == 5, "足し算のテスト")</pre>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2>ライブラリとエコシステム</h2>
-            
-            <div class="faq-item">
-                <h3>Q: 標準ライブラリには何が含まれていますか？</h3>
-                <p><strong>A:</strong> 143個の組み込み関数があり、以下のカテゴリをカバーしています：</p>
-                <ul>
-                    <li><strong>基本I/O:</strong> 表示(), 入力(), 読む(), 書く()</li>
-                    <li><strong>文字列:</strong> 長さ(), 分割(), 結合(), 置換(), 検索()</li>
-                    <li><strong>配列:</strong> 追加(), 削除(), 並べ替え(), 逆順(), マップ(), フィルタ()</li>
-                    <li><strong>辞書:</strong> キー一覧(), 値一覧(), 存在確認()</li>
-                    <li><strong>数学:</strong> 合計(), 平均(), 最大(), 最小(), 絶対値(), 累乗()</li>
-                    <li><strong>ファイル:</strong> ファイル読込(), ファイル書込(), ファイル存在()</li>
-                    <li><strong>HTTP:</strong> HTTP取得(), HTTP投稿(), JSON解析()</li>
-                    <li><strong>型変換:</strong> 整数化(), 小数化(), 文字列化()</li>
-                    <li><strong>その他:</strong> 範囲(), 列挙(), 圧縮(), スリープ()</li>
-                </ul>
-                <p>完全なリストは<a href="reference.html">リファレンス</a>ページをご覧ください。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 外部ライブラリやパッケージマネージャはありますか？</h3>
-                <p><strong>A:</strong> はじむには内蔵のパッケージマネージャがあります。GitHub 上のパッケージを一行でインストールできます。</p>
-                <div class="code-example">
-<pre># プロジェクトを初期化
-hajimu パッケージ 初期化
-
-# パッケージを追加（例: GUI パッケージ）
-hajimu パッケージ 追加 ReoShiozawa/hajimu_gui
-
-# インストール済みパッケージを一覧表示
-hajimu パッケージ 一覧
-
-# hajimu.json の依存パッケージを一括インストール
-hajimu パッケージ インストール</pre>
-                </div>
-                <p>インストールしたパッケージは <code>取り込む</code> でインポートできます:</p>
-                <div class="code-example">
-<pre>取り込む "hajimu_gui" として GUI
-
-変数 アプリ = GUI.アプリ作成("マイアプリ", 800, 600)</pre>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: C言語やPythonのライブラリと連携できますか？</h3>
-                <p><strong>A:</strong> 現在はネイティブな連携機能はありませんが、HTTPエンドポイント経由での連携や、ファイルI/Oを通じた連携が可能です。将来的にはFFI（Foreign Function Interface）の追加を検討しています。</p>
-            </div>
-        </section>
-
-        <section>
-            <h2>コミュニティと開発</h2>
-            
-            <div class="faq-item">
-                <h3>Q: どうやって貢献できますか？</h3>
-                <p><strong>A:</strong> 以下の方法で貢献できます：</p>
-                <ul>
-                    <li><strong>コード:</strong> GitHubでプルリクエストを送る</li>
-                    <li><strong>バグ報告:</strong> GitHubのIssuesで報告</li>
-                    <li><strong>ドキュメント:</strong> ドキュメントの改善提案</li>
-                    <li><strong>例:</strong> サンプルコードや実用例の追加</li>
-                    <li><strong>普及:</strong> SNSやブログで紹介</li>
-                </ul>
-                <p>GitHubリポジトリ: <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">https://github.com/ReoShiozawa/hajimu</a></p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: ライセンスは何ですか？</h3>
-                <p><strong>A:</strong> MITライセンスです。商用・非商用問わず自由に使用、改変、配布できます。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: ロードマップはどこで見られますか？</h3>
-                <p><strong>A:</strong> GitHubリポジトリの<a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/ROADMAP.md" target="_blank">ROADMAP.md</a>で開発計画を公開しています。現在、44個の計画項目が完了し、さらなる機能追加を検討中です。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: サポートやヘルプはどこで受けられますか？</h3>
-                <p><strong>A:</strong></p>
-                <ul>
-                    <li><strong>ドキュメント:</strong> このサイトの<a href="guide.html">ガイド</a>と<a href="reference.html">リファレンス</a></li>
-                    <li><strong>GitHub Issues:</strong> 技術的な質問やバグ報告</li>
-                    <li><strong>サンプルコード:</strong> <a href="examples.html">例</a>ページとGitHubのexamplesディレクトリ</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2>今後の展望</h2>
-            
-            <div class="faq-item">
-                <h3>Q: 今後追加予定の機能は？</h3>
-                <p><strong>A:</strong> 以下を検討しています：</p>
-                <ul>
-                    <li>デバッガとプロファイラ</li>
-                    <li>並列処理のサポート強化</li>
-                    <li>ネイティブバイナリコンパイラ（JIT/AOT）</li>
-                    <li>データベースライブラリ</li>
-                </ul>
-                <p><strong>リリース済み:</strong> パッケージマネージャ、VS Code 拡張機能、GUI ライブラリ、Webフレームワーク、テストフレームワークは既にリリース済みです。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: この言語は実験的なものですか、それとも長期的にサポートされますか？</h3>
-                <p><strong>A:</strong> 真剣な長期プロジェクトです。現在170個以上のテストケースがあり、すべてパスしています。実用的なプログラムを書くための機能は既に揃っており、継続的に改善・拡張していきます。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 他の日本語プログラミング言語との違いは？</h3>
-                <p><strong>A:</strong> はじむは以下の点で特徴的です：</p>
-                <ul>
-                    <li>C言語による高速実装</li>
-                    <li>モダンな言語機能（ラムダ、リスト内包表記、async/await）</li>
-                    <li>143個の豊富な組み込み関数</li>
-                    <li>実用的なHTTP通信ライブラリ</li>
-                    <li>オープンソースで活発に開発中</li>
-                    <li>教育だけでなく実用目的でも使える設計</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2>トラブルシューティング</h2>
-            
-            <div class="faq-item">
-                <h3>Q: ビルドエラーが出ます</h3>
-                <p><strong>A:</strong> 以下を確認してください：</p>
-                <ul>
-                    <li>GCC/Clangのバージョン（GCC 9.0+, Clang 10.0+が必要）</li>
-                    <li><code>make clean && make</code>でクリーンビルド</li>
-                    <li>必要なヘッダファイルがインストールされているか</li>
-                </ul>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 実行時にエラーが出ます</h3>
-                <p><strong>A:</strong> エラーメッセージの行番号を確認し、以下をチェック：</p>
-                <ul>
-                    <li>変数が初期化されているか</li>
-                    <li>関数名や変数名のスペルミスがないか</li>
-                    <li>括弧やブロックの<code>終わり</code>が正しく閉じられているか</li>
-                    <li>型が正しいか（例：文字列を数値で割ろうとしていないか）</li>
-                </ul>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: 日本語入力がうまくいきません</h3>
-                <p><strong>A:</strong> ファイルがUTF-8エンコーディングで保存されているか確認してください。ほとんどのモダンなエディタではデフォルトでUTF-8ですが、古いエディタでは明示的に設定が必要な場合があります。</p>
-            </div>
-        </section>
-
-        <section class="cta">
-            <h2>まだ質問がありますか？</h2>
-            <p>GitHubのIssuesで質問したり、ドキュメントを詳しく読んだりできます。</p>
-            <div class="cta-buttons">
-                <a href="https://github.com/ReoShiozawa/hajimu/issues" class="btn btn-primary" target="_blank">GitHubで質問</a>
-                <a href="guide.html" class="btn btn-secondary">ガイドを読む</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
+<footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h4>はじむについて</h4>
-                <ul>
-                    <li><a href="../index.html#features">特徴</a></li>
-                    <li><a href="reference.html">ドキュメント</a></li>
-                    <li><a href="guide.html">ダウンロード</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>リソース</h4>
-                <ul>
-                    <li><a href="guide.html">チュートリアル</a></li>
-                    <li><a href="reference.html">API リファレンス</a></li>
-                    <li><a href="examples.html">コード例</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>コミュニティ</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/issues" target="_blank">Issue Tracker</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>法的情報</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE" target="_blank">MIT ライセンス</a></li>
-                    <li><a href="#">プライバシーポリシー</a></li>
-                </ul>
-            </div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.about">はじむについて</p><ul><li><a href="../index.html#features">言語の特徴</a></li><li><a href="guide.html">インストール</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.resources">ドキュメント</p><ul><li><a href="guide.html" data-i18n="footer.tutorial">入門ガイド</a></li><li><a href="reference.html" data-i18n="footer.api">リファレンス</a></li><li><a href="packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li><li><a href="examples.html" data-i18n="footer.codeex">コード例</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.community">コミュニティ</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu">GitHub</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues</a></li><li><a href="contributing.html" data-i18n="footer.contrib">貢献する</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.legal">ライセンス</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></li><li><a href="https://github.com/ReoShiozawa/hajimu-document">Documentation repository</a></li><li><a href="https://github.com/ReoShiozawa/hajimu_sample">Sample code</a></li></ul></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 はじむプロジェクト</p>
-        </div>
+        <div class="footer-bottom"><p>© 2024–2026 Hajimu Project / Reo Shiozawa</p></div>
     </footer>
 
     <button id="scroll-top" title="トップに戻る">↑</button>
     
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/search-index.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

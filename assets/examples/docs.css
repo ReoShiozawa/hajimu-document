@@ -1,0 +1,27 @@
+/* 実践作品の公開済み実画面。ページ内で横幅を超えず、出典も併記する。 */
+.example-figure {
+    margin: 1.25rem 0 1.5rem;
+    max-width: 100%;
+}
+
+.example-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border, #d9dce1);
+    border-radius: 6px;
+}
+
+.example-figure figcaption {
+    margin-top: .5rem;
+    font-size: .83rem;
+    color: var(--muted, #53616d);
+}
+
+.example-output {
+    margin: .25rem 0 1.5rem;
+}
+
+.example-output .code-example {
+    margin: .45rem 0 0;
+}

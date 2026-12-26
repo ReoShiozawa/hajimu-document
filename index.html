@@ -3,337 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>はじむ / Hajimu - 日本語で書き、英語にもつながるプログラミング言語</title>
-    <meta name="description" content="日本語を第一構文として扱い、英語 alias にも対応したオープンソース言語「はじむ」。C 実装の言語処理系、VS Code 拡張、パッケージ管理、HJPB バイトコードを提供。">
-    <meta name="keywords" content="はじむ, 日本語, プログラミング言語, インタープリタ, オープンソース">
+    <title>はじむ / Hajimu — 日本語プログラミング言語</title>
+    <meta name="description" content="はじむは日本語構文と英語 alias に対応するオープンソースのプログラミング言語です。入門ガイド、言語リファレンス、公式パッケージ、実践作品を紹介します。">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>document.documentElement.classList.add("js-enabled");</script>
     <link rel="stylesheet" href="assets/css/style.css">
-    <noscript>
-        <style>body { opacity: 1 !important; }</style>
-    </noscript>
+    <link rel="canonical" href="https://reoshiozawa.github.io/hajimu-document/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="はじむ公式ドキュメント">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/">
+    <meta property="og:title" content="はじむ / Hajimu — 日本語プログラミング言語">
+    <meta property="og:description" content="はじむは日本語構文と英語 alias に対応するオープンソースのプログラミング言語です。入門ガイド、言語リファレンス、公式パッケージ、実践作品を紹介します。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="はじむ / Hajimu — 日本語プログラミング言語">
+    <meta name="twitter:description" content="はじむは日本語構文と英語 alias に対応するオープンソースのプログラミング言語です。入門ガイド、言語リファレンス、公式パッケージ、実践作品を紹介します。">
 </head>
-<body class="page-loading">
+<body class="home-page">
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header>
         <div class="header-content">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">始</span>
-                <span>はじむ</span>
-            </a>
-            <button class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav>
-                <a href="index.html" data-i18n="nav.home">ホーム</a>
+            <a href="index.html" class="logo"><span class="logo-icon" aria-hidden="true">始</span><span>はじむ</span></a>
+            <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+            <nav id="site-navigation" aria-label="メインナビゲーション">
+                <a href="index.html" class="active" aria-current="page" data-i18n="nav.home">ホーム</a>
                 <a href="pages/guide.html" data-i18n="nav.guide">始める</a>
                 <a href="pages/reference.html" data-i18n="nav.reference">リファレンス</a>
-                <a href="pages/examples.html" data-i18n="nav.examples">例</a>
-                <a href="pages/gui.html">GUI</a>
                 <a href="pages/packages.html" data-i18n="nav.packages">パッケージ</a>
+                <a href="pages/examples.html" data-i18n="nav.examples">作例</a>
+                <a href="pages/gui.html">GUI</a>
                 <a href="pages/plugins.html" data-i18n="nav.plugins">プラグイン開発</a>
                 <a href="pages/faq.html" data-i18n="nav.faq">FAQ</a>
                 <a href="pages/contributing.html" data-i18n="nav.contribute">貢献</a>
-                <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a>
-                <button id="lang-toggle" class="lang-toggle" data-i18n="lang.toggle">🇺🇸 English</button>
+                <a href="https://github.com/ReoShiozawa/hajimu">GitHub</a>
+                <button id="lang-toggle" class="lang-toggle" type="button" data-i18n="lang.toggle">English</button>
             </nav>
         </div>
     </header>
-
-    <main>
-        <div id="page-content">
-            <!-- ヒーローセクション -->
-            <section class="hero">
-                <h1>
-                    <span class="i18n-ja">はじむ<br>日本語で書き、英語にもつながる言語</span>
-                    <span class="i18n-en">Hajimu<br>Japanese-first, English-bridge programming</span>
-                </h1>
-                <p data-i18n="index.hero.sub">日本語を第一構文に、function / if / for などの英語 alias でも書けるオープンソース言語。</p>
+    <main id="main-content" class="home-main">
+        <div id="page-content" aria-hidden="true"></div>
+        <section class="home-hero" aria-labelledby="home-heading">
+            <div class="home-copy">
+                <div class="release-line">
+                    <span class="release-badge">v1.5.2</span>
+                    <span class="i18n-ja">最新リリース · 2026年12月22日</span><span class="i18n-en">Latest release · Dec 22, 2026 (JST)</span>
+                    <a href="https://github.com/ReoShiozawa/hajimu/releases/tag/v1.5.2"><span class="i18n-ja">リリースノート</span><span class="i18n-en">Release notes</span></a>
+                </div>
+                <h1 id="home-heading"><span class="i18n-ja">日本語で書く<br>プログラミング言語</span><span class="i18n-en">Programming in<br>Japanese</span></h1>
+                <p class="home-intro i18n-ja">はじむは、日本語を第一の構文とし、英語でも書けるオープンソースの言語です。C言語で実装された実行系と公式パッケージで、基礎の学習からデータ処理・GUI・Webアプリ開発まで取り組めます。</p>
+                <p class="home-intro i18n-en">Hajimu is an open-source programming language with Japanese-first syntax and English aliases. Its C runtime and official packages support learning, data processing, desktop GUIs and web applications.</p>
                 <div class="cta-buttons">
-                    <a href="pages/guide.html" class="btn btn-primary" data-i18n="index.cta.start">今すぐ始める</a>
-                    <a href="pages/reference.html" class="btn btn-secondary" data-i18n="index.cta.docs">ドキュメントを読む</a>
+                    <a href="pages/guide.html#install" class="btn btn-primary"><span class="i18n-ja">インストール</span><span class="i18n-en">Install Hajimu</span><span aria-hidden="true">→</span></a>
+                    <a href="pages/guide.html" class="btn btn-secondary"><span class="i18n-ja">入門ガイド</span><span class="i18n-en">Get started</span></a>
                 </div>
-            </section>
-
-            <!-- フィーチャー -->
-            <section id="features">
-                <h2 data-i18n="index.s.features">特徴</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">📝</div>
-                        <h3>日本語シンタックス</h3>
-                        <p>日本語の自然な表現で、直感的にコードが書けます。<code>.jp</code> / <code>.haj</code> / <code>.hajimu</code> に対応しています。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">⚡</div>
-                        <h3>高速実行</h3>
-                        <p>C言語実装による高速なインタープリタで効率的に実行できます。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔧</div>
-                        <h3>豊富な機能</h3>
-                        <p>143の組み込み関数を備え、ほぼ全ての機能が実装されています。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🌐</div>
-                        <h3>ネットワーク機能</h3>
-                        <p>HTTP通信、WebSocket、Webhook対応で、Web開発に最適。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">⚙️</div>
-                        <h3>非同期処理</h3>
-                        <p>async/await構文で、非同期処理や並列処理が簡単に書けます。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔌</div>
-                        <h3>C拡張プラグイン</h3>
-                        <p>統一 .hjp 形式でクロスプラットフォーム対応。C/C++/Rust等でプラグイン開発可能。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📦</div>
-                        <h3>パッケージ管理</h3>
-                        <p>内蔵パッケージマネージャで外部パッケージの追加・管理がコマンド一つで完了。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🖼️</div>
-                        <h3>GUI アプリ開発</h3>
-                        <p>1,074の日本語関数でデスクトップGUIを作成。外部ライブラリ不要で、ウィジェット・描画・チャートまで対応。</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🌐</div>
-                        <h3>英語 alias 対応</h3>
-                        <p>function、var、if、for、return、class などでも書け、日本語で学んだ概念を英語圏の用語へ橋渡しできます。</p>
-                    </div>
+                <p class="platform-line">macOS / Linux / Windows <span aria-hidden="true"> · </span><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></p>
+            </div>
+            <div class="hero-code" role="group" aria-label="日本語・英語構文のコード例">
+                <div class="hero-code-top"><span class="i18n-ja">同じ処理を、2つの構文で</span><span class="i18n-en">One program, two syntaxes</span><span>total.jp</span></div>
+                <div class="hero-tabs" role="tablist" aria-label="コードの構文">
+                    <button id="tab-ja" role="tab" type="button" aria-controls="code-ja" aria-selected="true">日本語</button>
+                    <button id="tab-en" role="tab" type="button" aria-controls="code-en" aria-selected="false">English alias</button>
                 </div>
-            </section>
-
-            <!-- クイックスタート -->
-            <section>
-                <h2 data-i18n="index.s.quickstart">クイックスタート</h2>
-                <h3>Hello World</h3>
-                <div class="code-example">
-<pre>表示("こんにちは、世界！")</pre>
-                </div>
-
-                <h3>変数と演算</h3>
-                <div class="code-example">
-<pre>変数 x = 10
-変数 y = 20
-表示(x + y)  // → 30</pre>
-                </div>
-
-                <h3>関数定義（日本語 / 英語 alias）</h3>
-                <div class="code-example">
-<pre>関数 足す(a, b):
-    戻す a + b
+                <div id="code-ja" role="tabpanel" aria-labelledby="tab-ja">
+                    <pre class="language-hajimu"><code>関数 合計(価格一覧):
+    変数 総額 = 0
+    各 価格 を 価格一覧 の中:
+        総額 = 総額 + 価格
+    終わり
+    戻す 総額
 終わり
 
-表示(足す(3, 5))  // → 8
-
-function add(a, b):
-    return a + b
+表示(合計([300, 500, 400]))</code></pre>
+                </div>
+                <div id="code-en" role="tabpanel" aria-labelledby="tab-en">
+                    <pre class="language-hajimu"><code>function total(prices):
+    var sum = 0
+    for price in prices:
+        sum = sum + price
+    end
+    return sum
 end
 
-print(add(3, 5))  // → 8</pre>
+print(total([300, 500, 400]))</code></pre>
                 </div>
-
-                <h3>ループと条件分岐</h3>
-                <div class="code-example">
-<pre>変数 i = 0
-繰り返す i &lt; 5:
-    もし i % 2 == 0 なら
-        表示(i + " は偶数")
-    終わり
-    i = i + 1
-終わり</pre>
+                <div class="hero-output">
+                    <span class="i18n-ja">実行結果</span><span class="i18n-en">Output</span>
+                    <samp>1200</samp>
                 </div>
+            </div>
+        </section>
 
-                <h3>リスト内包表記</h3>
-                <div class="code-example">
-<pre>変数 配列 = [1, 2, 3, 4, 5]
-変数 倍 = [n * 2 を n から 配列]
-表示(倍)  // → [2, 4, 6, 8, 10]
-
-変数 偶数 = [n を n から 配列 もし n % 2 == 0]
-表示(偶数)  // → [2, 4]</pre>
+        <section id="documentation" class="home-section" aria-labelledby="documentation-heading">
+            <h2 id="documentation-heading"><span class="i18n-ja">ドキュメント</span><span class="i18n-en">Documentation</span></h2>
+            <div class="doc-directory">
+                <div class="directory-column">
+                    <h3><span class="i18n-ja">学ぶ</span><span class="i18n-en">Learn</span></h3>
+                    <a class="directory-link" href="pages/guide.html"><strong><span class="i18n-ja">入門ガイド</span><span class="i18n-en">Getting started</span></strong><span class="i18n-ja">導入から最初のプログラム、制御構造、関数まで。</span><span class="i18n-en">Install the runtime and learn the fundamentals.</span></a>
+                    <a class="directory-link" href="pages/examples.html"><strong><span class="i18n-ja">コード例・実践作品</span><span class="i18n-en">Examples and projects</span></strong><span class="i18n-ja">動くコードを読み、小さな変更から学ぶ。</span><span class="i18n-en">Read working code and build on real projects.</span></a>
                 </div>
-            </section>
-
-            <!-- システム要件 -->
-            <section>
-                <h2 data-i18n="index.s.requirements">システム要件</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>項目</th>
-                            <th>要件</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>OS</td>
-                            <td>macOS, Linux, Windows (WSL/MSYS2)</td>
-                        </tr>
-                        <tr>
-                            <td>コンパイラ</td>
-                            <td>GCC 9.0+, Clang 10.0+</td>
-                        </tr>
-                        <tr>
-                            <td>メモリ</td>
-                            <td>最小 256MB</td>
-                        </tr>
-                        <tr>
-                            <td>ディスク</td>
-                            <td>インストール時約 50MB</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-            <!-- 言語の重要性 -->
-            <section>
-                <h2 data-i18n="index.s.why">なぜ日本語でプログラミング？</h2>
-                <div class="importance-grid">
-                    <div class="importance-card">
-                        <h3>🎓 教育の民主化</h3>
-                        <p>英語が障壁にならない。プログラミングの本質を日本語で直接学べるため、学習曲線が緩やかになります。</p>
-                    </div>
-                    <div class="importance-card">
-                        <h3>🧠 思考の自然さ</h3>
-                        <p>母語で考え、母語で書く。英語に翻訳する認知負荷がないため、アルゴリズムやロジックに集中できます。</p>
-                    </div>
-                    <div class="importance-card">
-                        <h3>🌏 文化的価値</h3>
-                        <p>日本語の表現力を活かしたコーディング。言語の多様性がプログラミングの多様性を生みます。</p>
-                    </div>
-                    <div class="importance-card">
-                        <h3>🚀 実用性</h3>
-                        <p>教育用だけではなく、実際のプロジェクトでも使える機能を備えています。Web API、ファイル処理、データ操作など、実務で必要な機能が揃っています。</p>
-                    </div>
+                <div class="directory-column">
+                    <h3><span class="i18n-ja">調べる</span><span class="i18n-en">Reference</span></h3>
+                    <a class="directory-link" href="pages/reference.html"><strong><span class="i18n-ja">言語リファレンス</span><span class="i18n-en">Language reference</span></strong><span class="i18n-ja">構文、型、演算子、組み込み関数の仕様。</span><span class="i18n-en">Syntax, types, operators and built-in functions.</span></a>
+                    <a class="directory-link" href="pages/faq.html"><strong>FAQ</strong><span class="i18n-ja">よくある疑問とトラブルの解決方法。</span><span class="i18n-en">Common questions and troubleshooting.</span></a>
                 </div>
-            </section>
-
-            <!-- 設計思想 -->
-            <section>
-                <h2 data-i18n="index.s.philosophy">設計思想</h2>
-                <div class="philosophy">
-                    <div class="philosophy-item">
-                        <h3>📖 読みやすさ優先</h3>
-                        <p>コードは書くより読まれる時間の方が長い。日本語の自然な表現で、誰が見ても理解しやすいコードを目指します。</p>
-                    </div>
-                    <div class="philosophy-item">
-                        <h3>⚡ シンプルさと強力さの両立</h3>
-                        <p>基本はシンプルに、必要な時は強力に。初心者から上級者まで、段階的に機能を使いこなせる設計です。</p>
-                    </div>
-                    <div class="philosophy-item">
-                        <h3>🔧 実用第一</h3>
-                        <p>学術的な実験ではなく、実際に使える言語。HTTP通信、ファイルI/O、非同期処理など、現代のプログラミングに必要な機能を標準搭載。</p>
-                    </div>
-                    <div class="philosophy-item">
-                        <h3>🌱 継続的な進化</h3>
-                        <p>オープンソースコミュニティと共に成長。ユーザーのフィードバックを反映し、常に改善し続けます。</p>
-                    </div>
+                <div class="directory-column">
+                    <h3><span class="i18n-ja">作る</span><span class="i18n-en">Build</span></h3>
+                    <a class="directory-link" href="pages/packages.html"><strong><span class="i18n-ja">公式パッケージ</span><span class="i18n-en">Official packages</span></strong><span class="i18n-ja">導入方法、用途、対応プラットフォーム。</span><span class="i18n-en">Installation, features and supported platforms.</span></a>
+                    <a class="directory-link" href="pages/gui.html"><strong><span class="i18n-ja">GUI 開発ガイド</span><span class="i18n-en">GUI development</span></strong><span class="i18n-ja">入力欄、ウィジェット、ネイティブアプリ。</span><span class="i18n-en">Widgets, input and native desktop applications.</span></a>
+                    <a class="directory-link" href="pages/plugins.html"><strong><span class="i18n-ja">プラグイン開発</span><span class="i18n-en">Plugin development</span></strong><span class="i18n-ja">ネイティブ拡張機能の作り方と配布。</span><span class="i18n-en">Develop and distribute native extensions.</span></a>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- 統計 -->
-            <section>
-                <h2 data-i18n="index.s.stats">プロジェクト統計</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">📦</div>
-                        <h3>143個</h3>
-                        <p data-i18n="index.stat.builtins">組み込み関数</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">✅</div>
-                        <h3>170+</h3>
-                        <p data-i18n="index.stat.tests">自動テスト</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📄</div>
-                        <h3>v1.4.0</h3>
-                        <p data-i18n="index.stat.docs">最新リリース</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">⚠️</div>
-                        <h3>3</h3>
-                        <p data-i18n="index.stat.warnings">ソース拡張子</p>
-                    </div>
+        <section id="quickstart" class="home-section">
+            <h2><span class="i18n-ja">はじむを導入する</span><span class="i18n-en">Install Hajimu</span></h2>
+            <div class="home-split">
+                <div>
+                    <p class="i18n-ja">macOS・LinuxはHomebrewまたはソースビルド、Windowsは公式リリースのインストーラーから導入できます。導入後、バージョンを確認してソースファイルを実行します。</p>
+                    <p class="i18n-en">Install with Homebrew or build from source on macOS and Linux, or use the official release installer on Windows. Verify the installed version before running a source file.</p>
+                    <div class="community-links"><a href="pages/guide.html"><span class="i18n-ja">OS別の詳しい手順 →</span><span class="i18n-en">Installation guide →</span></a><a href="https://github.com/ReoShiozawa/hajimu/releases"><span class="i18n-ja">リリース一覧 →</span><span class="i18n-en">All releases →</span></a></div>
                 </div>
-            </section>
+                <div class="install-box">
+                    <h3>macOS / Linux · Homebrew</h3>
+                    <div class="code-example"><pre class="language-shell"><code>brew tap ReoShiozawa/hajimu
+brew install hajimu
+hajimu --version</code></pre></div>
+                    <h3><span class="i18n-ja">実行</span><span class="i18n-en">Run a program</span></h3>
+                    <div class="code-example"><pre class="language-shell"><code>hajimu total.jp</code></pre></div>
+                </div>
+            </div>
+        </section>
 
-            <!-- コミュニティ -->
-            <section>
-                <h2 data-i18n="index.s.community">コミュニティ</h2>
-                <p data-i18n="index.community.body">このプロジェクトはオープンソースで、皆さんのコントリビューションを歓迎します。</p>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🐙</div>
-                        <h3>GitHub</h3>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">リポジトリを見る</a></p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">💬</div>
-                        <h3>ディスカッション</h3>
-                        <p>質問や提案は<a href="https://github.com/ReoShiozawa/hajimu/discussions" target="_blank">Discussions</a>で</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🐛</div>
-                        <h3>バグ報告</h3>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu/issues" target="_blank">Issues</a>から報告</p>
-                    </div>
+        <section id="packages" class="home-section">
+            <h2><span class="i18n-ja">パッケージと実践作品</span><span class="i18n-en">Packages and projects</span></h2>
+            <div class="home-split">
+                <div>
+                    <h3><span class="i18n-ja">公式パッケージレジストリ</span><span class="i18n-en">Official package registry</span></h3>
+                    <p class="package-count"><span class="i18n-ja">25パッケージ登録（2026年12月26日時点の公式レジストリ。同梱版とは異なる場合があります）</span><span class="i18n-en">25 registered packages (official registry, Dec 26, 2026; bundled versions may differ).</span></p>
+                    <ul class="home-linklist">
+                        <li><a href="pages/gui.html"><code>hajimu_gui</code></a><p class="i18n-ja">デスクトップ GUI</p><p class="i18n-en">Native desktop interfaces</p></li>
+                        <li><a href="pages/packages.html"><code>hajimu_sqlite</code> / <code>hajimu_dataframe</code></a><p class="i18n-ja">データベース・表形式データ処理</p><p class="i18n-en">Databases and tabular data</p></li>
+                        <li><a href="pages/packages.html"><code>hajimu_web</code> / <code>engine_2d</code></a><p class="i18n-ja">Web開発・2Dゲーム開発</p><p class="i18n-en">Web development and 2D games</p></li>
+                    </ul>
+                    <p><a href="pages/packages.html"><span class="i18n-ja">公式パッケージ一覧 →</span><span class="i18n-en">Browse all packages →</span></a></p>
                 </div>
-            </section>
-        </div>
+                <div>
+                    <h3><span class="i18n-ja">実践作品集</span><span class="i18n-en">Sample applications</span></h3>
+                    <ul class="home-linklist">
+                        <li><a href="https://github.com/ReoShiozawa/hajimu_sample/tree/main/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory"><span class="i18n-ja">棚番 Pro</span><span class="i18n-en">Tanaban Pro</span></a><p class="i18n-ja">GUIとSQLiteを使う在庫管理アプリ。入出庫・監査履歴・バックアップ・復元。</p><p class="i18n-en">A GUI and SQLite inventory app with transactions, history, backup and restore.</p></li>
+                        <li><a href="https://github.com/ReoShiozawa/hajimu_sample/tree/main/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/data-analysis"><span class="i18n-ja">文化祭の採算帳</span><span class="i18n-en">Festival finance tracker</span></a><p class="i18n-ja">CSVを用いた売上・原価・粗利の集計と可視化。</p><p class="i18n-en">Analyze CSV data and visualize sales, costs and gross profit.</p></li>
+                        <li><a href="https://github.com/ReoShiozawa/hajimu_sample/tree/main/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/python-science"><span class="i18n-ja">振り子実験教材</span><span class="i18n-en">Pendulum experiment</span></a><p class="i18n-ja">Python連携で実験データの解析を学ぶ。</p><p class="i18n-en">Learn data analysis through an experiment with Python integration.</p></li>
+                    </ul>
+                    <p><a href="https://github.com/ReoShiozawa/hajimu_sample"><span class="i18n-ja">すべてのサンプルコード →</span><span class="i18n-en">All sample code →</span></a></p>
+                </div>
+            </div>
+        </section>
+        <section id="features" class="home-section">
+            <h2><span class="i18n-ja">言語の特徴</span><span class="i18n-en">Language features</span></h2>
+            <div class="feature-summary">
+                <div><h3><span class="i18n-ja">日本語と英語の構文</span><span class="i18n-en">Japanese and English syntax</span></h3><p class="i18n-ja"><code>関数</code> と <code>function</code> のような別名を同じ実行系で扱います。</p><p class="i18n-en">Japanese keywords and aliases such as <code>function</code> use the same runtime.</p></div>
+                <div><h3><span class="i18n-ja">実行系</span><span class="i18n-en">Runtime</span></h3><p class="i18n-ja">C実装のインタープリタ、HJPB形式、ファイル処理、非同期処理、WASM。</p><p class="i18n-en">C interpreter, HJPB format, file and asynchronous operations, and WebAssembly.</p></div>
+                <div><h3><span class="i18n-ja">開発環境</span><span class="i18n-en">Development tooling</span></h3><p class="i18n-ja">パッケージ管理、LSP、VS Code連携、C ABIのネイティブプラグイン。</p><p class="i18n-en">Package management, LSP, VS Code integration and C ABI native plugins.</p></div>
+            </div>
+        </section>
+        <section id="community" class="home-section">
+            <h2><span class="i18n-ja">コミュニティ</span><span class="i18n-en">Community</span></h2>
+            <p class="i18n-ja">はじむはMITライセンスで公開しています。バグ報告、パッケージ開発、ドキュメントへの貢献を歓迎します。</p>
+            <p class="i18n-en">Hajimu is released under the MIT License. Contributions to the language, packages and documentation are welcome.</p>
+            <div class="community-links"><a href="https://github.com/ReoShiozawa/hajimu">GitHub →</a><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues →</a><a href="pages/contributing.html"><span class="i18n-ja">貢献ガイド</span><span class="i18n-en">Contributing guide</span> →</a></div>
+        </section>
     </main>
-
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h4 data-i18n="footer.about">はじむについて</h4>
-                <ul>
-                    <li><a href="index.html#features">特徴</a></li>
-                    <li><a href="pages/reference.html">ドキュメント</a></li>
-                    <li><a href="pages/guide.html">ダウンロード</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4 data-i18n="footer.resources">リソース</h4>
-                <ul>
-                    <li><a href="pages/guide.html" data-i18n="footer.tutorial">チュートリアル</a></li>
-                    <li><a href="pages/reference.html" data-i18n="footer.api">API リファレンス</a></li>
-                    <li><a href="pages/packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li>
-                    <li><a href="pages/plugins.html" data-i18n="footer.plugindev">プラグイン開発</a></li>
-                    <li><a href="pages/gui.html" data-i18n="footer.guidev">GUI 開発</a></li>
-                    <li><a href="pages/examples.html" data-i18n="footer.codeex">コード例</a></li>
-                    <li><a href="pages/faq.html" data-i18n="footer.faqlink">よくある質問</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4 data-i18n="footer.community">コミュニティ</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/discussions" target="_blank">ディスカッション</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/issues" target="_blank">バグ報告</a></li>
-                    <li><a href="pages/contributing.html">貢献ガイド</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4 data-i18n="footer.legal">法的</h4>
-                <ul>
-                    <li><a href="#">ライセンス</a></li>
-                    <li><a href="#">プライバシー</a></li>
-                    <li><a href="#">利用規約</a></li>
-                </ul>
-            </div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.about">はじむについて</p><ul><li><a href="index.html#features">言語の特徴</a></li><li><a href="pages/guide.html">インストール</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.resources">ドキュメント</p><ul><li><a href="pages/guide.html" data-i18n="footer.tutorial">入門ガイド</a></li><li><a href="pages/reference.html" data-i18n="footer.api">リファレンス</a></li><li><a href="pages/packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li><li><a href="pages/examples.html" data-i18n="footer.codeex">コード例</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.community">コミュニティ</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu">GitHub</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues</a></li><li><a href="pages/contributing.html" data-i18n="footer.contrib">貢献する</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.legal">ライセンス</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></li><li><a href="https://github.com/ReoShiozawa/hajimu-document">Documentation repository</a></li><li><a href="https://github.com/ReoShiozawa/hajimu_sample">Sample code</a></li></ul></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024-2026 <span data-i18n="footer.copy">はじむ プロジェクト</span>. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>© 2024–2026 Hajimu Project / Reo Shiozawa</p></div>
     </footer>
-
-    <!-- トップに戻るボタン -->
-    <button id="scrollTop">↑</button>
-
-    <script src="assets/js/main.js"></script>
+    <button id="scrollTop" type="button" aria-label="ページ先頭へ戻る">↑</button>
+    <script src="assets/js/search-index.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
 </body>
 </html>

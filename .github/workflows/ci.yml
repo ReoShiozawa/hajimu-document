@@ -15,7 +15,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: HTML構文検査
         run: |
-          python -m pip install --disable-pip-version-check html5validator
-          html5validator --root . --also-check-css
+          python -m pip install --disable-pip-version-check -r tests/requirements.txt
+          html5validator --root .
+      - name: 公式 Nu HTML Checker — 最新のHTML/CSS構文検査
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hajimu-vnu" --ignore-scripts --no-audit --no-fund vnu-jar@26.12.22
+          java -jar "$RUNNER_TEMP/hajimu-vnu/node_modules/vnu-jar/build/dist/vnu.jar" --errors-only --also-check-css index.html 404.html pages assets/css
+      - name: URL・旧アンカー・SEO・配信ファイルの整合
+        run: python -B tests/check_site.py
+      - name: 検索インデックスの再生成差分
+        run: |
+          python -B tools/build-search-index.py
+          git diff --exit-code -- assets/js/search-index.js
+      - name: Chromiumの準備
+        run: python -m playwright install --with-deps chromium
+      - name: アクセシビリティ監査ライブラリ
+        run: npm install --prefix "$RUNNER_TEMP/hajimu-a11y" --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - name: 実ブラウザ回帰テストとWCAG監査
+        run: python -B tests/check_browser.py --axe "$RUNNER_TEMP/hajimu-a11y/node_modules/axe-core/axe.min.js"

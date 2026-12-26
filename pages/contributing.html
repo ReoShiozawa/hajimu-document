@@ -4,458 +4,194 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>貢献ガイド - はじむ</title>
+    <meta name="description" content="はじむの開発環境、言語処理系の構成、テスト、PR、バグ報告、機能提案、セキュリティ報告とライセンスの案内。">
+    <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://reoshiozawa.github.io/hajimu-document/pages/contributing.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="はじむ公式ドキュメント">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/contributing.html">
+    <meta property="og:title" content="貢献ガイド - はじむ">
+    <meta property="og:description" content="はじむの開発環境、言語処理系の構成、テスト、PR、バグ報告、機能提案、セキュリティ報告とライセンスの案内。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="貢献ガイド - はじむ">
+    <meta name="twitter:description" content="はじむの開発環境、言語処理系の構成、テスト、PR、バグ報告、機能提案、セキュリティ報告とライセンスの案内。">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header>
         <div class="header-content">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">始</span>
-                <span>はじむ</span>
-            </a>
-            <button class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav>
+            <a href="../index.html" class="logo"><span class="logo-icon" aria-hidden="true">始</span><span>はじむ</span></a>
+            <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+            <nav id="site-navigation" aria-label="メインナビゲーション">
                 <a href="../index.html" data-i18n="nav.home">ホーム</a>
                 <a href="guide.html" data-i18n="nav.guide">始める</a>
                 <a href="reference.html" data-i18n="nav.reference">リファレンス</a>
-                <a href="examples.html" data-i18n="nav.examples">例</a>
-                <a href="gui.html">GUI</a>
                 <a href="packages.html" data-i18n="nav.packages">パッケージ</a>
+                <a href="examples.html" data-i18n="nav.examples">作例</a>
+                <a href="gui.html">GUI</a>
                 <a href="plugins.html" data-i18n="nav.plugins">プラグイン開発</a>
-                <a href="contributing.html" class="active" data-i18n="nav.contribute">貢献</a>
                 <a href="faq.html" data-i18n="nav.faq">FAQ</a>
-                <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a>
-                <button id="lang-toggle" class="lang-toggle" data-i18n="lang.toggle">🇺🇸 English</button>
+                <a href="contributing.html" class="active" aria-current="page" data-i18n="nav.contribute">貢献</a>
+                <a href="https://github.com/ReoShiozawa/hajimu">GitHub</a>
+                <button id="lang-toggle" class="lang-toggle" type="button" data-i18n="lang.toggle">English</button>
             </nav>
         </div>
     </header>
 
-    <main class="container">
-        <h1 data-i18n="contribute.title">貢献する</h1>
-        
-        <section>
-            <p class="lead">はじむプロジェクトへの貢献を歓迎します！このガイドでは、プロジェクトに貢献する方法を説明します。</p>
-        </section>
+    <main id="main-content"><div class="page-section">
+<h1 data-i18n="contribute.title">貢献する</h1>
+<p>はじむは学習者、教育者、言語設計者、ツール開発者が一緒に改善していく日本語第一のOSSです。小さな再現コードやドキュメント改善からでも参加できます。日本語のIssue・Pull Requestを歓迎します。</p>
+<p>このページは公開 <a href="https://github.com/ReoShiozawa/hajimu/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>、<a href="https://github.com/ReoShiozawa/hajimu/blob/main/CODE_OF_CONDUCT.md">行動規範</a>、<a href="https://github.com/ReoShiozawa/hajimu/blob/main/SECURITY.md">セキュリティポリシー</a> を基にした案内です。プロジェクト側の最新の規約を優先してください。</p>
+<section id="contribution-types"><h2>最初の貢献を選ぶ</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">分野</th><th scope="col">例</th><th scope="col">変更先</th></tr></thead><tbody>
+<tr><td>ドキュメント・教材</td><td>説明不足、古いコマンドの修正、短いサンプルの追加</td><td><code>docs/</code>、<code>examples/</code></td></tr>
+<tr><td>言語・ランタイム</td><td>再現のあるバグ、診断の改善、処理の明確化</td><td><code>src/</code>、<code>tests/</code></td></tr>
+<tr><td>ツール・配布</td><td>CLI、エディタ連携、Windows配布環境の報告</td><td><code>tools/</code>、<code>win/</code>、テスト</td></tr>
+<tr><td>パッケージ</td><td>APIの改善、環境ごとの起動や動作確認</td><td>該当パッケージの公開GitHubリポジトリ</td></tr>
+<tr><td>設計の提案</td><td>初学者にわかりやすい構文、英語aliasとの対応</td><td>Issueで用途・例・代替案を説明</td></tr>
+</tbody></table></div>
+<p>既存機能が期待どおりか調べ、1つの問題に絞って改善するとレビューしやすくなります。<a href="https://github.com/ReoShiozawa/hajimu/issues">既存Issueを探す</a>。学習者が最初につまずいた場所も立派なバグ報告の材料です。</p>
+</section>
+<section id="setup"><h2>開発環境の準備</h2>
+<p>インストール済みの <code>hajimu</code> と開発ツリーでビルドする <code>./nihongo</code> は別物です。変更を試すときは開発ツリーの実行ファイルを使います。</p>
+<h3>必要なもの</h3>
+<ul>
+<li>Git、Cコンパイラ（Clang/GCC）、make。</li>
+<li>macOSではXcode Command Line Tools等、Linuxではlibcurl開発用ライブラリなど。リポジトリのMakefileを確認する。</li>
+<li>Node.js 22以降はパッケージ配布・ツール系の検査で必要になる。Windows、WASMは対象に応じてMinGW-w64やEmscripten等が別途必要。</li>
+</ul>
+<h3>1. フォークとクローン</h3>
+<div class="code-example"><pre><code class="language-bash">git clone https://github.com/OWNER/hajimu.git
+cd hajimu
+git remote add upstream https://github.com/ReoShiozawa/hajimu.git
+git switch -c fix/clear-diagnostic</code></pre></div>
+<p><code>OWNER</code> は自分がフォークしたGitHubユーザー名へ置き換えてください。参照・動作確認だけなら公式リポジトリを直接クローンして構いません。</p>
+<h3>2. ビルドと最小動作確認</h3>
+<div class="code-example"><pre><code class="language-bash">make
+./nihongo --version
+./nihongo examples/hello.jp</code></pre></div>
+<p>変更前にも実行しておくと、後から発生した不具合か、元の開発環境の問題かを比較できます。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">コマンド</th><th scope="col">使い分け</th></tr></thead><tbody>
+<tr><td><code>make</code></td><td>通常の本体ビルド。</td></tr>
+<tr><td><code>make debug</code></td><td>デバッグ用。ビルド成果物を再生成する。</td></tr>
+<tr><td><code>make release</code></td><td>最適化ビルド。ローカルのビルド成果物を再生成する。GitHubへ自動公開するコマンドではない。</td></tr>
+<tr><td><code>make windows</code></td><td>MinGW-w64を導入した環境でWindows向けクロスビルド。</td></tr>
+<tr><td><code>make wasm</code></td><td>Emscriptenを導入した環境でWebAssemblyビルド。</td></tr>
+</tbody></table></div>
+<blockquote><p><strong>注意:</strong> 開発は独立した作業ディレクトリで行い、既存プロジェクトや利用中の実行系を上書きしないでください。<code>make clean</code> はビルド成果物を削除するため、必要に応じて使用します。</p></blockquote>
+</section>
+<section id="architecture"><h2>本体の構成を理解する</h2>
+<p>ランタイムの変更は、どの層で問題が起きているかを切り分けると実装とテストが明確になります。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">層</th><th scope="col">主なファイル</th><th scope="col">責務</th></tr></thead><tbody>
+<tr><td>字句解析</td><td><code>src/lexer.c</code>・<code>lexer.h</code></td><td>文字列からトークンへ。日本語・英語alias、位置情報。</td></tr>
+<tr><td>構文解析</td><td><code>src/parser.c</code>・<code>parser.h</code></td><td>トークンから構文木へ。文法と診断。</td></tr>
+<tr><td>構文木</td><td><code>src/ast.c</code>・<code>ast.h</code></td><td>ASTの表現と寿命管理。</td></tr>
+<tr><td>評価</td><td><code>src/evaluator.c</code>・<code>evaluator.h</code></td><td>実行、組み込み関数、言語の意味。</td></tr>
+<tr><td>値と環境</td><td><code>src/value.c</code>、<code>environment.c</code>、<code>gc.c</code></td><td>値の表現・スコープ・メモリ管理。</td></tr>
+<tr><td>診断・ツール</td><td><code>src/diag.c</code>、<code>tooling.c</code></td><td>エラーメッセージや開発補助。</td></tr>
+<tr><td>外部連携</td><td><code>src/package.c</code>、<code>src/plugin.c</code>、<code>src/bytecode.c</code></td><td>依存解決、ネイティブプラグイン、HJPB。</td></tr>
+</tbody></table></div>
+<p>新しい組み込み関数を追加するときは、実装→公開名の登録→日本語・英語の命名→期待値とエラーのテスト→リファレンス更新を一貫して行います。</p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/DEVELOPMENT_FOUNDATION.md">開発基盤</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/LANGUAGE_SPECIFICATION.md">言語仕様</a></p>
+</section>
+<section id="style"><h2>コードと命名のガイドライン</h2>
+<ul>
+<li>Cは4スペースインデント、小さく役割の明確な関数を優先。</li>
+<li>メモリの所有者、確保失敗、並列処理やOS固有の分岐を明確にする。信頼できない入力をシェルコマンドへ連結しない。</li>
+<li>既存コードの理由なく大規模な整形・改名を行わない。機能変更に必要な差分と整形をできるだけ分ける。</li>
+<li>はじむの例は1つの概念に集中し、日本語中心なら <code>.jp</code>、意図的な英語中心の例なら <code>.haj</code> / <code>.hajimu</code> を用いる。</li>
+</ul>
+<h3>英語aliasの追加</h3>
+<p>日本語の既存利用を壊さず、初学者が意味を推測できる名称を選びます。<code>function</code> 等の予約語とグローバル組み込み名（<code>map</code> / <code>len</code> など）は一般変数名との衝突に注意します。</p>
+<p>英語aliasに変更を加える場合、<a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/ENGLISH_ALIAS_POLICY.md">命名・衝突方針</a>、<a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/ENGLISH_SYNTAX_ROADMAP.md">英語構文のロードマップ</a>、日英両方の参照・サンプル・テストの整合を確認します。</p>
+</section>
+<section id="tests"><h2>テストと検証</h2>
+<p>「期待した結果が出る」だけでなく、以前壊れた条件で再び壊れないことを確認する回帰テストを追加します。最初は失敗する最小ケースを作り、修正後に成功することを確認します。</p>
+<div class="code-example"><pre><code class="language-hajimu">テスト(&quot;文字列の長さ&quot;, 関数():
+    期待(長さ(&quot;日本語&quot;), 3)
+終わり)
+変数 結果 = テスト実行()
+もし 結果[&quot;失敗&quot;] &gt; 0 なら
+    終了(1)
+終わり</code></pre></div>
+<h3>本体の試験を実行する</h3>
+<div class="code-example"><pre><code class="language-bash">make test
+make test-package
+make test-abi
+git diff --check</code></pre></div>
+<p>現行mainの <code>Makefile</code> にあるターゲットです。<code>make test</code> は通常の言語テストとCの一部の検査を実行し、<code>tests/webhook_test.jp</code> は外部リクエストを待つため現行mainではスキップします。版が異なると振る舞いが変わることがあるため、その版のMakefileを確認してください。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">変更の対象</th><th scope="col">追加の検査</th></tr></thead><tbody>
+<tr><td>パーサ・構文</td><td><code>make test</code>、対象最小再現コード、日英aliasの両方。</td></tr>
+<tr><td>英語alias・診断</td><td><code>examples/english_*.jp</code>、<code>tests/english_error_and_bytecode.sh</code>。</td></tr>
+<tr><td>メモリ・ABI</td><td><code>make test-abi</code>、反復テスト、必要に応じてサニタイザやデバッグビルド。</td></tr>
+<tr><td>パッケージ管理</td><td><code>make test-package</code>、<code>make test-registry</code>、空のプロジェクトで復元・監査。</td></tr>
+<tr><td>ツール連携・JSON</td><td><code>make test-tooling</code> / <code>make test-json</code> / <code>make test-conformance</code>。</td></tr>
+</tbody></table></div>
+<p>外部依存や未対応環境が必要な検査を省いた場合は、理由をPRに書きます。テスト対象のコンパイル・実行がもたらす影響を確認し、不明なビルドスクリプトは実行しないでください。</p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/Makefile">現行Makefile</a> · <a href="https://github.com/ReoShiozawa/hajimu/tree/main/tests">テストソース</a></p>
+</section>
+<section id="pull-requests"><h2>変更を届ける：IssueとPull Request</h2>
+<ol>
+<li>既存Issueを確認し、変更の目的を1つのテーマに絞る。設計変更なら先に問題と使用例を共有する。</li>
+<li>開発ツリーで実装し、失敗する再現→修正後の成功→回帰検査を行う。</li>
+<li>利用者に影響する場合は説明・ヘルプ・日英リファレンスを更新する。</li>
+<li><code>git diff --check</code> と差分で漏れがないか見直し、不要な生成物を含めない。</li>
+<li>自分のフォークからPRを作成し、テスト結果・対象環境・未確認範囲を書き、レビューを受ける。</li>
+</ol>
+<h3>コミットメッセージの例</h3>
+<div class="code-example"><pre><code class="language-text">feat: add English aliases for async helpers
+fix: preserve HTTP response shape on curl failures
+docs: improve English quick start
+test: add parser regression case</code></pre></div>
+<p>推奨接頭辞は <code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>test:</code>, <code>refactor:</code>, <code>perf:</code>, <code>chore:</code> です。</p>
+<h3>PRのチェックリスト</h3>
+<ul>
+<li>変更内容と理由を明確に記載。再現コード、期待した結果、実際の結果があれば付ける。</li>
+<li>新しく追加・変更したテストと実行コマンド、結果を記載。未実行の検査は区別する。</li>
+<li>公開APIの後方互換性と依存の更新が必要か確認。</li>
+<li><code>build/</code>、<code>dist/</code>、<code>win/build/</code>、一時バイナリ・個人設定・秘密情報を誤ってコミットしない。</li>
+</ul>
+<p>レビューの指摘は変更の改善に使います。不明な点は小さい例を添えて確認しましょう。公開・マージの時期はレビューや保守状況に依存し、一定期間を保証するものではありません。</p>
+</section>
+<section id="issues"><h2>バグ報告・機能提案</h2>
+<p>バグは再現できる状態にすることが重要です。ログや環境情報は必要な部分だけ共有し、個人パス・アクセストークン・実データは削除してから投稿します。</p>
+<div class="code-example"><pre><code class="language-text">タイトル: [bug] 発生した問題を短く
+対象: はじむの版またはコミット / OS・CPU / コンパイラ
+再現手順: 1. 空のフォルダで… 2. hajimu repro.jp
+最小コード: （最小の .jp / .haj / .hajimu を添える）
+期待する結果: …
+実際の結果: …
+エラー出力または終了コード: …</code></pre></div>
+<p>機能提案では「何に困っているか」「どんな構文・APIなら解決するか」「パッケージではなく本体に必要な理由」「既存コードへの影響・代替案」を示してください。特定パッケージの不具合はそのリポジトリで報告します。</p>
+<p><a href="https://github.com/ReoShiozawa/hajimu/issues">本体の既存Issue・新規Issue</a>。</p>
+</section>
+<section id="security"><h2>セキュリティ報告と行動規範</h2>
+<blockquote><p><strong>注意:</strong> 悪用可能な脆弱性の詳細は公開Issueに書かないでください。公開の再現コードや実験が利用者に被害を与える可能性がある場合は、非公開経路で報告してください。</p></blockquote>
+<p>公式 <a href="https://github.com/ReoShiozawa/hajimu/blob/main/SECURITY.md">SECURITY.md</a> の手順に従い、GitHubの非公開脆弱性報告が利用できる場合はそこを優先します。それ以外は公式メンテナー <a href="https://github.com/ReoShiozawa">@ReoShiozawa</a> に非公開で相談してください。対象版・再現条件・実際の挙動・影響範囲を添え、秘密情報は公開しません。</p>
+<p>初心者や他言語話者を歓迎し、意見が異なる場合も人格ではなくコード・設計・検証結果に焦点を当てて話します。ハラスメント、差別、無断の個人情報公開は認めません。<a href="https://github.com/ReoShiozawa/hajimu/blob/main/CODE_OF_CONDUCT.md">行動規範の全文</a>。</p>
+</section>
+<section id="license"><h2>ライセンスと配布</h2>
+<p>はじむ本体は <a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a> です。配布条件の全文を確認してください。外部パッケージ、フォント、画像、共有ライブラリ等の権利はそれぞれの条件に従います。</p>
+<p>公式の署名鍵や本番の設定は開発環境に取り込まないでください。公式登録用の配布物・署名・GitHub Release作成は、<a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">公式パッケージ管理・公開手順</a> と保守担当者の確認に従います。自作パッケージを作る場合は <a href="plugins.html">プラグイン開発ガイド</a> を参照してください。</p>
+</section>
+</div></main>
 
-        <section>
-            <h2>貢献の種類</h2>
-            
-            <div class="feature-card">
-                <div class="feature-icon">💻</div>
-                <h3>コード貢献</h3>
-                <p>新機能の実装、バグ修正、パフォーマンス改善など、コードによる貢献。</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">📝</div>
-                <h3>ドキュメント</h3>
-                <p>ドキュメントの追加、改善、翻訳、誤字脱字の修正など。</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🐛</div>
-                <h3>バグ報告</h3>
-                <p>バグの発見と詳細な報告。再現手順の提供。</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">💡</div>
-                <h3>機能提案</h3>
-                <p>新機能のアイデア提案や既存機能の改善案。</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">📚</div>
-                <h3>サンプルコード</h3>
-                <p>実用的なコード例、チュートリアル、ベストプラクティスの共有。</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🔍</div>
-                <h3>コードレビュー</h3>
-                <p>他の人のプルリクエストをレビューし、フィードバックを提供。</p>
-            </div>
-        </section>
-
-        <section>
-            <h2>開発環境のセットアップ</h2>
-            
-            <h3>1. リポジトリのフォーク</h3>
-            <p>GitHubで<a href="https://github.com/ReoShiozawa/hajimu" target="_blank">リポジトリ</a>をフォークします。</p>
-
-            <h3>2. クローン</h3>
-            <div class="code-example">
-<pre>git clone https://github.com/あなたのユーザー名/jp.git
-cd jp</pre>
-            </div>
-
-            <h3>3. ビルド</h3>
-            <div class="code-example">
-<pre>make clean
-make</pre>
-            </div>
-
-            <h3>4. テストの実行</h3>
-            <div class="code-example">
-<pre># すべてのテストを実行
-./nihongo test_all.jp
-
-# 特定のテストを実行
-./nihongo tests/stdlib.jp</pre>
-            </div>
-
-            <h3>5. 開発ブランチの作成</h3>
-            <div class="code-example">
-<pre>git checkout -b 機能名-または-修正内容</pre>
-            </div>
-        </section>
-
-        <section>
-            <h2>コード貢献のプロセス</h2>
-            
-            <h3>ステップ1: Issue を作成または選択</h3>
-            <ul>
-                <li>新機能やバグ修正の前に、<a href="https://github.com/ReoShiozawa/hajimu/issues" target="_blank">GitHub Issues</a>で確認</li>
-                <li>既存のIssueがなければ新規作成</li>
-                <li>作業を開始する前にコメントで意思表示</li>
-            </ul>
-
-            <h3>ステップ2: コードを書く</h3>
-            <ul>
-                <li>既存のコードスタイルに従う</li>
-                <li>コメントは日本語または英語で記述</li>
-                <li>小さく頻繁にコミット</li>
-                <li>意味のあるコミットメッセージを書く</li>
-            </ul>
-
-            <h3>コミットメッセージの規約</h3>
-            <div class="code-example">
-<pre># 形式
-&lt;type&gt;: &lt;subject&gt;
-
-# 例
-feat: リスト内包表記を実装
-fix: 配列の境界チェックを修正
-docs: チュートリアルに非同期処理の説明を追加
-test: 文字列操作のテストケースを追加
-refactor: パーサのコードを整理</pre>
-            </div>
-
-            <p><strong>Type の種類:</strong></p>
-            <ul>
-                <li><code>feat</code>: 新機能</li>
-                <li><code>fix</code>: バグ修正</li>
-                <li><code>docs</code>: ドキュメントのみの変更</li>
-                <li><code>test</code>: テストの追加や修正</li>
-                <li><code>refactor</code>: リファクタリング</li>
-                <li><code>perf</code>: パフォーマンス改善</li>
-                <li><code>chore</code>: ビルドプロセスやツールの変更</li>
-            </ul>
-
-            <h3>ステップ3: テストを追加</h3>
-            <ul>
-                <li>新機能には必ずテストを追加</li>
-                <li>バグ修正には再現テストを追加</li>
-                <li>既存のテストが壊れていないか確認</li>
-            </ul>
-
-            <h3>ステップ4: プルリクエストを作成</h3>
-            <div class="code-example">
-<pre># 変更をプッシュ
-git push origin ブランチ名</pre>
-            </div>
-            <ul>
-                <li>GitHubでプルリクエストを作成</li>
-                <li>変更内容を明確に説明</li>
-                <li>関連するIssue番号を記載（例: Closes #123）</li>
-                <li>スクリーンショットや動作例を添付（該当する場合）</li>
-            </ul>
-
-            <h3>ステップ5: レビューと修正</h3>
-            <ul>
-                <li>メンテナーからのフィードバックに対応</li>
-                <li>CIテストがパスすることを確認</li>
-                <li>必要に応じて修正をコミット</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>コーディングガイドライン</h2>
-            
-            <h3>C言語コード（インタープリタ本体）</h3>
-            <ul>
-                <li>インデント: スペース4つ</li>
-                <li>関数名: スネークケース（例: <code>evaluate_expression</code>）</li>
-                <li>変数名: スネークケース</li>
-                <li>定数: 大文字スネークケース（例: <code>MAX_STACK_SIZE</code>）</li>
-                <li>ポインタ: 型の後ろにアスタリスク（例: <code>char* str</code>）</li>
-                <li>メモリ管理: 必ず<code>free()</code>を対応させる</li>
-                <li>エラーチェック: NULLチェックを忘れない</li>
-            </ul>
-
-            <div class="code-example">
-<pre>// 良い例
-Value* evaluate_expression(ASTNode* node, Environment* env) {
-    if (node == NULL || env == NULL) {
-        return NULL;
-    }
-    
-    // 処理...
-    
-    return result;
-}</pre>
-            </div>
-
-            <h3>はじむコード（サンプルやテスト）</h3>
-            <ul>
-                <li>インデント: スペース4つ</li>
-                <li>変数名: 日本語の名詞（例: <code>合計</code>、<code>ユーザー名</code>）</li>
-                <li>関数名: 日本語の動詞（例: <code>計算する</code>、<code>検証</code>）</li>
-                <li>わかりやすいコメントを書く</li>
-            </ul>
-
-            <div class="code-example">
-<pre>// 良い例
-関数 合計計算(配列):
-    変数 合計 = 0
-    各 数値 を 配列 から
-        合計 = 合計 + 数値
-    終わり
-    戻す 合計
-終わり</pre>
-            </div>
-        </section>
-
-        <section>
-            <h2>テストガイドライン</h2>
-            
-            <h3>テストファイルの配置</h3>
-            <ul>
-                <li><code>tests/</code>: 言語機能のテスト</li>
-                <li><code>examples/</code>: サンプルコード（動作確認も兼ねる）</li>
-            </ul>
-
-            <h3>テストの書き方</h3>
-            <div class="code-example">
-<pre>// tests/new_feature_test.jp
-
-// テスト: 新機能の基本動作
-変数 結果 = 新機能(10, 20)
-もし 結果 != 30 なら
-    表示("エラー: 期待値は30だが", 結果, "が返された")
-終わり
-
-// テスト: エッジケース
-変数 空結果 = 新機能(0, 0)
-もし 空結果 != 0 なら
-    表示("エラー: ゼロケースが失敗")
-終わり
-
-表示("✓ すべてのテストが成功")</pre>
-            </div>
-
-            <h3>テストのベストプラクティス</h3>
-            <ul>
-                <li>1つの機能につき複数のテストケース</li>
-                <li>正常系と異常系の両方をテスト</li>
-                <li>エッジケースを忘れない（空配列、ゼロ、NULL等）</li>
-                <li>テストは独立して実行可能に</li>
-                <li>わかりやすいエラーメッセージ</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>ドキュメント貢献</h2>
-            
-            <h3>ドキュメントの種類</h3>
-            <ul>
-                <li><code>README.md</code>: プロジェクト概要</li>
-                <li><code>docs/TUTORIAL.md</code>: チュートリアル</li>
-                <li><code>docs/REFERENCE.md</code>: 言語リファレンス</li>
-                <li><code>docs/ROADMAP.md</code>: 開発計画</li>
-                <li><code>jp-document/</code>: 公式ウェブサイト</li>
-            </ul>
-
-            <h3>ドキュメント改善のアイデア</h3>
-            <ul>
-                <li>誤字脱字の修正</li>
-                <li>不明瞭な説明の改善</li>
-                <li>コード例の追加</li>
-                <li>図やダイアグラムの追加</li>
-                <li>よくある質問の追加</li>
-                <li>トラブルシューティング情報</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>バグ報告の方法</h2>
-            
-            <h3>良いバグ報告には以下が含まれます：</h3>
-            
-            <h4>1. 明確なタイトル</h4>
-            <p>例: 「配列の境界外アクセスでクラッシュ」</p>
-
-            <h4>2. 環境情報</h4>
-            <ul>
-                <li>OS（macOS 14.0、Ubuntu 22.04等）</li>
-                <li>コンパイラ（GCC 11.4、Clang 14.0等）</li>
-                <li>言語のバージョン（コミットハッシュまたはリリースバージョン）</li>
-            </ul>
-
-            <h4>3. 再現手順</h4>
-            <div class="code-example">
-<pre>1. 以下のコードを test.jp として保存
-2. ./nihongo test.jp を実行
-3. エラーが発生</pre>
-            </div>
-
-            <h4>4. 再現コード</h4>
-            <div class="code-example">
-<pre>// 最小限の再現コード
-変数 配列 = [1, 2, 3]
-表示(配列[10])  // ここでクラッシュ</pre>
-            </div>
-
-            <h4>5. 期待される動作</h4>
-            <p>「エラーメッセージが表示されるべき」</p>
-
-            <h4>6. 実際の動作</h4>
-            <p>「セグメンテーションフォルトで終了」</p>
-
-            <h4>7. エラーメッセージ（あれば）</h4>
-            <div class="code-example">
-<pre>Segmentation fault: 11</pre>
-            </div>
-        </section>
-
-        <section>
-            <h2>機能提案の方法</h2>
-            
-            <h3>良い機能提案には以下が含まれます：</h3>
-
-            <h4>1. 問題の説明</h4>
-            <p>「現在、並列処理のサポートがないため、複数のHTTPリクエストを同時に処理できない」</p>
-
-            <h4>2. 提案する解決策</h4>
-            <p>「スレッドプールまたは軽量なコルーチンを実装する」</p>
-
-            <h4>3. 使用例</h4>
-            <div class="code-example">
-<pre>// 提案する構文
-並列
-    タスク1()
-    タスク2()
-    タスク3()
-待つ  // すべてのタスクが完了するまで待機</pre>
-            </div>
-
-            <h4>4. 代替案（あれば）</h4>
-            <p>「async/awaitの拡張でも実現可能」</p>
-
-            <h4>5. 影響範囲</h4>
-            <p>「既存のコードに影響なし、新しい構文の追加のみ」</p>
-        </section>
-
-        <section>
-            <h2>コミュニティガイドライン</h2>
-            
-            <h3>行動規範</h3>
-            <ul>
-                <li><strong>敬意を持つ:</strong> すべての貢献者を尊重する</li>
-                <li><strong>建設的に:</strong> 批判は建設的に、解決策を提示</li>
-                <li><strong>協力的に:</strong> 他の人を助け、知識を共有</li>
-                <li><strong>忍耐強く:</strong> 初心者にも親切に</li>
-                <li><strong>オープンに:</strong> フィードバックを受け入れる</li>
-            </ul>
-
-            <h3>コミュニケーション</h3>
-            <ul>
-                <li>日本語または英語でコミュニケーション</li>
-                <li>丁寧な言葉遣いを心がける</li>
-                <li>明確で簡潔に伝える</li>
-                <li>絵文字やフォーマットを活用して読みやすく</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>よくある質問</h2>
-            
-            <div class="faq-item">
-                <h3>Q: プログラミング初心者でも貢献できますか？</h3>
-                <p><strong>A:</strong> はい！ドキュメントの誤字修正、サンプルコードの追加、バグ報告など、コードを書かない貢献も大歓迎です。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: どのくらいの規模の変更から貢献できますか？</h3>
-                <p><strong>A:</strong> 1文字の誤字修正でも大歓迎です。小さな改善の積み重ねがプロジェクトを良くします。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: プルリクエストがマージされるまでどのくらいかかりますか？</h3>
-                <p><strong>A:</strong> 通常、数日以内にレビューが行われます。複雑な変更の場合はもう少し時間がかかる場合があります。</p>
-            </div>
-
-            <div class="faq-item">
-                <h3>Q: レビューで修正を求められました。どうすればいいですか？</h3>
-                <p><strong>A:</strong> フィードバックを元に修正し、同じブランチにコミットしてプッシュしてください。プルリクエストは自動的に更新されます。</p>
-            </div>
-        </section>
-
-        <section class="cta">
-            <h2>さあ、貢献を始めましょう！</h2>
-            <p>あなたの貢献がこの言語を育てます。</p>
-            <div class="cta-buttons">
-                <a href="https://github.com/ReoShiozawa/hajimu" class="btn btn-primary" target="_blank">GitHubで始める</a>
-                <a href="https://github.com/ReoShiozawa/hajimu/issues" class="btn btn-secondary" target="_blank">Issue を見る</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
+<footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h4>はじむについて</h4>
-                <ul>
-                    <li><a href="../index.html#features">特徴</a></li>
-                    <li><a href="reference.html">ドキュメント</a></li>
-                    <li><a href="guide.html">ダウンロード</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>リソース</h4>
-                <ul>
-                    <li><a href="guide.html">チュートリアル</a></li>
-                    <li><a href="reference.html">API リファレンス</a></li>
-                    <li><a href="examples.html">コード例</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>コミュニティ</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/issues" target="_blank">Issue Tracker</a></li>
-                    <li><a href="contributing.html">貢献ガイド</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>法的情報</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE" target="_blank">MIT ライセンス</a></li>
-                    <li><a href="#">プライバシーポリシー</a></li>
-                </ul>
-            </div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.about">はじむについて</p><ul><li><a href="../index.html#features">言語の特徴</a></li><li><a href="guide.html">インストール</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.resources">ドキュメント</p><ul><li><a href="guide.html" data-i18n="footer.tutorial">入門ガイド</a></li><li><a href="reference.html" data-i18n="footer.api">リファレンス</a></li><li><a href="packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li><li><a href="examples.html" data-i18n="footer.codeex">コード例</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.community">コミュニティ</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu">GitHub</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues</a></li><li><a href="contributing.html" data-i18n="footer.contrib">貢献する</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.legal">ライセンス</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></li><li><a href="https://github.com/ReoShiozawa/hajimu-document">Documentation repository</a></li><li><a href="https://github.com/ReoShiozawa/hajimu_sample">Sample code</a></li></ul></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 はじむプロジェクト</p>
-        </div>
+        <div class="footer-bottom"><p>© 2024–2026 Hajimu Project / Reo Shiozawa</p></div>
     </footer>
 
     <button id="scroll-top" title="トップに戻る">↑</button>
     
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/search-index.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

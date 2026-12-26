@@ -4,328 +4,486 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>始めるガイド / Get Started - はじむ</title>
+    <meta name="description" content="はじむ v1.5.2 のインストール、最初のプログラムから関数・データ構造・実践・パッケージ利用まで。">
+    <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
     <noscript>
         <style>body { opacity: 1 !important; }</style>
     </noscript>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://reoshiozawa.github.io/hajimu-document/pages/guide.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="はじむ公式ドキュメント">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/guide.html">
+    <meta property="og:title" content="始めるガイド / Get Started - はじむ">
+    <meta property="og:description" content="はじむ v1.5.2 のインストール、最初のプログラムから関数・データ構造・実践・パッケージ利用まで。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="始めるガイド / Get Started - はじむ">
+    <meta name="twitter:description" content="はじむ v1.5.2 のインストール、最初のプログラムから関数・データ構造・実践・パッケージ利用まで。">
 </head>
 <body class="page-loading">
+    <a class="skip-link" href="#top">本文へ移動</a>
     <header>
         <div class="header-content">
-            <a href="../index.html" class="logo">
-                <span class="logo-icon">始</span>
-                <span>はじむ</span>
-            </a>
-            <button class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav>
+            <a href="../index.html" class="logo"><span class="logo-icon" aria-hidden="true">始</span><span>はじむ</span></a>
+            <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+            <nav id="site-navigation" aria-label="メインナビゲーション">
                 <a href="../index.html" data-i18n="nav.home">ホーム</a>
-                <a href="guide.html" class="active" data-i18n="nav.guide">始める</a>
+                <a href="guide.html" class="active" aria-current="page" data-i18n="nav.guide">始める</a>
                 <a href="reference.html" data-i18n="nav.reference">リファレンス</a>
-                <a href="examples.html" data-i18n="nav.examples">例</a>
-                <a href="gui.html">GUI</a>
                 <a href="packages.html" data-i18n="nav.packages">パッケージ</a>
+                <a href="examples.html" data-i18n="nav.examples">作例</a>
+                <a href="gui.html">GUI</a>
                 <a href="plugins.html" data-i18n="nav.plugins">プラグイン開発</a>
                 <a href="faq.html" data-i18n="nav.faq">FAQ</a>
                 <a href="contributing.html" data-i18n="nav.contribute">貢献</a>
-                <a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a>
-                <button id="lang-toggle" class="lang-toggle" data-i18n="lang.toggle">🇺🇸 English</button>
+                <a href="https://github.com/ReoShiozawa/hajimu">GitHub</a>
+                <button id="lang-toggle" class="lang-toggle" type="button" data-i18n="lang.toggle">English</button>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="top">
         <div class="page-section">
-            <h2 data-i18n="guide.title">始めるガイド</h2>
-            
-            <!-- インストール -->
-            <section>
-                <h3 data-i18n="guide.s1">1. インストール</h3>
-                
-                <h4>macOS / Linux</h4>
-                <p data-i18n="guide.s1.desc">GitHubからソースコードをクローンして、ビルドしてください。</p>
-                <div class="code-example">
-<pre>$ git clone https://github.com/ReoShiozawa/hajimu.git
-$ cd hajimu
-$ make
-$ sudo make install</pre>
-                </div>
+<h1><span class="i18n-ja-inline">はじむを始める</span><span class="i18n-en-inline">Get started with Hajimu</span></h1>
+<p><span class="i18n-ja-inline">対象：<strong>はじむ v1.5.2</strong>。日本語で最初の一行を書き、データ・関数・実用プログラムへ進みます。</span><span class="i18n-en-inline">For <strong>Hajimu v1.5.2</strong>. Start with one line, then learn data, functions and practical programs.</span></p>
+<p><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/releases/tag/v1.5.2"><span class="i18n-ja-inline">v1.5.2 リリースノート</span><span class="i18n-en-inline">v1.5.2 release notes</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/releases/tag/v1.5.2"><span class="i18n-ja-inline">v1.5.2 リリースノート</span><span class="i18n-en-inline">v1.5.2 release notes</span></a></span></p>
 
-                <h4 data-i18n="guide.req">要件</h4>
-                <ul>
-                    <li>GCC 9.0+ または Clang 10.0+</li>
-                    <li>Make</li>
-                    <li>標準ライブラリ（libcurl, libpthread）</li>
-                    <li>Windows 配布物を作る場合: MinGW-w64, NSIS</li>
-                </ul>
+<div role="navigation" aria-label="目次 / Contents" class="sidebar"><h2><span class="i18n-ja-inline">目次</span><span class="i18n-en-inline">Contents</span></h2>
+<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 .8rem"><li><a href="#install"><span class="i18n-ja-inline">1. インストール</span><span class="i18n-en-inline">1. Install</span></a></li>
+<li><a href="#first-program"><span class="i18n-ja-inline">2. はじめてのプログラム</span><span class="i18n-en-inline">2. First program</span></a></li>
+<li><a href="#values"><span class="i18n-ja-inline">3. 値と変数</span><span class="i18n-en-inline">3. Values and variables</span></a></li>
+<li><a href="#input"><span class="i18n-ja-inline">4. 入力を受け取る</span><span class="i18n-en-inline">4. Read input</span></a></li>
+<li><a href="#control"><span class="i18n-ja-inline">5. 条件分岐と繰り返し</span><span class="i18n-en-inline">5. Conditions and loops</span></a></li>
+<li><a href="#functions"><span class="i18n-ja-inline">6. 関数に分ける</span><span class="i18n-en-inline">6. Functions</span></a></li>
+<li><a href="#collections"><span class="i18n-ja-inline">7. 配列・辞書・文字列</span><span class="i18n-en-inline">7. Arrays, dictionaries and strings</span></a></li>
+<li><a href="#classes"><span class="i18n-ja-inline">8. クラスとオブジェクト</span><span class="i18n-en-inline">8. Classes and objects</span></a></li>
+<li><a href="#practice"><span class="i18n-ja-inline">9. 小さな実用プログラム</span><span class="i18n-en-inline">9. A small practical program</span></a></li>
+<li><a href="#modules"><span class="i18n-ja-inline">10. ファイルを使う・処理を分割する</span><span class="i18n-en-inline">10. Files and modules</span></a></li>
+<li><a href="#debug"><span class="i18n-ja-inline">11. エラーを読み、テストする</span><span class="i18n-en-inline">11. Handle errors and test</span></a></li>
+<li><a href="#packages"><span class="i18n-ja-inline">12. パッケージを導入する</span><span class="i18n-en-inline">12. Add packages</span></a></li>
+<li><a href="#next"><span class="i18n-ja-inline">13. 次に学ぶこと</span><span class="i18n-en-inline">13. Continue learning</span></a></li>
+</ul>
+</div>
 
-                <h4 data-i18n="guide.verify">検証</h4>
-                <p data-i18n="guide.verify.desc">インストール後、以下のコマンドで動作確認してください。</p>
-                <div class="code-example">
-<pre>$ hajimu --version
-日本語プログラミング言語 v1.4.0</pre>
-                </div>
-            </section>
+<section id="install"><h2><span class="i18n-ja-inline">1. インストール</span><span class="i18n-en-inline">1. Install</span></h2>
 
-            <!-- はじめてのプログラム -->
-            <section>
-                <h3 data-i18n="guide.s2">2. はじめてのプログラム</h3>
+<p><span class="i18n-ja-inline">まず <strong>OSとCPUに合う実行ファイル</strong> を入手します。v1.5.2 の公式配布物は <a href='https://github.com/ReoShiozawa/hajimu/releases/tag/v1.5.2'>Releases</a> にあります。学習だけならパッケージやコンパイラは必須ではありません。</span><span class="i18n-en-inline">Start with a runtime for your <strong>OS and CPU</strong>. The <a href='https://github.com/ReoShiozawa/hajimu/releases/tag/v1.5.2'>v1.5.2 release</a> includes binaries. A compiler and external packages are not needed for introductory examples.</span></p>
+<h3><span class="i18n-ja-inline">OS別の選択</span><span class="i18n-en-inline">Choose your platform</span></h3>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">環境</span><span class="i18n-en-inline">Platform</span></th><th scope="col"><span class="i18n-ja-inline">公式配布物</span><span class="i18n-en-inline">Release asset</span></th><th scope="col"><span class="i18n-ja-inline">実行のしかた</span><span class="i18n-en-inline">How to run</span></th></tr>
+</thead><tbody><tr><td><code>macOS / arm64</code></td><td><code>nihongo-macos-arm64</code></td><td><span class="i18n-ja-inline">Apple Silicon。実行権限を付ける。</span><span class="i18n-en-inline">Apple Silicon. Make the binary executable.</span></td></tr>
+<tr><td><code>macOS / x64</code></td><td><code>nihongo-macos-x64</code></td><td><span class="i18n-ja-inline">Intel Mac。実行権限を付ける。</span><span class="i18n-en-inline">Intel Mac. Make the binary executable.</span></td></tr>
+<tr><td><code>Linux / x64</code></td><td><code>nihongo-linux-x64</code></td><td><span class="i18n-ja-inline">対応するランタイム環境で使用。</span><span class="i18n-en-inline">Use a compatible Linux runtime environment.</span></td></tr>
+<tr><td><code>Windows / x64</code></td><td><code>hajimu_setup.exe</code> / <code>hajimu-windows-x64.zip</code></td><td><span class="i18n-ja-inline">インストーラー推奨。ZIPはDLL等も含めて展開。</span><span class="i18n-en-inline">Prefer the installer. Extract the entire ZIP, including DLLs.</span></td></tr>
+</tbody></table>
+</div>
+<h3><span class="i18n-ja-inline">macOS / Linux（Homebrew）</span><span class="i18n-en-inline">macOS / Linux (Homebrew)</span></h3>
+<div class="code-example" data-language="shell"><pre>brew tap ReoShiozawa/hajimu
+brew install hajimu
+hajimu --version</pre></div>
+<p><span class="i18n-ja-inline">Homebrewを使わない場合は上表のバイナリと対応する <code>.sha256</code> を同じフォルダーに保存し、SHA-256を照合してから実行します。以下はApple Silicon Macの例です。</span><span class="i18n-en-inline">Without Homebrew, download both the binary and its matching <code>.sha256</code> into one folder. Verify the SHA-256 before executing. The following commands are for an Apple Silicon Mac.</span></p>
+<div class="code-example" data-language="shell"><pre>shasum -a 256 -c nihongo-macos-arm64.sha256
+chmod +x nihongo-macos-arm64
+./nihongo-macos-arm64 --version</pre></div>
+<p><span class="i18n-ja-inline">Linuxでは <code>sha256sum -c nihongo-linux-x64.sha256</code> を使用します。Windowsは公式インストーラー完了後、新しいターミナルで <code>hajimu --version</code>。ZIPの実行ファイルだけを単独で移動しないでください。信頼できない配布元から実行ファイルを取得しないでください。</span><span class="i18n-en-inline">On Linux, use <code>sha256sum -c nihongo-linux-x64.sha256</code>. On Windows, after installing, open a new terminal and run <code>hajimu --version</code>. Do not move only the executable from the ZIP or trust unofficial binaries.</span></p>
+<h3><span class="i18n-ja-inline">バージョンを確認</span><span class="i18n-en-inline">Verify the version</span></h3>
+<div class="code-example" data-language="text"><pre>日本語プログラミング言語 v1.5.2</pre></div>
+<p><span class="i18n-ja-inline">インストール済みコマンドは通常 <code>hajimu</code>。以降の例はこの表記です。ソースビルド時の <code>./nihongo</code>、ダウンロードした実行ファイルのパスでも同様に実行できます。</span><span class="i18n-en-inline">The installed command is usually <code>hajimu</code>, used below. A locally built <code>./nihongo</code> or a path to the downloaded binary works as well.</span></p>
+<details><summary><span class="i18n-ja-inline">ソースからビルドする（開発者向け）</span><span class="i18n-en-inline">Build from source (developers)</span></summary><p><span class="i18n-ja-inline">Cコンパイラ（C11対応）、make、Git、libcurl等のビルド依存が必要です。OS別の要件は公式Makefileを参照してください。</span><span class="i18n-en-inline">You need a C11 compiler, make, Git and build dependencies such as libcurl. See the official Makefile for platform-specific requirements.</span></p>
+<div class="code-example" data-language="shell"><pre>git clone --branch v1.5.2 https://github.com/ReoShiozawa/hajimu.git
+cd hajimu
+make
+./nihongo --version
+./nihongo examples/english_basic.jp</pre></div>
+<p><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/Makefile"><span class="i18n-ja-inline">公式Makefile</span><span class="i18n-en-inline">Official Makefile</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/Makefile"><span class="i18n-ja-inline">公式Makefile</span><span class="i18n-en-inline">Official Makefile</span></a></span></p>
+</details>
+<p><span class="i18n-ja-inline">パッケージを使うとき、Git・署名検証用OpenSSL・プラグイン固有のランタイムが必要になる場合があります。ブラウザー向けWASMとネイティブ実行環境は異なります。</span><span class="i18n-en-inline">Packages may require Git, OpenSSL for signature checks and package-specific runtime libraries. Browser WASM and native runtimes differ.</span></p>
 
-                <p data-i18n-html="guide.s2.desc1">テキストエディタで <code>hello.jp</code> というファイルを作成し、以下のコードを入力してください。英語 alias を中心に書く場合は <code>hello.haj</code> や <code>hello.hajimu</code> も使えます。</p>
-                <div class="code-example">
-<pre>表示("こんにちは、世界！")</pre>
-                </div>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                <p data-i18n="guide.s2.desc2">次に、コマンドラインで以下を実行します。</p>
-                <div class="code-example">
-<pre>$ nihongo hello.jp
-こんにちは、世界！</pre>
-                </div>
+<section id="first-program"><h2><span class="i18n-ja-inline">2. はじめてのプログラム</span><span class="i18n-en-inline">2. First program</span></h2>
 
-                <p data-i18n="guide.s2.congrats">おめでとうございます！最初のプログラムが完成しました。</p>
-
-                <h4>英語 alias で書く場合</h4>
-                <p><code>function</code>、<code>var</code>、<code>if</code>、<code>for</code>、<code>return</code>、<code>print</code> などの英語 alias も使えます。</p>
-                <div class="code-example">
-<pre>function greet(name):
-    print("Hello, " + name)
+<p><span class="i18n-ja-inline">UTF-8で <code>hello.jp</code> を保存します。コードブロックの <code>表示</code> は文字列を画面に出力する組み込み関数です。</span><span class="i18n-en-inline">Save <code>hello.jp</code> in UTF-8. <code>表示</code> is a built-in function that prints a value.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="hello" data-example-output="こんにちは、世界！">表示(&quot;こんにちは、世界！&quot;)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>こんにちは、世界！</pre></div>
+</details>
+<div class="code-example" data-language="shell"><pre>hajimu hello.jp</pre></div>
+<p><span class="i18n-ja-inline">ターミナルを保存先フォルダーに開いて実行してください。ファイル名に空白がある場合は引用符で囲みます。拡張子は <code>.jp</code>、<code>.haj</code>、<code>.hajimu</code> のいずれも使えます。</span><span class="i18n-en-inline">Run the command in the file's folder. Quote file paths that contain spaces. Supported extensions are <code>.jp</code>, <code>.haj</code> and <code>.hajimu</code>.</span></p>
+<h3><span class="i18n-ja-inline">英語のキーワードでも書く</span><span class="i18n-en-inline">Use English aliases</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="hello_en" data-example-output="Hello, Hajimu">function greet(name):
+    print(&quot;Hello, &quot; + name)
 end
+greet(&quot;Hajimu&quot;)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>Hello, Hajimu</pre></div>
+</details>
+<p><span class="i18n-ja-inline">この例を <code>hello.haj</code> として保存し、<code>hajimu hello.haj</code> で実行します。日本語と英語は同じ処理系の構文で、混在可能です。英語はPythonの完全互換ではありません。</span><span class="i18n-en-inline">Save this as <code>hello.haj</code>, then run <code>hajimu hello.haj</code>. Japanese and English aliases share the same runtime and can be mixed. English aliases do not make Hajimu Python-compatible.</span></p>
+<p><span class="i18n-ja-inline">ファイルを指定せずに <code>hajimu</code> を起動するとREPLになります。一行ずつ式を試せます。まとまったプログラムはファイルへ保存するのがおすすめです。<a href="reference.html#cli"><span class="i18n-ja-inline">CLIの詳細</span><span class="i18n-en-inline">CLI reference</span></a>。</span><span class="i18n-en-inline">Running <code>hajimu</code> without a file enters the REPL. Try expressions interactively; save longer programs in files. See the <a href="reference.html#cli"><span class="i18n-ja-inline">CLIの詳細</span><span class="i18n-en-inline">CLI reference</span></a>.</span></p>
 
-greet("Hajimu")</pre>
-                </div>
-            </section>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-            <!-- 基本概念 -->
-            <section>
-                <h3 data-i18n="guide.s3">3. 基本概念</h3>
+<section id="values"><h2><span class="i18n-ja-inline">3. 値と変数</span><span class="i18n-en-inline">3. Values and variables</span></h2>
 
-                <h4>変数</h4>
-                <p>変数は値を保存する箱のようなものです。<code>変数</code>キーワードで宣言します。</p>
-                <div class="code-example">
-<pre>変数 名前 = "太郎"
-変数 年齢 = 25
-表示(名前)
-表示(年齢)</pre>
-                </div>
+<p><span class="i18n-ja-inline">変数は値に名前を付け、後から再代入できます。定数は再代入できません。名前に予約語（<code>配列</code>等）や保護された組み込み名（<code>print</code>等）は使わないでください。</span><span class="i18n-en-inline">Variables bind values and can be reassigned; constants cannot. Avoid reserved keywords (such as <code>配列</code>) and protected built-in names (such as <code>print</code>).</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="variables" data-example-output="太郎 75 100">変数 名前 = &quot;太郎&quot;
+変数 点数 = 70
+定数 満点 = 100
+点数 += 5
+表示(名前, 点数, 満点)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>太郎 75 100</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">主なデータ型</span><span class="i18n-en-inline">Core data types</span></h3>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col"><span class="i18n-ja-inline">種類</span><span class="i18n-en-inline">Kind</span></th><th scope="col"><span class="i18n-ja-inline">値の例</span><span class="i18n-en-inline">Example</span></th><th scope="col"><span class="i18n-ja-inline">用途</span><span class="i18n-en-inline">Purpose</span></th></tr>
+</thead><tbody><tr><td><span class="i18n-ja-inline">数値</span><span class="i18n-en-inline">Number</span></td><td><code>42, 3.14</code></td><td><span class="i18n-ja-inline">計算・測定</span><span class="i18n-en-inline">Arithmetic and measurements</span></td></tr>
+<tr><td><span class="i18n-ja-inline">文字列</span><span class="i18n-en-inline">String</span></td><td><code>&quot;太郎&quot;</code></td><td><span class="i18n-ja-inline">テキスト</span><span class="i18n-en-inline">Text</span></td></tr>
+<tr><td><span class="i18n-ja-inline">真偽値</span><span class="i18n-en-inline">Boolean</span></td><td><code>真 / 偽 / true / false</code></td><td><span class="i18n-ja-inline">条件</span><span class="i18n-en-inline">Conditions</span></td></tr>
+<tr><td><span class="i18n-ja-inline">配列</span><span class="i18n-en-inline">Array</span></td><td><code>[1, 2, 3]</code></td><td><span class="i18n-ja-inline">順序のある複数値</span><span class="i18n-en-inline">Ordered values</span></td></tr>
+<tr><td><span class="i18n-ja-inline">辞書</span><span class="i18n-en-inline">Dictionary</span></td><td><code>{&quot;名前&quot;:&quot;太郎&quot;}</code></td><td><span class="i18n-ja-inline">名前と値を対応付ける</span><span class="i18n-en-inline">Key/value data</span></td></tr>
+<tr><td><span class="i18n-ja-inline">無</span><span class="i18n-en-inline">Null</span></td><td><code>無 / null</code></td><td><span class="i18n-ja-inline">値がないこと</span><span class="i18n-en-inline">Absence of a value</span></td></tr>
+</tbody></table>
+</div>
+<p><span class="i18n-ja-inline">値には動的な型があります。整数性を持つ数値と小数値は型確認で区別できます。<code>typeof</code> は値の型名を返します。</span><span class="i18n-en-inline">Values have dynamic types. Numeric values preserve an integer distinction. <code>typeof</code> reports the runtime type name.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="types" data-example-output="整数&#10;文字列&#10;真偽&#10;配列&#10;辞書&#10;null&#10;3.5&#10;6">変数 値 = 42
+表示(typeof(値))
+表示(typeof(&quot;文字&quot;))
+表示(typeof(真))
+表示(typeof([1, 2]))
+表示(typeof({&quot;名前&quot;: &quot;太郎&quot;}))
+表示(typeof(無))
+表示(文字列化(3.5))
+表示(数値化(&quot;5&quot;) + 1)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>整数
+文字列
+真偽
+配列
+辞書
+null
+3.5
+6</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">計算と比較</span><span class="i18n-en-inline">Arithmetic and comparisons</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="arithmetic" data-example-output="3.33333&#10;8&#10;1&#10;14&#10;20">表示(10 / 3)
+表示(2 ** 3)
+表示(10 % 3)
+表示(2 + 3 * 4)
+表示((2 + 3) * 4)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>3.33333
+8
+1
+14
+20</pre></div>
+</details>
+<p><span class="i18n-ja-inline"><code>/</code> は小数も返す除算です。<code>**</code> がべき乗で、<code>%</code> は剰余。比較演算 <code>&gt;=</code>、<code>==</code> 等は真偽値になります。代入の <code>=</code> と等価比較の <code>==</code> を区別します。</span><span class="i18n-en-inline">Division <code>/</code> may return a fraction; <code>**</code> is exponentiation and <code>%</code> is the remainder. Comparisons return booleans. Assignment <code>=</code> is different from equality <code>==</code>.</span></p>
 
-                <h4>データ型</h4>
-                <p>主なデータ型は以下の通りです。</p>
-                <div class="code-example">
-<pre>// 数値
-変数 整数 = 42
-変数 小数 = 3.14
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-// 文字列
-変数 文字 = "こんにちは"
+<section id="input"><h2><span class="i18n-ja-inline">4. 入力を受け取る</span><span class="i18n-en-inline">4. Read input</span></h2>
 
-// 真偽値
-変数 フラグ = 真
+<p><span class="i18n-ja-inline"><code>入力()</code> は端末から文字列を受け取ります。数値として計算するには <code>数値化</code> を使用します。変換できない値は <code>無</code> になる場合があります。</span><span class="i18n-en-inline"><code>入力()</code> reads a string from the terminal. Use <code>数値化</code> (<code>to_number</code>) for arithmetic; invalid input may return <code>null</code>.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="input" data-example-output="名前: こんにちは、花子" data-example-stdin="花子&#10;">変数 名前 = 入力(&quot;名前: &quot;)
+表示(&quot;こんにちは、&quot; + 名前)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>名前: こんにちは、花子</pre></div>
+</details>
+<p><span class="i18n-ja-inline">上の実行例では入力として「花子」を渡しています。</span><span class="i18n-en-inline">The result above was run with 花子 as input.</span></p>
+<p><span class="i18n-ja-inline">入力値の型と範囲を確認してから計算する習慣をつけましょう。外部データをそのままコマンドとして実行してはいけません。</span><span class="i18n-en-inline">Validate input type and range before arithmetic. Never execute untrusted input as a shell command.</span></p>
 
-// 配列
-変数 配列 = [1, 2, 3]
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-// 辞書
-変数 辞書 = {"キー": "値"}</pre>
-                </div>
+<section id="control"><h2><span class="i18n-ja-inline">5. 条件分岐と繰り返し</span><span class="i18n-en-inline">5. Conditions and loops</span></h2>
 
-                <h4>演算</h4>
-                <p>算術演算、比較、論理演算が使用できます。</p>
-                <div class="code-example">
-<pre>// 算術演算
-変数 a = 10
-変数 b = 3
-表示(a + b)  // → 13
-表示(a - b)  // → 7
-表示(a * b)  // → 30
-表示(a / b)  // → 3
-表示(a % b)  // → 1
-
-// 比較
-表示(a > b)   // → 真
-表示(a == 10) // → 真
-
-// 論理演算
-変数 x = 5
-表示(x > 3 かつ x &lt; 10)  // → 真
-表示(x &lt; 3 または x > 10) // → 偽</pre>
-                </div>
-            </section>
-
-            <!-- 制御構造 -->
-            <section>
-                <h3 data-i18n="guide.s4">4. 制御構造</h3>
-
-                <h4>条件分岐</h4>
-                <p>コードを条件に応じて分岐させることができます。</p>
-                <div class="code-example">
-<pre>変数 点数 = 85
-
-もし 点数 >= 90 なら
-    表示("優秀です")
-それ以外 もし 点数 >= 70 なら
-    表示("合格です")
+<p><span class="i18n-ja-inline">条件が真ならそのブロックを実行し、偽なら次の条件またはそれ以外のブロックを選びます。<code>それ以外もし</code> は空白なしで一つのキーワードです。</span><span class="i18n-en-inline">A true condition selects its block. Otherwise the following condition or else block is tested. <code>それ以外もし</code> is a single keyword with no space.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="if" data-example-output="良">変数 点数 = 85
+もし 点数 &gt;= 90 なら
+    表示(&quot;優&quot;)
+それ以外もし 点数 &gt;= 70 なら
+    表示(&quot;良&quot;)
 それ以外
-    表示("不合格です")
-終わり</pre>
-                </div>
-
-                <h4>ループ</h4>
-                <p>繰り返し処理ができます。</p>
-                <div class="code-example">
-<pre>// while ループ
-変数 i = 0
-繰り返す i &lt; 5:
+    表示(&quot;再挑戦&quot;)
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>良</pre></div>
+</details>
+<p><span class="i18n-ja-inline">条件ループは条件が真の間だけ反復します。範囲ループ <code>i を 1 から 3 繰り返す</code> は両端を含みます。<code>for item in 配列:</code> は各要素を一つずつ処理します。</span><span class="i18n-en-inline">A condition loop repeats while its condition is true. The counting loop <code>i を 1 から 3 繰り返す</code> includes both endpoints. <code>for item in items:</code> iterates the elements.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="loops" data-example-output="3&#10;1&#10;2&#10;3&#10;赤&#10;青">変数 合計 = 0
+条件 合計 &lt; 3 の間
+    合計 += 1
+終わり
+表示(合計)
+i を 1 から 3 繰り返す
     表示(i)
-    i = i + 1
 終わり
+for item in [&quot;赤&quot;, &quot;青&quot;]:
+    表示(item)
+end</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>3
+1
+2
+3
+赤
+青</pre></div>
+</details>
+<p><span class="i18n-ja-inline">点数一覧から平均を求める例です。最初に合計を0にし、要素を1つずつ加え、要素数で割っています。</span><span class="i18n-en-inline">Compute an average by starting at zero, accumulating each score, then dividing by the number of elements.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="foreach" data-example-output="78.3333">var scores = [80, 65, 90]
+var total = 0
+for score in scores:
+    total += score
+end
+print(total / len(scores))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>78.3333</pre></div>
+</details>
+<p><span class="i18n-ja-inline">空配列の平均を求めるとゼロ除算になるため、実務コードでは要素数が0でないことを確認します。</span><span class="i18n-en-inline">In real code, check that the array is nonempty before dividing.</span></p>
 
-// for ループ
-繰り返す j から 0 まで 5:
-    表示(j)
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="functions"><h2><span class="i18n-ja-inline">6. 関数に分ける</span><span class="i18n-en-inline">6. Functions</span></h2>
+
+<p><span class="i18n-ja-inline">関数は処理に名前を与え、必要な値を引数として受け取り、戻り値を返します。既定値がある引数は省略できます。</span><span class="i18n-en-inline">A function names a reusable operation, accepts arguments and returns a result. Arguments with defaults may be omitted.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="function" data-example-output="こんにちは、ゲスト&#10;こんにちは、太郎">関数 挨拶(名前 = &quot;ゲスト&quot;):
+    戻す &quot;こんにちは、&quot; + 名前
 終わり
-
-// 配列のループ
-変数 配列 = ["りんご", "みかん", "ぶどう"]
-各 果物 を 配列 の中:
-    表示(果物)
-終わり</pre>
-                </div>
-            </section>
-
-            <!-- 関数 -->
-            <section>
-                <h3 data-i18n="guide.s5">5. 関数</h3>
-
-                <p>コードを再利用可能な関数として定義できます。</p>
-                <div class="code-example">
-<pre>// 関数定義
-関数 挨拶(名前):
-    表示("こんにちは、" + 名前)
+表示(挨拶())
+表示(挨拶(&quot;太郎&quot;))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>こんにちは、ゲスト
+こんにちは、太郎</pre></div>
+</details>
+<p><span class="i18n-ja-inline">型注釈は任意です。動的な型が基本ですが、引数や結果の想定型を文法として表現できます。v1.5.2では型注釈がすべての不一致を拒否するわけではないため、入力検査も行います。</span><span class="i18n-en-inline">Type annotations are optional. The language is dynamically typed, but annotations express expected types. v1.5.2 annotations do not reject every mismatch; validate input explicitly.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="typed" data-example-output="24">関数 二倍(数 は 数値) は 数値:
+    戻す 数 * 2
 終わり
+表示(二倍(12))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>24</pre></div>
+</details>
+<p><span class="i18n-ja-inline">可変長引数、ラムダ、クロージャなどは <a href="reference.html#functions"><span class="i18n-ja-inline">関数リファレンス</span><span class="i18n-en-inline">function reference</span></a> へ。</span><span class="i18n-en-inline">See the <a href="reference.html#functions"><span class="i18n-ja-inline">関数リファレンス</span><span class="i18n-en-inline">function reference</span></a> for variadic arguments, lambdas and closures.</span></p>
 
-// 関数呼び出し
-挨拶("太郎")
-挨拶("花子")
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-// 戻り値
-関数 足す(a, b):
-    戻す a + b
-終わり
+<section id="collections"><h2><span class="i18n-ja-inline">7. 配列・辞書・文字列</span><span class="i18n-en-inline">7. Arrays, dictionaries and strings</span></h2>
 
-変数 結果 = 足す(3, 5)
-表示(結果)  // → 8</pre>
-                </div>
-            </section>
+<h3><span class="i18n-ja-inline">配列：順序を持つ値の一覧</span><span class="i18n-en-inline">Arrays: ordered values</span></h3>
+<p><span class="i18n-ja-inline">添字は0から始まり、通常の配列は負の添字で末尾側も参照できます。<code>追加</code> は末尾に要素を加え、<code>末尾削除</code> は削除した値を返します。</span><span class="i18n-en-inline">Array indices start at zero; negative indexing addresses elements from the end. <code>append</code> adds an element and <code>pop</code> removes and returns the last element.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="array" data-example-output="70 90&#10;[70, 85, 90, 100]&#10;100&#10;4&#10;[70, 85]">変数 得点 = [70, 80, 90]
+表示(得点[0], 得点[-1])
+追加(得点, 100)
+得点[1] = 85
+表示(得点)
+表示(末尾削除(得点))
+表示(長さ(得点))
+表示(スライス(得点, 0, 2))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>70 90
+[70, 85, 90, 100]
+100
+4
+[70, 85]</pre></div>
+</details>
+<p><span class="i18n-ja-inline">内包表記は元の配列から新しい配列を作ります。最後の <code>もし</code> は抽出条件で、省略できます。英語 alias を使った同じ構文は <code>[式 to 変数 from 配列]</code> です（Python形式ではありません）。</span><span class="i18n-en-inline">A comprehension creates a new array. Its trailing <code>もし</code> condition is optional. English aliases use <code>[expression to variable from array]</code>, not Python's syntax.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="comprehension" data-example-output="[4, 16]&#10;[2, 4, 6, 8, 10]">変数 数列 = [1, 2, 3, 4, 5]
+変数 二乗 = [n * n を n から 数列 もし n % 2 == 0]
+表示(二乗)
+変数 doubled = [n * 2 to n from 数列]
+表示(doubled)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>[4, 16]
+[2, 4, 6, 8, 10]</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">辞書：キーと値を対応させる</span><span class="i18n-en-inline">Dictionaries: key/value pairs</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="dictionary" data-example-output="太郎&#10;90&#10;真&#10;偽&#10;[名前, 点数, 学年]&#10;[太郎, 90, 3]">変数 生徒 = {&quot;名前&quot;: &quot;太郎&quot;, &quot;点数&quot;: 85}
+表示(生徒[&quot;名前&quot;])
+生徒[&quot;点数&quot;] = 90
+生徒[&quot;学年&quot;] = 3
+表示(生徒[&quot;点数&quot;])
+表示(含む(生徒, &quot;学年&quot;))
+表示(含む(生徒, &quot;住所&quot;))
+表示(キー(生徒))
+表示(値一覧(生徒))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>太郎
+90
+真
+偽
+[名前, 点数, 学年]
+[太郎, 90, 3]</pre></div>
+</details>
+<p><span class="i18n-ja-inline">辞書にキーがあるかは <code>含む</code> で確かめ、要素数は <code>長さ(キー(辞書値))</code> とします。</span><span class="i18n-en-inline">Use <code>has</code> to test whether a dictionary contains a key, and <code>len(keys(record))</code> to count its keys.</span></p>
+<h3><span class="i18n-ja-inline">文字列：読みやすいテキストを作る</span><span class="i18n-en-inline">Strings: build readable text</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="strings" data-example-output="5&#10;こ は&#10;んにち&#10;さようにちは&#10;a-b-c&#10;花子さん、3回目">変数 文 = &quot;こんにちは&quot;
+表示(長さ(文))
+表示(文[0], 文[-1])
+表示(部分文字列(文, 1, 3))
+表示(置換(文, &quot;こん&quot;, &quot;さよう&quot;))
+表示(結合(分割(&quot;a,b,c&quot;, &quot;,&quot;), &quot;-&quot;))
+変数 名前 = &quot;花子&quot;
+表示(&quot;{名前}さん、{1 + 2}回目&quot;)</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>5
+こ は
+んにち
+さようにちは
+a-b-c
+花子さん、3回目</pre></div>
+</details>
+<p><span class="i18n-ja-inline">日本語文字列の <code>長さ</code> と添字はUnicode文字単位です。<code>部分文字列</code> の第3引数は取り出す文字数です。</span><span class="i18n-en-inline">String <code>len</code> and indexing use Unicode characters. The third <code>substring</code> argument is a character count.</span></p>
 
-            <!-- 配列とリスト内包表記 -->
-            <section>
-                <h3 data-i18n="guide.s6">6. 配列とリスト内包表記</h3>
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-                <h4>配列操作</h4>
-                <div class="code-example">
-<pre>変数 配列 = [1, 2, 3]
+<section id="classes"><h2><span class="i18n-ja-inline">8. クラスとオブジェクト</span><span class="i18n-en-inline">8. Classes and objects</span></h2>
 
-// 要素アクセス
-表示(配列[0])   // → 1
-表示(配列[-1])  // → 3
-
-// 要素追加
-追加(配列, 4)
-
-// 要素削除
-削除(配列, 0)
-
-// 配列長
-表示(長さ(配列))</pre>
-                </div>
-
-                <h4>リスト内包表記</h4>
-                <p>配列から新しい配列を簡潔に生成できます。</p>
-                <div class="code-example">
-<pre>// 基本形式
-変数 数字 = [1, 2, 3, 4, 5]
-変数 倍 = [n * 2 を n から 数字]
-表示(倍)  // → [2, 4, 6, 8, 10]
-
-// 条件付き（フィルタリング）
-変数 偶数 = [n を n から 数字 もし n % 2 == 0]
-表示(偶数)  // → [2, 4]
-
-// 複合
-変数 処理 = [n * n + 1 を n から 数字 もし n > 2]
-表示(処理)  // → [10, 17, 26]</pre>
-                </div>
-            </section>
-
-            <!-- クラス -->
-            <section>
-                <h3 data-i18n="guide.s7">7. クラスとオブジェクト</h3>
-
-                <p>オブジェクト指向プログラミングでコードを整理できます。</p>
-                <div class="code-example">
-<pre>クラス 猫:
-    関数 初期化(名前, 年齢):
+<p><span class="i18n-ja-inline">クラスは関連する状態（フィールド）と処理（メソッド）をまとめます。<code>初期化</code> が生成時に呼ばれ、<code>自分</code> はそのインスタンスを指します。</span><span class="i18n-en-inline">A class groups state (fields) and operations (methods). The initializer runs when an instance is created; <code>self</code> refers to that instance.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="class" data-example-output="太郎: 85">型 生徒:
+    初期化(名前, 点数):
         自分.名前 = 名前
-        自分.年齢 = 年齢
+        自分.点数 = 点数
     終わり
-    
-    関数 鳴く():
-        表示(自分.名前 + ": ニャー")
-    終わり
-    
-    関数  自己紹介():
-        戻す 自分.名前 + "は" + 文字列化(自分.年齢) + "歳です"
+    関数 紹介():
+        戻す 自分.名前 + &quot;: &quot; + 文字列化(自分.点数)
     終わり
 終わり
+変数 一人 = 新規 生徒(&quot;太郎&quot;, 85)
+表示(一人.紹介())</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>太郎: 85</pre></div>
+</details>
+<p><span class="i18n-ja-inline">クラスの定義には <code>型</code> または <code>クラス</code>、生成には <code>新規</code> または <code>new</code> を使います。継承と静的メソッドは <a href="reference.html#classes"><span class="i18n-ja-inline">クラス詳細</span><span class="i18n-en-inline">class reference</span></a> へ。</span><span class="i18n-en-inline">Use <code>型</code> / <code>class</code> to define a class and <code>新規</code> / <code>new</code> to instantiate it. See the <a href="reference.html#classes"><span class="i18n-ja-inline">クラス詳細</span><span class="i18n-en-inline">class reference</span></a> for inheritance and static methods.</span></p>
 
-// オブジェクト作成
-変数 タマ = 新規 猫("タマ", 3)
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
 
-// メソッド呼び出し
-タマ.鳴く()
-表示(タマ.自己紹介())</pre>
-                </div>
-            </section>
+<section id="practice"><h2><span class="i18n-ja-inline">9. 小さな実用プログラム</span><span class="i18n-en-inline">9. A small practical program</span></h2>
 
-            <!-- 次のステップ -->
-            <section>
-                <h3 data-i18n="guide.next">次のステップ</h3>
-                <ul>
-                    <li><a href="reference.html">リファレンスマニュアルで詳しく学ぶ</a></li>
-                    <li><a href="examples.html">さらに多くのコード例を見る</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHubでプロジェクトに貢献する</a></li>
-                </ul>
-            </section>
+<p><span class="i18n-ja-inline">これまでの変数・配列・条件・関数を組み合わせて、70点以上の人数を数えます。サンプルは練習データで、実際の成績ではありません。</span><span class="i18n-en-inline">Combine arrays, variables, conditions and functions to count scores of 70 or more. These scores are fictional practice data.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="workflow" data-example-output="人数: 3&#10;合格: 2">関数 合格数(得点一覧):
+    変数 人数 = 0
+    for 点数 in 得点一覧:
+        もし 点数 &gt;= 70 なら
+            人数 += 1
+        終わり
+    end
+    戻す 人数
+終わり
+
+変数 得点一覧 = [80, 65, 90]
+表示(&quot;人数:&quot;, 長さ(得点一覧))
+表示(&quot;合格:&quot;, 合格数(得点一覧))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>人数: 3
+合格: 2</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">自分で改造</span><span class="i18n-en-inline">Try it yourself</span></h3>
+<ul><li><span class="i18n-ja-inline">合格基準を80点に変更して結果を予想してから実行する。</span><span class="i18n-en-inline">Change the passing threshold to 80. Predict the result, then run the program.</span></li>
+<li><span class="i18n-ja-inline">合格基準を引数として受け取る関数に改造する。</span><span class="i18n-en-inline">Make the threshold a function parameter.</span></li>
+<li><span class="i18n-ja-inline">平均点も表示し、空の配列ではエラーにならないよう工夫する。</span><span class="i18n-en-inline">Print the mean as well, and handle an empty array gracefully.</span></li>
+</ul>
+<p><span class="i18n-ja-inline">最初の変更で結果は2人のまま（80点・90点）。90点以上なら1人です。数値が変わる条件を明示してテストしましょう。</span><span class="i18n-en-inline">The first change still yields 2 passes (80 and 90); at a threshold of 90 there is only one. Test a case that actually changes the output.</span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="modules"><h2><span class="i18n-ja-inline">10. ファイルを使う・処理を分割する</span><span class="i18n-en-inline">10. Files and modules</span></h2>
+
+<p><span class="i18n-ja-inline">関数を二つのファイルに分け、<code>取り込む</code> で読み込めます。次の2ファイルを同じフォルダーに置きます。</span><span class="i18n-en-inline">Split functions across files and import them. Put both files in the same folder.</span></p>
+<h3><span class="i18n-ja-inline">math.jp</span><span class="i18n-en-inline">math.jp</span></h3>
+<div class="code-example" data-language="hajimu"><pre>関数 二倍(x):
+    戻す x * 2
+終わり</pre></div>
+<h3><span class="i18n-ja-inline">main.jp</span><span class="i18n-en-inline">main.jp</span></h3>
+<div class="code-example" data-language="hajimu"><pre>取り込む &quot;./math.jp&quot; として 計算
+表示(計算.二倍(6))</pre></div>
+<div class="code-example" data-language="shell"><pre>hajimu main.jp
+12</pre></div>
+<p><span class="i18n-ja-inline">名前空間付きの取り込みで、他のファイルの関数と名前が衝突するのを避けやすくなります。ファイルを使う次の例は新しい練習フォルダーで実行します（practice.txtを作成・上書きします）。</span><span class="i18n-en-inline">Importing with a namespace helps avoid name collisions. Run the following file example in a fresh practice folder: it creates or replaces practice.txt.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="files" data-example-output="はじむ 計算&#10;真" data-example-isolated="true">書き込む(&quot;practice.txt&quot;, &quot;はじむ&quot;)
+追記(&quot;practice.txt&quot;, &quot; 計算&quot;)
+表示(読み込む(&quot;practice.txt&quot;))
+表示(ファイル存在(&quot;practice.txt&quot;))</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>はじむ 計算
+真</pre></div>
+</details>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="debug"><h2><span class="i18n-ja-inline">11. エラーを読み、テストする</span><span class="i18n-en-inline">11. Handle errors and test</span></h2>
+
+<p><span class="i18n-ja-inline">構文エラーは読み取り時、実行時エラーはプログラムの実行中に発生します。診断のファイル名・行・列・原因と直し方を確認します。</span><span class="i18n-en-inline">Syntax errors occur during parsing, runtime errors during execution. Read the file name, line, column, cause and repair advice.</span></p>
+<div class="code-example" data-language="shell"><pre>hajimu --help
+hajimu -t hello.jp
+hajimu -a hello.jp
+hajimu -d hello.jp
+hajimu -p hello.jp</pre></div>
+<p><span class="i18n-ja-inline"><code>-t</code> はトークン、<code>-a</code> はAST、<code>-d</code> はステップ実行、<code>-p</code> は実行時間の計測。まず短いファイルで原因を切り分け、修正した動作をテストします。</span><span class="i18n-en-inline"><code>-t</code> shows tokens; <code>-a</code> shows the AST; <code>-d</code> steps through code; <code>-p</code> profiles execution. Isolate errors with a small file and test the fix.</span></p>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="errors" data-example-output="入力エラー&#10;後片付け">試行:
+    投げる &quot;入力エラー&quot;
+捕獲 理由:
+    表示(理由)
+最終:
+    表示(&quot;後片付け&quot;)
+終わり</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>入力エラー
+後片付け</pre></div>
+</details>
+<h3><span class="i18n-ja-inline">期待した結果かを確認</span><span class="i18n-en-inline">Check expected results</span></h3>
+<div class="code-example" data-language="hajimu"><pre data-hajimu-example="testing" data-example-output="=== テスト実行 ===&#10;  ✓ 二倍&#10;&#10;テスト結果: 1/1 成功">関数 二倍(x):
+    戻す x * 2
+終わり
+関数 二倍を検査():
+    期待(二倍(3), 6)
+終わり
+テスト(&quot;二倍&quot;, 二倍を検査)
+テスト実行()</pre></div>
+<details><summary><span class="i18n-ja-inline">実行結果（v1.5.2）</span><span class="i18n-en-inline">Output (v1.5.2)</span></summary><div class="code-example" data-language="text"><pre>=== テスト実行 ===
+  ✓ 二倍
+
+テスト結果: 1/1 成功</pre></div>
+</details>
+<p><span class="i18n-ja-inline">例外を捕獲しても、利用者が直せるよう必要な情報は残します。例外を無条件に無視しないでください。</span><span class="i18n-en-inline">When catching an exception, retain enough information to fix the problem. Do not silently ignore failures.</span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="packages"><h2><span class="i18n-ja-inline">12. パッケージを導入する</span><span class="i18n-en-inline">12. Add packages</span></h2>
+
+<p><span class="i18n-ja-inline">標準機能だけでは足りないとき、公式レジストリから外部パッケージを探せます。空のプロジェクト用フォルダーで始めます。</span><span class="i18n-en-inline">When built-ins are not enough, discover packages in the official registry. Start in a fresh project folder.</span></p>
+<div class="code-example" data-language="shell"><pre>hajimu pkg init
+hajimu pkg search gui
+hajimu pkg info hajimu_gui
+hajimu pkg add hajimu_gui
+hajimu pkg audit</pre></div>
+<p><span class="i18n-ja-inline">この手順例はGUIパッケージを選んだ場合です。<code>info</code> で対象OS/CPUと実行時依存を確認してから導入します。ビルドが必要な場合も、取得元とビルド内容を検討せず <code>--allow-scripts</code> を付けないでください。</span><span class="i18n-en-inline">This workflow selects a GUI package. Use <code>info</code> to check OS/CPU and runtime dependencies before installing. If a build is required, inspect the source and scripts before enabling <code>--allow-scripts</code>.</span></p>
+<p><span class="i18n-ja-inline">チーム開発では <code>hajimu.json</code> と <code>hajimu.lock</code> を一緒に保存し、他環境で <code>hajimu pkg install</code> を実行します。生成される依存フォルダーは通常コミットしません。</span><span class="i18n-en-inline">For team development, version both <code>hajimu.json</code> and <code>hajimu.lock</code>, then run <code>hajimu pkg install</code> in another environment. Do not normally commit generated dependencies.</span></p>
+<p><span class="i18n-ja-inline"><a href="packages.html"><span class="i18n-ja-inline">パッケージ一覧と導入方法</span><span class="i18n-en-inline">Package catalog and setup</span></a></span><span class="i18n-en-inline"><a href="packages.html"><span class="i18n-ja-inline">パッケージ一覧と導入方法</span><span class="i18n-en-inline">Package catalog and setup</span></a></span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
+<section id="next"><h2><span class="i18n-ja-inline">13. 次に学ぶこと</span><span class="i18n-en-inline">13. Continue learning</span></h2>
+
+<ul><li><span class="i18n-ja-inline"><a href="reference.html"><span class="i18n-ja-inline">言語リファレンス：全構文と組み込みAPI</span><span class="i18n-en-inline">Language reference: syntax and built-ins</span></a></span><span class="i18n-en-inline"><a href="reference.html"><span class="i18n-ja-inline">言語リファレンス：全構文と組み込みAPI</span><span class="i18n-en-inline">Language reference: syntax and built-ins</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="examples.html"><span class="i18n-ja-inline">コード例：目的別のサンプル</span><span class="i18n-en-inline">Examples by task</span></a></span><span class="i18n-en-inline"><a href="examples.html"><span class="i18n-ja-inline">コード例：目的別のサンプル</span><span class="i18n-en-inline">Examples by task</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="reference.html#numeric"><span class="i18n-ja-inline">研究計算：ベクトル・行列・回帰</span><span class="i18n-en-inline">Scientific computing: vectors, matrices and regression</span></a></span><span class="i18n-en-inline"><a href="reference.html#numeric"><span class="i18n-ja-inline">研究計算：ベクトル・行列・回帰</span><span class="i18n-en-inline">Scientific computing: vectors, matrices and regression</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="gui.html"><span class="i18n-ja-inline">GUI：デスクトップアプリ</span><span class="i18n-en-inline">GUI: desktop applications</span></a></span><span class="i18n-en-inline"><a href="gui.html"><span class="i18n-ja-inline">GUI：デスクトップアプリ</span><span class="i18n-en-inline">GUI: desktop applications</span></a></span></li>
+<li><span class="i18n-ja-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/TUTORIAL.md"><span class="i18n-ja-inline">公式チュートリアル</span><span class="i18n-en-inline">Official tutorial</span></a></span><span class="i18n-en-inline"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/docs/TUTORIAL_en.md"><span class="i18n-ja-inline">公式英語チュートリアル</span><span class="i18n-en-inline">Official English tutorial</span></a></span></li>
+</ul>
+<p><span class="i18n-ja-inline">このガイドの実行結果は公式 v1.5.2 配布バイナリ（macOS arm64）で確認しています。Linux、Windows、WASMは別の環境のため、すべての例の動作をこのページで保証するものではありません。</span><span class="i18n-en-inline">The language sample outputs were checked using the official v1.5.2 macOS arm64 release binary. Linux, Windows and WASM are distinct environments and are not claimed to have been verified here.</span></p>
+
+<p><a href="#top"><span class="i18n-ja-inline">目次へ戻る ↑</span><span class="i18n-en-inline">Back to contents ↑</span></a></p>
+</section>
+
         </div>
+
     </main>
 
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h4>ドキュメント</h4>
-                <ul>
-                    <li><a href="guide.html">始めるガイド</a></li>
-                    <li><a href="reference.html">リファレンス</a></li>
-                    <li><a href="examples.html">コード例</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>コミュニティ</h4>
-                <ul>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu" target="_blank">GitHub</a></li>
-                    <li><a href="https://github.com/ReoShiozawa/hajimu/discussions" target="_blank">ディスカッション</a></li>
-                </ul>
-            </div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.about">はじむについて</p><ul><li><a href="../index.html#features">言語の特徴</a></li><li><a href="guide.html">インストール</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/releases">Releases</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.resources">ドキュメント</p><ul><li><a href="guide.html" data-i18n="footer.tutorial">入門ガイド</a></li><li><a href="reference.html" data-i18n="footer.api">リファレンス</a></li><li><a href="packages.html" data-i18n="footer.pkglist">パッケージ一覧</a></li><li><a href="examples.html" data-i18n="footer.codeex">コード例</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.community">コミュニティ</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu">GitHub</a></li><li><a href="https://github.com/ReoShiozawa/hajimu/issues">Issues</a></li><li><a href="contributing.html" data-i18n="footer.contrib">貢献する</a></li></ul></div>
+            <div class="footer-section"><p class="footer-heading" data-i18n="footer.legal">ライセンス</p><ul><li><a href="https://github.com/ReoShiozawa/hajimu/blob/main/LICENSE">MIT License</a></li><li><a href="https://github.com/ReoShiozawa/hajimu-document">Documentation repository</a></li><li><a href="https://github.com/ReoShiozawa/hajimu_sample">Sample code</a></li></ul></div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024-2026 はじむ プロジェクト. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>© 2024–2026 Hajimu Project / Reo Shiozawa</p></div>
     </footer>
 
     <button id="scrollTop">↑</button>
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/search-index.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
