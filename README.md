@@ -64,7 +64,7 @@ python -m pip install -r tests/requirements.txt
 # Java 21を使用。従来のHTML検査と、現代のCSSに対応した同じ公式Nu系検証器を併用。
 html5validator --root .
 npm install --prefix /tmp/hajimu-vnu --ignore-scripts --no-audit --no-fund vnu-jar@26.12.22
-java -jar /tmp/hajimu-vnu/node_modules/vnu-jar/build/dist/vnu.jar --errors-only --also-check-css index.html 404.html pages assets/css
+find assets -type f -name '*.css' -print0 | xargs -0 java -jar /tmp/hajimu-vnu/node_modules/vnu-jar/build/dist/vnu.jar --errors-only --also-check-css index.html 404.html pages
 python -B tests/check_site.py
 
 # Chromiumの実ブラウザ検証。システムにChromeがある場合は既存の実行ファイルでも可。

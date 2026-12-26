@@ -29,7 +29,7 @@ jobs:
       - name: 公式 Nu HTML Checker — 最新のHTML/CSS構文検査
         run: |
           npm install --prefix "$RUNNER_TEMP/hajimu-vnu" --ignore-scripts --no-audit --no-fund vnu-jar@26.12.22
-          java -jar "$RUNNER_TEMP/hajimu-vnu/node_modules/vnu-jar/build/dist/vnu.jar" --errors-only --also-check-css index.html 404.html pages assets/css
+          find assets -type f -name '*.css' -print0 | xargs -0 java -jar "$RUNNER_TEMP/hajimu-vnu/node_modules/vnu-jar/build/dist/vnu.jar" --errors-only --also-check-css index.html 404.html pages
       - name: URL・旧アンカー・SEO・配信ファイルの整合
         run: python -B tests/check_site.py
       - name: 検索インデックスの再生成差分
