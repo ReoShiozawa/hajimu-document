@@ -161,4 +161,12 @@ npx http-server
 
 ---
 
-*最終更新: 2026年2月*
+
+## 公式カタログの同期
+
+本体で `make generate-api` を実行した後、このディレクトリで次を実行します。
+
+```sh
+node scripts/catalog.cjs ../jp
+node scripts/catalog.cjs ../jp --check
+```

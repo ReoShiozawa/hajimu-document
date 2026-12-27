@@ -556,13 +556,26 @@ print(add(total, 4))</pre>
                             </thead>
                             <tbody>
                                 <tr><td><code>hajimu パッケージ 初期化</code></td><td>プロジェクトを初期化（hajimu.json作成）</td></tr>
-                                <tr><td><code>hajimu パッケージ 追加 &lt;URL&gt;</code></td><td>パッケージをインストール</td></tr>
+                                <tr><td><code>hajimu pkg add hajimu_sqlite</code></td><td>公式名で追加 / Add a package</td></tr>
+                                <tr><td><code>hajimu pkg tree</code></td><td>依存経路 / Dependency graph</td></tr>
+                                <tr><td><code>hajimu pkg update --dry-run</code></td><td>更新の事前確認 / Preview updates</td></tr>
+                                <tr><td><code>hajimu pkg audit</code></td><td>ローカルの検査 / Check installed files</td></tr>
+                                <tr><td><code>hajimu audit</code></td><td>最低安全版の照合を含む監査 / Check security minimums</td></tr>
                                 <tr><td><code>hajimu パッケージ 削除 &lt;名前&gt;</code></td><td>パッケージを削除</td></tr>
                                 <tr><td><code>hajimu パッケージ 一覧</code></td><td>インストール済み一覧</td></tr>
                                 <tr><td><code>hajimu パッケージ インストール</code></td><td>全依存をインストール</td></tr>
                             </tbody>
                         </table>
 
+                        <h4>開発用コマンド / Development tools</h4>
+                        <div class="code-example">
+<pre>hajimu fmt --check main.jp
+hajimu fmt --write main.jp
+hajimu lint main.jp
+hajimu test --list
+hajimu test --timeout 30</pre>
+                        </div>
+                        <p><a href="packages.html">パッケージ一覧 / Package catalog</a></p>
                         <h4>パッケージの使用</h4>
                         <div class="code-example">
 <pre>// パッケージをインポート
@@ -575,13 +588,12 @@ PKG.関数名()</pre>
                         <h4>hajimu.json</h4>
                         <div class="code-example">
 <pre>{
-  "名前": "プロジェクト名",
-  "バージョン": "1.0.0",
-  "説明": "説明文",
-  "作者": "作者名",
-  "メイン": "main.jp",
-  "依存": {
-    "パッケージ名": "ユーザー名/リポジトリ名"
+  "schema_version": 2,
+  "name": "sample",
+  "version": "1.0.0",
+  "entry": "main.jp",
+  "dependencies": {
+    "hajimu_sqlite": {"version": "^0.3.2"}
   }
 }</pre>
                         </div>

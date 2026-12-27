@@ -41,312 +41,67 @@
     <main>
         <div class="page-section">
             <h2 data-i18n="pkg.title">公式パッケージ一覧</h2>
-            <p>
-                <span class="i18n-ja">はじむの豊富な公式パッケージを使えば、GUI・ゲーム・Web・音声・物理演算など幅広い分野のアプリを日本語で開発できます。<br>
-                パッケージはすべて <code>hajimu パッケージ 追加 &lt;リポジトリ&gt;</code> または <a href="https://github.com/ReoShiozawa" target="_blank">GitHub</a> から入手できます。</span>
-                <span class="i18n-en">Hajimu's official packages enable you to build GUI apps, games, web servers, audio tools and more — all in Japanese.<br>
-                Install any package via <code>hajimu パッケージ 追加 &lt;repo&gt;</code> or grab them from <a href="https://github.com/ReoShiozawa" target="_blank">GitHub</a>.</span>
-            </p>
-
-            <!-- インストール方法 -->
+            <p class="i18n-ja">はじめて使う場合は空のフォルダで初期化し、表のパッケージ名を指定して追加します。既存のプロジェクトでは初期化は不要です。</p>
+            <p class="i18n-en">Start in an empty directory. Skip initialization if the project already has a manifest. Use a name from the table below.</p>
+            <div class="code-example"><pre>hajimu pkg init
+hajimu pkg info hajimu_sqlite
+hajimu pkg runtime hajimu_sqlite
+hajimu pkg add hajimu_sqlite
+hajimu pkg audit
+hajimu audit</pre></div>
+            <p class="i18n-ja"><code>pkg audit</code> はロックと導入状態を検査します。<code>audit</code> は公式レジストリの最低安全版も照合します。未登録や取得元が異なる場合は照合できません。</p>
+            <p class="i18n-en"><code>pkg audit</code> checks installed files against the lock. <code>audit</code> also checks the minimum security version in the official registry. Unknown packages and alternate sources cannot be verified.</p>
             <section>
-                <h3>
-                    <span class="i18n-ja">インストール方法</span>
-                    <span class="i18n-en">How to Install</span>
-                </h3>
-                <p>
-                    <span class="i18n-ja">パッケージマネージャを使って簡単にインストールできます。</span>
-                    <span class="i18n-en">Use the built-in package manager to install packages with a single command.</span>
-                </p>
-                <div class="code-example">
-<pre><span class="i18n-ja"># 個別インストール</span><span class="i18n-en"># Install a single package</span>
-hajimu パッケージ 追加 ReoShiozawa/hajimu_gui
-
-<span class="i18n-ja"># hajimu.json に記載された依存関係を一括インストール</span><span class="i18n-en"># Install all dependencies listed in hajimu.json</span>
-hajimu パッケージ インストール
-
-<span class="i18n-ja"># パッケージ一覧を確認</span><span class="i18n-en"># List installed packages</span>
-hajimu パッケージ 一覧</pre>
+                <h3 data-i18n="pkg.catalog">パッケージ一覧</h3>
+                <p class="i18n-ja">名前から登録コミットの使い方を開けます。配布対象はビルド済みファイルの登録状況です。必要な外部ライブラリは <code>pkg runtime 名前</code> で確認してください。</p>
+                <p class="i18n-en">Each name links to its pinned source and usage notes. Targets indicate registered prebuilt binaries. Check system dependencies with <code>pkg runtime NAME</code>.</p>
+                <div style="overflow-x:auto">
+                    <table>
+                        <thead><tr><th scope="col">Package</th><th scope="col">Version</th><th scope="col">API</th><th scope="col"><span class="i18n-ja">用途</span><span class="i18n-en">Purpose</span></th><th scope="col"><span class="i18n-ja">配布対象</span><span class="i18n-en">Targets</span></th></tr></thead>
+                        <tbody>
+                            <!-- registry:start -->
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_2d/tree/202b21b5d2103a6d64a4c9368523603407ac392e">engine_2d</a></th><td>1.2.1</td><td>35</td><td><span class="i18n-ja">2D物理・タイルマップエンジン</span><span class="i18n-en">2D physics and tile maps</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_3d/tree/7e2ab6b69ee8dbba6b30df06f2f2609ce42503cf">engine_3d</a></th><td>2.0.2</td><td>102</td><td><span class="i18n-ja">OpenGLベースの3Dエンジン</span><span class="i18n-en">OpenGL 3D engine</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_audio/tree/120523e7f358df572d57778eb6012a861469547a">engine_audio</a></th><td>1.3.1</td><td>32</td><td><span class="i18n-ja">BGM・効果音向けオーディオエンジン</span><span class="i18n-en">Music and sound effects</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_core/tree/76233f24b39628300eee93100cc03d94c5e977b4">engine_core</a></th><td>1.1.2</td><td>51</td><td><span class="i18n-ja">ECS、RenderGraph、VFS、入力、タスク実行基盤</span><span class="i18n-en">ECS, render graph, virtual file system, input and tasks</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_physics/tree/74eae59a5be60a8fdb624c598064a08b609317e2">engine_physics</a></th><td>1.0.1</td><td>55</td><td><span class="i18n-ja">剛体、コライダー、ジョイントを扱う物理エンジン</span><span class="i18n-en">Rigid bodies, colliders and joints</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_render/tree/0c5881f8476714c25216d0db2439a7b7095a67f3">engine_render</a></th><td>1.4.2</td><td>61</td><td><span class="i18n-ja">SDL2とOpenGLによる2D描画エンジン</span><span class="i18n-en">SDL2 and OpenGL 2D rendering</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_rpg/tree/3b37bb20e3a62b22762f3237f46f038c9aeaec9f">engine_rpg</a></th><td>1.3.1</td><td>100</td><td><span class="i18n-ja">バトル、データベース、会話、セーブ機能</span><span class="i18n-en">Battles, dialogue and saves</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_engine_ui/tree/7cc2f1d428aede9903b07bdc696e514442c3d1d0">engine_ui</a></th><td>1.2.1</td><td>26</td><td><span class="i18n-ja">ゲーム内UIシステム</span><span class="i18n-en">In-game interfaces</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_browser/tree/055e04c032d3d7d68dc113ba4645035ec39df68b">hajimu_browser</a></th><td>0.2.1</td><td>22</td><td><span class="i18n-ja">ローカルWebDriverによるブラウザ操作</span><span class="i18n-en">Drive a local WebDriver session</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_camera/tree/139043b4be926063e75240d76e75085dc9927a9a">hajimu_camera</a></th><td>0.2.1</td><td>6</td><td><span class="i18n-ja">FFmpegによるカメラの静止画保存</span><span class="i18n-en">Capture still frames with FFmpeg</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_dataframe/tree/73d8750eb4e2c8fc3f26432fdca28874fe43a85b">hajimu_dataframe</a></th><td>0.3.2</td><td>30</td><td><span class="i18n-ja">表の結合・欠損処理・ピボット集計</span><span class="i18n-en">Joins, missing values and pivot tables</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_discord/tree/2d0cff9c50edc0da98062801fa85d615576ef431">hajimu_discord</a></th><td>2.3.2</td><td>259</td><td><span class="i18n-ja">Discord Gateway・REST APIプラグイン</span><span class="i18n-en">Discord Gateway and REST API</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_gui/tree/6328c29659130bbc75c6c191e49e9fc9ca57f2d1">hajimu_gui</a></th><td>14.50.1</td><td>1163</td><td><span class="i18n-ja">はじむ向けデスクトップGUIパッケージ</span><span class="i18n-en">Desktop applications</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_image/tree/fd6095542e2679a6206f40c9df87154d6b5fa6d4">hajimu_image</a></th><td>0.3.2</td><td>44</td><td><span class="i18n-ja">PNG/JPEGの作成・変換・拡縮</span><span class="i18n-en">Create, convert and resize PNG and JPEG images</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_ml/tree/1bae03d037184a8d01947b4c59f43d737256ed25">hajimu_ml</a></th><td>0.2.1</td><td>22</td><td><span class="i18n-ja">標準化、単回帰、k近傍分類、回帰・分類評価</span><span class="i18n-en">Scaling, linear regression, k-NN and model evaluation</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_pdf/tree/57f2e4c8c6c1f63a875fa1654555a6b83fa2ba09">hajimu_pdf</a></th><td>0.2.1</td><td>6</td><td><span class="i18n-ja">A4 PDF帳票の生成</span><span class="i18n-en">A4 PDF reports</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_plot/tree/00cfca6f9ddcc6cdfc3f0c3ec9eb23a9ff46e3c2">hajimu_plot</a></th><td>0.3.2</td><td>14</td><td><span class="i18n-ja">SVG/PNGグラフ、軸名付き散布図</span><span class="i18n-en">SVG and PNG charts and scatter plots</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_postgres/tree/b0fe509890198fcdf19193f5f15dc87bd4045709">hajimu_postgres</a></th><td>0.3.2</td><td>26</td><td><span class="i18n-ja">PostgreSQLの接続・SQL実行</span><span class="i18n-en">PostgreSQL connections and queries</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_python/tree/fbcd6aba883a1131814ffd75d2a67c4d7cb6ccf4">hajimu_python</a></th><td>0.3.2</td><td>8</td><td><span class="i18n-ja">CPython関数呼び出し</span><span class="i18n-en">Call CPython functions</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_serial/tree/bdeb6e08fc32458c85917a855ab78b4f9778b874">hajimu_serial</a></th><td>0.2.1</td><td>14</td><td><span class="i18n-ja">シリアルポートの送受信</span><span class="i18n-en">Read and write serial ports</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_sqlite/tree/45fe103b3a2736061844b9e816ffa7f280530d72">hajimu_sqlite</a></th><td>0.3.2</td><td>32</td><td><span class="i18n-ja">SQLiteの接続・SQL実行</span><span class="i18n-en">Local SQLite databases</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_test/tree/12dc9731dea945feddf656ff23fdfff84e31e093">hajimu_test</a></th><td>0.3.1</td><td>20</td><td><span class="i18n-ja">テストの判定、集計、JUnit XML出力</span><span class="i18n-en">Assertions, test summaries and JUnit XML</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_web/tree/64a68fbe24ab14035fb588c94c15e0952e2a316f">hajimu_web</a></th><td>5.4.2</td><td>100</td><td><span class="i18n-ja">HTTPサーバー、ルーティング、セッション、テンプレート</span><span class="i18n-en">HTTP routes, sessions and templates</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_zip/tree/97aae2b58478c59faebd2eb0ffc4b3264540d648">hajimu_zip</a></th><td>0.3.1</td><td>12</td><td><span class="i18n-ja">ZIP作成と指定ファイルの展開</span><span class="i18n-en">Create ZIP archives and extract individual entries</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <tr><th scope="row"><a href="https://github.com/ReoShiozawa/hajimu_cel/tree/7ec56f226fda62f4b22956754ae2c7a6a929ab1f">jp_cel</a></th><td>0.2.2</td><td>60</td><td><span class="i18n-ja">xlsx、CSV、セル、範囲を扱う表計算パッケージ</span><span class="i18n-en">Read and edit XLSX sheets, CSV, cells and ranges</span></td><td>macos-arm64, linux-x64, windows-x64</td></tr>
+                            <!-- registry:end -->
+                        </tbody>
+                    </table>
                 </div>
             </section>
-
-            <!-- パッケージ一覧 -->
             <section>
-                <h3>
-                    <span class="i18n-ja">パッケージカタログ</span>
-                    <span class="i18n-en">Package Catalog</span>
-                </h3>
-
-                <div class="pkg-grid">
-
-                    <!-- hajimu_gui -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">🖼️</div>
-                        <span class="pkg-badge">GUI</span>
-                        <h3>hajimu_gui</h3>
-                        <p>
-                            <span class="i18n-ja">日本語 GUI フレームワーク。1,101 の日本語関数でデスクトップアプリを開発。ウィジェット、グラフ、3D 描画、ホットリロード、DevTools を搭載。外部ライブラリ不要。</span>
-                            <span class="i18n-en">Japanese-native GUI framework with 1,101 functions. Build desktop apps with widgets, charts, 3D rendering, hot-reload and DevTools. No external libraries required.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "hajimu_gui" として GUI
-変数 アプリ = GUI.アプリ作成("Hello", 400, 300)
-GUI.描画ループ(アプリ, 関数():
-    GUI.ラベル("こんにちは！")
-終わり)
-GUI.アプリ終了(アプリ)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="gui.html"><span class="i18n-ja">詳細ページ →</span><span class="i18n-en">Full docs →</span></a></p>
-                        <p><a href="https://github.com/ReoShiozawa/hajimu_gui" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-web -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">🌐</div>
-                        <span class="pkg-badge">Web</span>
-                        <h3>jp-web</h3>
-                        <p>
-                            <span class="i18n-ja">HTTP サーバー & クライアントフレームワーク。API サーバー、WebSocket、静的ファイル配信、ルーティングを日本語で記述できます。</span>
-                            <span class="i18n-en">HTTP server &amp; client framework. Build API servers, WebSockets and static file servers entirely in Japanese.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "hajimu_web" として WEB
-変数 サーバー = WEB.サーバー作成(8080)
-WEB.ルート追加(サーバー, "/", 関数(要求):
-    戻す WEB.応答("こんにちは！", 200)
-終わり)
-WEB.開始(サーバー)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-web" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-discord -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">💬</div>
-                        <span class="pkg-badge">Discord</span>
-                        <h3>jp-discord</h3>
-                        <p>
-                            <span class="i18n-ja">Discord ボットフレームワーク。イベントハンドリング、スラッシュコマンド、メッセージ送受信、Embed 作成などをすべて日本語で実装できます。</span>
-                            <span class="i18n-en">Discord bot framework. Handle events, slash commands, messages and embeds — all written in Japanese.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "hajimu_discord" として DC
-変数 ボット = DC.ボット作成(トークン)
-DC.イベント(ボット, "メッセージ", 関数(msg):
-    もし msg["内容"] == "!こんにちは" なら
-        DC.返信(msg, "やあ！👋")
-    終わり
-終わり)
-DC.起動(ボット)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-discord" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-engine_render -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">🎨</div>
-                        <span class="pkg-badge"><span class="i18n-ja">ゲームエンジン</span><span class="i18n-en">Game Engine</span></span>
-                        <h3>jp-engine_render</h3>
-                        <p>
-                            <span class="i18n-ja">OpenGL ベースのレンダリングエンジン。シェーダー管理、テクスチャ、フレームバッファ、カメラ、ライティングなど低レベルのグラフィクス処理を日本語 API で操作できます。</span>
-                            <span class="i18n-en">OpenGL-based rendering engine. Manage shaders, textures, framebuffers, cameras and lighting through a Japanese API.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "jp_engine_render" として RND
-RND.初期化(800, 600, "タイトル")
-RND.背景色設定(0.1, 0.1, 0.1, 1.0)
-RND.描画ループ(関数():
-    RND.四角描画(0.0, 0.0, 0.5, 0.5)
-終わり)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-engine_render" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-engine_2d -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">🕹️</div>
-                        <span class="pkg-badge"><span class="i18n-ja">ゲームエンジン</span><span class="i18n-en">Game Engine</span></span>
-                        <h3>jp-engine_2d</h3>
-                        <p>
-                            <span class="i18n-ja">2D ゲームエンジン。スプライト、タイルマップ、衝突判定、アニメーション、カメラ追従など 2D ゲーム開発に必要な機能を揃えています。</span>
-                            <span class="i18n-en">2D game engine with sprites, tilemaps, collision detection, animations and camera follow — everything you need for 2D game development.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "jp_engine_2d" として E2D
-変数 シーン = E2D.シーン作成(800, 600)
-変数 自機 = E2D.スプライト作成("player.png", 100, 100)
-E2D.更新ループ(シーン, 関数(dt):
-    E2D.スプライト移動(自機, 1.0 * dt, 0)
-終わり)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-engine_2d" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-engine_3d -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">🎮</div>
-                        <span class="pkg-badge"><span class="i18n-ja">ゲームエンジン</span><span class="i18n-en">Game Engine</span></span>
-                        <h3>jp-engine_3d</h3>
-                        <p>
-                            <span class="i18n-ja">3D ゲームエンジン。メッシュローディング、スカイボックス、ライティング、シャドウマッピング、FPS カメラなど本格的な 3D シーンの構築が可能です。</span>
-                            <span class="i18n-en">3D game engine featuring mesh loading, skybox, lighting, shadow mapping and FPS camera for building full 3D scenes.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "jp_engine_3d" として E3D
-変数 シーン = E3D.シーン作成(1280, 720, "3Dデモ")
-変数 モデル = E3D.モデル読み込み("cube.obj")
-E3D.ライト追加(シーン, [1,1,1], [1.0,1.0,1.0])
-E3D.描画ループ(シーン, 関数(dt):
-    E3D.モデル回転(モデル, dt, [0,1,0])
-終わり)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-engine_3d" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-engine_audio -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">🔊</div>
-                        <span class="pkg-badge"><span class="i18n-ja">オーディオ</span><span class="i18n-en">Audio</span></span>
-                        <h3>jp-engine_audio</h3>
-                        <p>
-                            <span class="i18n-ja">オーディオエンジン。BGM・SE 再生、音量・ピッチ制御、3D 空間音声、ストリーミング再生に対応。WAV / OGG / MP3 形式をサポート。</span>
-                            <span class="i18n-en">Audio engine supporting BGM/SE playback, volume &amp; pitch control, 3D positional audio and streaming. WAV / OGG / MP3 formats.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "jp_engine_audio" として AUD
-AUD.初期化()
-変数 BGM = AUD.読み込み("bgm.ogg")
-AUD.ループ再生(BGM, 真)
-AUD.音量設定(BGM, 0.8)
-AUD.再生(BGM)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-engine_audio" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-engine_ui -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">🧩</div>
-                        <span class="pkg-badge">UI</span>
-                        <h3>jp-engine_ui</h3>
-                        <p>
-                            <span class="i18n-ja">ゲーム内 UI フレームワーク。HP バー、ミニマップ、ダイアログボックス、インベントリ画面など、ゲームに必要な UI コンポーネントを提供します。</span>
-                            <span class="i18n-en">In-game UI framework providing HP bars, minimaps, dialog boxes and inventory screens for game UIs.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "jp_engine_ui" として UI
-変数 HPバー = UI.体力バー作成(100, 100, 200, 20)
-UI.体力バー更新(HPバー, 75, 100)  // 75/100
-変数 ダイアログ = UI.ダイアログ作成("話しかけましたか？")
-UI.描画(HPバー)
-UI.描画(ダイアログ)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-engine_ui" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-engine_rpg -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">⚔️</div>
-                        <span class="pkg-badge">RPG</span>
-                        <h3>jp-engine_rpg</h3>
-                        <p>
-                            <span class="i18n-ja">RPG ゲームフレームワーク。キャラクター管理、イベントシステム、ステータス・スキル・アイテムシステム、ターン制バトル、ダイアログエンジンを内蔵。</span>
-                            <span class="i18n-en">RPG game framework with character management, event system, stats/skills/items, turn-based battle and an integrated dialog engine.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "jp_engine_rpg" として RPG
-変数 主人公 = RPG.キャラクター作成("勇者", {
-    "HP": 100, "MP": 50, "攻撃": 20
-})
-変数 スライム = RPG.敵作成("スライム", {"HP": 30, "攻撃": 8})
-RPG.バトル開始(主人公, スライム)</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-engine_rpg" target="_blank">GitHub</a></p>
-                    </div>
-
-                    <!-- jp-engine_physics -->
-                    <div class="pkg-card">
-                        <div class="pkg-icon">⚙️</div>
-                        <span class="pkg-badge"><span class="i18n-ja">物理演算</span><span class="i18n-en">Physics</span></span>
-                        <h3>jp-engine_physics</h3>
-                        <p>
-                            <span class="i18n-ja">物理演算エンジン。剛体シミュレーション、衝突検出（AABB・円・ポリゴン）、重力・摩擦・反発、ジョイント・コンストレイントをサポート。</span>
-                            <span class="i18n-en">Physics engine with rigid body simulation, AABB/circle/polygon collision, gravity, friction, restitution and joints/constraints.</span>
-                        </p>
-                        <div class="code-example" style="font-size:0.8rem;margin-top:1rem">
-<pre>取り込む "jp_engine_physics" として PHY
-変数 ワールド = PHY.ワールド作成(0, -9.8)
-変数 箱 = PHY.剛体作成(ワールド, 100, 50, 10, 10)
-PHY.重力設定(ワールド, 0, -9.8)
-PHY.更新(ワールド, 0.016)
-表示(PHY.位置取得(箱))</pre>
-                        </div>
-                        <p style="margin-top:0.8rem"><a href="https://github.com/ReoShiozawa/jp-engine_physics" target="_blank">GitHub</a></p>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- hajimu.json -->
-            <section>
-                <h3>
-                    <span class="i18n-ja">プロジェクト設定ファイル（hajimu.json）</span>
-                    <span class="i18n-en">Project Configuration (hajimu.json)</span>
-                </h3>
-                <p>
-                    <span class="i18n-ja">プロジェクトルートに <code>hajimu.json</code> を置くと、依存パッケージを管理できます。</span>
-                    <span class="i18n-en">Place <code>hajimu.json</code> at the project root to declare and manage package dependencies.</span>
-                </p>
-                <div class="code-example">
-<pre>{
-  "名前": "私のゲーム",
-  "バージョン": "1.0.0",
-  "説明": "はじむで作ったゲーム",
-  "依存関係": {
-    "hajimu_gui":          "ReoShiozawa/hajimu_gui",
-    "jp_engine_2d":        "ReoShiozawa/jp-engine_2d",
-    "jp_engine_audio":     "ReoShiozawa/jp-engine_audio",
-    "jp_engine_physics":   "ReoShiozawa/jp-engine_physics"
-  }
-}</pre>
-                </div>
-                <div class="code-example">
-<pre><span class="i18n-ja"># 依存関係を一括インストール</span><span class="i18n-en"># Install all dependencies</span>
-hajimu パッケージ インストール</pre>
-                </div>
-            </section>
-
-            <!-- 対応プラットフォーム -->
-            <section>
-                <h3>
-                    <span class="i18n-ja">対応プラットフォーム</span>
-                    <span class="i18n-en">Platform Support</span>
-                </h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th><span class="i18n-ja">パッケージ</span><span class="i18n-en">Package</span></th>
-                            <th>macOS</th>
-                            <th>Linux</th>
-                            <th>Windows</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>hajimu_gui</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-web</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-discord</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-engine_render</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-engine_2d</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-engine_3d</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-engine_audio</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-engine_ui</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-engine_rpg</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                        <tr><td>jp-engine_physics</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                    </tbody>
-                </table>
-                <p>
-                    <span class="i18n-ja">各パッケージはプラットフォームごとに最適化された <code>.hjp</code>（Hajimu Plugin）ファイルとして配布されます。はじむのパッケージマネージャが実行環境を自動検出し、適切なバイナリをインストールします。</span>
-                    <span class="i18n-en">Each package is shipped as platform-optimised <code>.hjp</code> (Hajimu Plugin) files. The package manager auto-detects your platform and installs the correct binary.</span>
-                </p>
+                <h3><span class="i18n-ja">共同開発と更新</span><span class="i18n-en">Restoring and updating a project</span></h3>
+                <p class="i18n-ja">チームで <code>hajimu.json</code> と <code>hajimu.lock</code> を共有します。更新前に依存条件と更新候補を確認し、更新後に監査とテストを実行します。</p>
+                <p class="i18n-en">Commit both the manifest and the lock file. Restore pinned versions first, review the dependency graph and candidate, then audit and test the update.</p>
+                <div class="code-example"><pre>hajimu pkg install
+hajimu pkg tree
+hajimu pkg outdated
+hajimu pkg update hajimu_sqlite --dry-run
+hajimu pkg update hajimu_sqlite
+hajimu audit
+hajimu test</pre></div>
+                <p><a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/API_INDEX.md">API index</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">hajimu.json / hajimu.lock</a></p>
             </section>
         </div>
     </main>
