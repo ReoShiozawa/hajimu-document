@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GUI 開発 - はじむ</title>
-    <meta name="description" content="はじむ言語のhajimu_gui 14.50.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
+    <meta name="description" content="はじむ言語のhajimu_gui 14.51.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="ja_JP">
     <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/gui.html">
     <meta property="og:title" content="GUI 開発 - はじむ">
-    <meta property="og:description" content="はじむ言語のhajimu_gui 14.50.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
+    <meta property="og:description" content="はじむ言語のhajimu_gui 14.51.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="GUI 開発 - はじむ">
-    <meta name="twitter:description" content="はじむ言語のhajimu_gui 14.50.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
+    <meta name="twitter:description" content="はじむ言語のhajimu_gui 14.51.0。公式パッケージの導入、即時モードのGUI、ボタン・入力・TODOアプリ、登録APIと対応状況。">
 </head>
 <body class="page-loading">
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -49,11 +49,11 @@
         <div class="page-section">
 <h1>GUI 開発</h1>
 <p>公式パッケージ <code>hajimu_gui</code> は、はじむでデスクトップのウィンドウ、入力欄、ボタン、一覧などを作る即時モードGUIです。描画と状態管理を日本語で記述し、<a href="examples.html#inventory">棚番 Pro</a>のようなローカルアプリに発展させられます。</p>
-<p><strong>公式レジストリ版：14.50.0。</strong> この版のmacOS arm64配布バイナリでは登録API数が1,163件と確認できました。登録は機能やOSごとの動作を保証するものではありません。<a href="https://github.com/ReoShiozawa/hajimu/blob/main/registry/index.json">公式レジストリ</a>／<a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">14.50.0の公式説明</a>を参照してください。GitHubの最新公開リリースタグは<a href="https://github.com/ReoShiozawa/hajimu_gui/releases/tag/v14.5.0">v14.5.0</a>で、レジストリの登録版とは異なります。</p>
+<p><strong>公式レジストリ版：14.51.0。</strong> この版のmacOS arm64配布バイナリでは登録API数が1,163件と確認できました。登録は機能やOSごとの動作を保証するものではありません。<a href="https://github.com/ReoShiozawa/hajimu/blob/main/registry/index.json">公式レジストリ</a>／<a href="https://github.com/ReoShiozawa/hajimu_gui/blob/96f767f62a470a45f27e967e6effb5f6cbafd3a4/README.md">14.51.0の公式説明</a>を参照してください。仮想リストでは、フォーカスのある行から矢印キーやPage Up・Page Downで移動できます。</p>
 <p class="doc-links"><a href="#gui-install">導入</a><a href="#gui-hello">初めてのGUI</a><a href="#gui-counter">状態と操作</a><a href="#gui-todo">TODO</a><a href="#gui-api">API</a><a href="#gui-foundations">実用アプリへの発展</a></p>
 <section id="gui-install">
 <h2>インストール</h2>
-<p>はじむ v1.5.2以上と公式パッケージマネージャを利用します。新規プロジェクトのフォルダーで次を実行します。既に <code>hajimu.json</code> がある場合は初期化を省略してください。</p>
+<p>はじむ v1.6.0以上と公式パッケージマネージャを利用します。新規プロジェクトのフォルダーで次を実行します。既に <code>hajimu.json</code> がある場合は初期化を省略してください。</p>
 <div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">hajimu --version
 hajimu pkg init
 hajimu pkg info hajimu_gui
@@ -83,9 +83,9 @@ hajimu pkg audit</code></pre></div>
 <details><summary>ソースからビルドする場合</summary><p>対象版のソースとMakefile、OS別のビルド環境を確認したうえで実行します。macOSのObjective-C実装にはARC（付属Makefileで有効）が必要です。</p>
 <div class="code-shell" data-language="bash"><pre data-language="bash"><code class="language-bash">git clone https://github.com/ReoShiozawa/hajimu_gui.git
 cd hajimu_gui
-git checkout db3adb1c7a1cbbaca7f2d051341fb14735bdea05
+git checkout 96f767f62a470a45f27e967e6effb5f6cbafd3a4
 make</code></pre></div>
-<p>必要なコンパイラや開発用ライブラリ、生成・配置方法は<a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">公式ビルド手順</a>を確認してください。公式レジストリを使う通常の導入では <code>make install</code> は不要です。</p>
+<p>必要なコンパイラや開発用ライブラリ、生成・配置方法は<a href="https://github.com/ReoShiozawa/hajimu_gui/blob/96f767f62a470a45f27e967e6effb5f6cbafd3a4/README.md">公式ビルド手順</a>を確認してください。公式レジストリを使う通常の導入では <code>make install</code> は不要です。</p>
 </details>
 </section>
 
@@ -308,7 +308,7 @@ GUI.履歴破棄(履歴)</code></pre></div>
 <p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/README.md">棚番の教材・起動手順</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/app.jp">画面のはじむコード</a><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/60a296fdd4bf8daf907b85568e9c8e3ce2ab2ad5/14_%E5%AE%9F%E8%B7%B5%E4%BD%9C%E5%93%81%E9%9B%86/desktop-inventory/%E5%8F%B0%E5%B8%B3.jp">台帳のはじむコード</a></p>
 </section>
 <section id="gui-platforms"><h2>対応状況と制約</h2>
-<p>GUIは継続開発中です。以下は14.50.0の公式説明に基づきます。</p>
+<p>GUIは継続開発中です。以下は14.51.0の公式説明に基づきます。</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">機能</th>
 <th scope="col">確認・制約</th>
 </tr>
@@ -334,11 +334,11 @@ GUI.履歴破棄(履歴)</code></pre></div>
 <p>ここでのGUI例は macOS arm64 上、はじむ v1.5.2 と公式レジストリ14.50.0で確認しました。ウィンドウ例ではテスト時のみ描画後に自動終了させ、初期化・描画・終了経路を確認。クリック・IME・支援技術の全操作、Windows/Linuxの実機動作は未確認です。</p>
 </section>
 <section id="gui-sources"><h2>公式資料</h2>
-<ul><li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/README.md">最新登録版のREADME（14.50.0）</a>：基盤APIと制約、環境準備。</li>
-<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/docs/TUTORIAL.md">チュートリアル</a>：ウィジェット、レイアウト、応用例。</li>
-<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/docs/REFERENCE.md">APIリファレンス</a>：Phase別一覧と新しい基盤API。過去版の表もあるため現在のAPI状態と照合。</li>
-<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/docs/APPLICATION_FOUNDATIONS_PLAN.md">アプリケーション基盤の設計・検証</a>：実装の範囲と進捗。</li>
-<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/CHANGELOG.md">変更履歴</a>／<a href="https://github.com/ReoShiozawa/hajimu_gui/tree/db3adb1c7a1cbbaca7f2d051341fb14735bdea05/examples">公式サンプルコード</a>。</li>
+<ul><li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/96f767f62a470a45f27e967e6effb5f6cbafd3a4/README.md">最新登録版のREADME（14.51.0）</a>：基盤APIと制約、環境準備。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/96f767f62a470a45f27e967e6effb5f6cbafd3a4/docs/TUTORIAL.md">チュートリアル</a>：ウィジェット、レイアウト、応用例。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/96f767f62a470a45f27e967e6effb5f6cbafd3a4/docs/REFERENCE.md">APIリファレンス</a>：Phase別一覧と新しい基盤API。過去版の表もあるため現在のAPI状態と照合。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/96f767f62a470a45f27e967e6effb5f6cbafd3a4/docs/APPLICATION_FOUNDATIONS_PLAN.md">アプリケーション基盤の設計・検証</a>：実装の範囲と進捗。</li>
+<li><a href="https://github.com/ReoShiozawa/hajimu_gui/blob/96f767f62a470a45f27e967e6effb5f6cbafd3a4/CHANGELOG.md">変更履歴</a>／<a href="https://github.com/ReoShiozawa/hajimu_gui/tree/96f767f62a470a45f27e967e6effb5f6cbafd3a4/examples">公式サンプルコード</a>。</li>
 <li><a href="https://github.com/ReoShiozawa/hajimu_gui">GitHubリポジトリ</a>。不具合は実行環境、登録版、再現できる最小のコードと一緒に報告すると調査しやすくなります。</li>
 </ul>
 </section>

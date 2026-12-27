@@ -44,7 +44,7 @@
     <main id="main-content"><div class="page-section">
 <h1 data-i18n="faq.title">よくある質問 (FAQ)</h1>
 <p>インストール、実行、パッケージ導入で困ったときの確認手順をまとめています。使用中の版をまず確認し、最新版と開発版を区別してください。</p>
-<p>対象: 公開v1.5.2を基本とします。環境によってコマンドや対応ライブラリが異なる場合は、<a href="https://github.com/ReoShiozawa/hajimu/releases">GitHub Releases</a> と使用中の版のヘルプを確認してください。</p>
+<p>対象: 公開v1.6.0を基本とします。環境によってコマンドや対応ライブラリが異なる場合は、<a href="https://github.com/ReoShiozawa/hajimu/releases">GitHub Releases</a> と使用中の版のヘルプを確認してください。</p>
 <section id="basics"><h2>はじむについて</h2>
 <div class="faq-item"><h3>何を学べて、何を作れますか？</h3>
 <p>変数、式、条件分岐、繰り返し、関数、配列・辞書、クラスなどを日本語中心の構文で学べます。ファイルやJSON、HTTP、統計・行列計算などの組み込み機能、外部パッケージを組み合わせて学習から実用的な小規模ツールへ進めます。</p>
@@ -138,7 +138,7 @@ hajimu pkg audit</code></pre></div>
 <p>そのまま許可しないでください。ソースビルド時に外部コマンドを実行するための明示的な許可です。取得元、固定コミット、ビルド時に実行する処理を確認して、信頼でき必要な場合にだけ利用します。許可は依存側にも及びます。事前ビルド済みの公式パッケージの場合は、通常この許可を付ける必要はありません。</p>
 </div>
 <div class="faq-item"><h3>最新版のパッケージが pkg search に出ない</h3>
-<p>本体に同梱されたレジストリの時点と公式の最新一覧は異なることがあります。v1.5.2では初期配布時点の一覧が使われる環境があります。</p>
+<p>本体に同梱されたレジストリの時点と公式の最新一覧は異なることがあります。v1.6.0では初期配布時点の一覧が使われる環境があります。</p>
 <div class="code-example"><pre><code class="language-bash">hajimu pkg help
 hajimu pkg search dataframe
 hajimu pkg info hajimu_dataframe</code></pre></div>
@@ -153,7 +153,7 @@ hajimu pkg audit</code></pre></div>
 </div>
 <div class="faq-item"><h3>OSの依存ライブラリが不足している</h3>
 <p>例えばmacOSのSQLiteはシステムライブラリを利用しますが、他のパッケージではImageMagick、cairo、Python共有ライブラリなどが別途必要な場合があります。公式パッケージのREADMEと <code>pkg info</code> を確認してください。</p>
-<p>通常の <code>pkg add</code> はOSのパッケージを自動導入しません。開発版だけに <code>pkg runtime</code> / <code>--with-runtime</code> があります。v1.5.2では公式管理ガイドに従い依存コマンドを確認します。</p>
+<p>通常の <code>pkg add</code> はOSの依存を自動導入しません。<code>hajimu pkg runtime 名前</code> で必要なコマンドを確認し、導入する場合のみ <code>hajimu pkg add 名前 --with-runtime</code> を指定します。</p>
 <p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">OS別の実行時依存</a></p>
 </div>
 </section>
@@ -183,7 +183,7 @@ hajimu pkg audit</code></pre></div>
 <div class="code-example"><pre><code class="language-bash">hajimu --version
 hajimu pkg info hajimu_gui
 hajimu pkg audit</code></pre></div>
-<p>特に公式Windows v1.5.2はMSVCRTを使います。異なるCRTで構築されたプラグインはメモリ解放の問題が起きることがあります。<a href="plugins.html#api">ABIの説明</a> と <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">公式互換性情報</a>。</p>
+<p>特に公式Windows v1.6.0はMSVCRTを使います。異なるCRTで構築されたプラグインはメモリ解放の問題が起きることがあります。<a href="plugins.html#api">ABIの説明</a> と <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">公式互換性情報</a>。</p>
 </div>
 </section>
 <section id="development"><h2>デバッグ、テスト、性能</h2>

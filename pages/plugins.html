@@ -47,7 +47,7 @@
     <main id="main-content"><div class="page-section">
 <h1 data-i18n="plugins.title">プラグイン開発ガイド</h1>
 <p>言語本体に手を加えず、独自のライブラリを作るための開発者向けガイドです。最初に小さな純はじむパッケージを作り、ネイティブ拡張が必要になった段階でC ABIを使いましょう。</p>
-<p>対象: 公開リリース <code>v1.5.2</code> を基準。公式レジストリは本体とは別に更新されます。開発版のみの機能はその旨を明記します。<a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PLUGIN_DEVELOPMENT.md">English development guide</a>。</p>
+<p>対象: 公開リリース <code>v1.6.0</code> を基準。公式レジストリは本体とは別に更新されます。開発版のみの機能はその旨を明記します。<a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PLUGIN_DEVELOPMENT.md">English development guide</a>。</p>
 <section id="overview"><h2>拡張方式を選ぶ</h2>
 <div class="table-scroll"><table><thead><tr><th scope="col">方式</th><th scope="col">成果物</th><th scope="col">用途・移植性</th></tr></thead><tbody>
 <tr><td>ソースパッケージ</td><td><code>.jp</code> / <code>.haj</code> / <code>.hajimu</code></td><td>はじむだけで書く。処理の再利用、教材、業務ロジック。通常はビルド不要。</td></tr>
@@ -58,10 +58,10 @@
 <p>まずは <a href="#jp-package">純はじむパッケージの作成</a> から。ネイティブ拡張を使用する場合は次の手順へ進んでください。</p>
 </section>
 <section id="quickstart"><h2>クイックスタート：Cプラグイン</h2>
-<p>前提: はじむv1.5.2、Cコンパイラ、同じバージョンの公開ヘッダー。空の作業ディレクトリを使います。ここでは数値を二乗する関数を公開します。</p>
+<p>前提: はじむv1.6.0、Cコンパイラ、同じバージョンの公開ヘッダー。空の作業ディレクトリを使います。ここでは数値を二乗する関数を公開します。</p>
 <h3>1. ヘッダーを用意する</h3>
 <p>公式ソースを取得し、<code>include/hajimu_plugin.h</code> とその依存ヘッダー <code>include/hajimu_abi.h</code> を参照します。既にソースがある場合はクローン不要です。</p>
-<div class="code-example"><pre><code class="language-bash">git clone --branch v1.5.2 --depth 1 https://github.com/ReoShiozawa/hajimu.git hajimu-sdk
+<div class="code-example"><pre><code class="language-bash">git clone --branch v1.6.0 --depth 1 https://github.com/ReoShiozawa/hajimu.git hajimu-sdk
 mkdir plugin-demo
 cd plugin-demo</code></pre></div>
 <h3>2. my_math.c を作る</h3>
@@ -109,9 +109,9 @@ HAJIMU_PLUGIN_EXPORT HajimuPluginInfo *hajimu_plugin_init(void) {
 <tr><td><code>hajimu_plugin_init</code></td><td>必須。エクスポートした初期化関数が <code>HajimuPluginInfo *</code> を返す。</td></tr>
 <tr><td><code>HAJIMU_PLUGIN_ABI_EXPORT()</code></td><td>必須のABI情報を生成。エントリポイントと同じ翻訳単位で一度だけ展開する。</td></tr>
 </tbody></table></div>
-<p>公開v1.5.2のABI検査ではABI情報、<code>Value</code>・<code>HajimuPluginInfo</code>・<code>HajimuRuntime</code> のサイズや文字列フィールド位置などを確認します。旧ヘッダーでビルドしたファイルが拒否されたら、同じバージョンのヘッダーで再ビルドしてください。</p>
+<p>公開v1.6.0のABI検査ではABI情報、<code>Value</code>・<code>HajimuPluginInfo</code>・<code>HajimuRuntime</code> のサイズや文字列フィールド位置などを確認します。旧ヘッダーでビルドしたファイルが拒否されたら、同じバージョンのヘッダーで再ビルドしてください。</p>
 <blockquote><p><strong>注意:</strong> ABI検査はメモリ安全性やプラグインの信頼性そのものを保証しません。ABIが一致してもOS/CPUやWindowsのCRTが異なれば動作しない場合があります。</p></blockquote>
-<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/include/hajimu_plugin.h">v1.5.2 公開ヘッダー</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/include/hajimu_abi.h">ABI定義</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/main/src/plugin.c">ローダー実装</a></p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.6.0/include/hajimu_plugin.h">v1.6.0 公開ヘッダー</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.6.0/include/hajimu_abi.h">ABI定義</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/main/src/plugin.c">ローダー実装</a></p>
 </section>
 <section id="helpers"><h2>値・引数・メモリ管理</h2>
 <h3>値の作成</h3>
@@ -140,7 +140,7 @@ return hajimu_string(text);</code></pre></div>
 <li>文字列のバイト数とUnicode文字数は同じとは限らない。CでUTF-8を扱う場合は境界に注意する。</li>
 <li>スレッドからのランタイム呼び出しやコールバックの長期保持は、設計・寿命・同期を別途検証する。</li>
 </ul>
-<p>詳細な型レイアウトや所有権契約は <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.5.2/include/hajimu_plugin.h">対象バージョンのヘッダー</a> を正とします。</p>
+<p>詳細な型レイアウトや所有権契約は <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.6.0/include/hajimu_plugin.h">対象バージョンのヘッダー</a> を正とします。</p>
 </section>
 <section id="compile"><h2>プラットフォーム別ビルド</h2>
 <p>プロジェクトごとに対応OS/CPUと実行時依存、対象のはじむ版をREADMEに記載してください。個別バイナリは個別にビルドし、実際に読み込んで検証します。</p>
@@ -150,7 +150,7 @@ return hajimu_string(text);</code></pre></div>
 <tr><td>Windows x64 (MinGW-w64)</td><td><code>gcc -shared -I../hajimu-sdk/include my_math.c -o my_math-windows-x64.hjp</code></td><td><code>my_math-windows-x64.hjp</code></td></tr>
 </tbody></table></div>
 <p>OS別のサフィックスは <code>HAJIMU_HJP_SUFFIX</code> に定義されています。共有ライブラリへ依存する場合は各OSのリンカー設定も必要です。macOS例はApple Siliconで実行確認済み。Linux/Windowsの例はビルド構成の例であり、ここで全OSでの動作を保証するものではありません。</p>
-<blockquote><p><strong>注意:</strong> 公式Windows v1.5.2の本体はMSVCRTを使用します。別のCRTで確保した文字列・配列を本体で解放すると、読み込み成功後に異常終了することがあります。UCRTホストの独自ビルドは対応するプラグインを再ビルドしてください。詳細は <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">Windows配布物の互換性確認</a>。公式一覧の3環境の配布物はmacOS arm64・Linux x64・Windows x64が対象です。</p></blockquote>
+<blockquote><p><strong>注意:</strong> 公式Windows v1.6.0の本体はMSVCRTを使用します。別のCRTで確保した文字列・配列を本体で解放すると、読み込み成功後に異常終了することがあります。UCRTホストの独自ビルドは対応するプラグインを再ビルドしてください。詳細は <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">Windows配布物の互換性確認</a>。公式一覧の3環境の配布物はmacOS arm64・Linux x64・Windows x64が対象です。</p></blockquote>
 <h3>Makefileで再現可能にする</h3>
 <div class="code-example"><pre><code class="language-makefile">CC ?= cc
 HAJIMU_INCLUDE ?= ../hajimu-sdk/include
@@ -257,10 +257,10 @@ hajimu 情報 main.hjp</code></pre></div>
 hajimu pkg init
 hajimu pkg add OWNER/REPO
 hajimu pkg audit</code></pre></div>
-<blockquote><p><strong>注意:</strong> 自作パッケージをGitHubで配布する操作と、公式レジストリへ登録する操作は別です。v1.5.2に <code>pkg publish</code> コマンドはありません。ビルドを要求するパッケージでは取得元・固定コミット・ビルド内容を確認した上で必要な場合に限り <code>--allow-scripts</code> を使用します。この許可は依存先にも及びます。</p></blockquote>
+<blockquote><p><strong>注意:</strong> 自作パッケージをGitHubで配布する操作と、公式レジストリへ登録する操作は別です。v1.6.0に <code>pkg publish</code> コマンドはありません。依存のないスクリプトは <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.6.0/docs/PACKAGE_PUBLISH.md">tools/publish.cjs による公開手順</a> を使えます。ビルドを要求するパッケージでは取得元・固定コミット・ビルド内容を確認した上で必要な場合に限り <code>--allow-scripts</code> を使用します。この許可は依存先にも及びます。</p></blockquote>
 <h3>依存関係の定義</h3>
 <div class="code-example"><pre><code class="language-json">&quot;dependencies&quot;: {
-  &quot;hajimu_gui&quot;: {&quot;version&quot;: &quot;^14.50.0&quot;}
+  &quot;hajimu_gui&quot;: {&quot;version&quot;: &quot;^14.51.0&quot;}
 }</code></pre></div>
 <p>上は <code>hajimu.json</code> の一部です。登録名で追加する場合は <code>source</code> を省略してレジストリに従います。 <code>source</code> に取得元を指定する場合は直接指定となり、公式の登録版選択・配布方式とは別の経路です。SemVer制約は <code>version</code>、実際に解決された版・取得元・コミット等は <code>hajimu.lock</code> に記録されます。</p>
 <h3>パッケージ管理コマンド</h3>
@@ -281,10 +281,10 @@ hajimu pkg audit</code></pre></div>
 <ul>
 <li><code>hajimu.json</code> と <code>hajimu.lock</code> はGitで共有。<code>hajimu_packages/</code> は生成物として通常コミットしない。</li>
 <li>公式レジストリの署名と固定コミット、対応プラットフォームのSHA-256を照合する。検証失敗時は中止し、署名やハッシュ検査を無効にして解決しない。</li>
-<li>v1.5.2の同梱レジストリは新しいパッケージを含まないことがあります。最新の署名付き公式一覧を利用する方法は <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">公式管理仕様</a> に従う。外部HTTPSレジストリには信頼できる公開鍵指定が必要。</li>
+<li>v1.6.0の同梱レジストリは新しいパッケージを含まないことがあります。最新の署名付き公式一覧を利用する方法は <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">公式管理仕様</a> に従う。外部HTTPSレジストリには信頼できる公開鍵指定が必要。</li>
 <li><code>pkg audit</code> はlock・導入状態の検査です。依存の全コード・既知脆弱性・実行時の振る舞いを保証するものではありません。</li>
 </ul>
-<p>OSの実行時依存が別に必要な場合は <code>pkg info</code> と各パッケージREADMEを確認します。開発版には <code>pkg runtime</code> / <code>--with-runtime</code> もありますが、v1.5.2では未提供です。公式管理仕様に記載のコマンド表示手順を使ってください。</p>
+<p>通常の <code>pkg add</code> はOSの依存を自動導入しません。<code>hajimu pkg runtime 名前</code> で必要なコマンドを確認し、導入する場合のみ <code>hajimu pkg add 名前 --with-runtime</code> を指定します。</p>
 <p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/main/registry/index.json">公式レジストリ</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md">管理・信頼モデル</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/main/SECURITY.md">セキュリティポリシー</a></p>
 </section>
 <section id="tips"><h2>テストと公開前チェック</h2>

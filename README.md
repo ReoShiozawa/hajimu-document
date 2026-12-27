@@ -8,6 +8,8 @@
 
 ## 変更を試す
 
+本体のコミットと署名済み索引を確認した後、`node tools/sync-packages.cjs ../jp` で登録版・リンクを更新します。`--check` では差分だけを検査します。追加・削除されたAPIと実行時依存の説明は手動で点検し、以下の検索データも再生成してください。
+
 このリポジトリのルートが GitHub Pages の配信元です。HTML、CSS、JavaScriptのみで配信し、通常の閲覧時にサーバー上でプログラムを実行する仕組みはありません。サイトのビルドや外部検索サービスも不要です。
 
 ~~~sh
@@ -89,7 +91,7 @@ python -B tests/check_browser.py --axe /tmp/hajimu-a11y/node_modules/axe-core/ax
 python -B tests/check_external.py --json /tmp/hajimu-external-links.json
 ~~~
 
-data-hajimu-example で実行を明示した、信頼できるコード例は実際のはじむ v1.5.2 で確認できます。例は個別の一時フォルダーで実行されますが、OSのサンドボックスではありません。閲覧者から投稿された任意コードやネット処理の例をこのテストに追加しないでください。
+data-hajimu-example で実行を明示した、信頼できるコード例は実際のはじむ v1.6.0 で確認できます。例は個別の一時フォルダーで実行されますが、OSのサンドボックスではありません。閲覧者から投稿された任意コードやネット処理の例をこのテストに追加しないでください。
 
 ~~~sh
 python -B tests/check_examples.py --hajimu-bin /path/to/hajimu

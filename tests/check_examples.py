@@ -53,11 +53,11 @@ def main():
     parser.add_argument("--page", action="append", help="例: pages/guide.html")
     args = parser.parse_args()
     if not args.hajimu_bin:
-        parser.error("信頼できるはじむ v1.5.2 の実行ファイルを指定してください")
+        parser.error("信頼できるはじむ v1.6.0 の実行ファイルを指定してください")
     binary = args.hajimu_bin.resolve()
     version = subprocess.run([str(binary),"--version"],capture_output=True,text=True,timeout=10)
-    if version.returncode != 0 or "1.5.2" not in version.stdout:
-        parser.error(f"v1.5.2を使用してください: {version.stdout.strip()}")
+    if version.returncode != 0 or "1.6.0" not in version.stdout:
+        parser.error(f"v1.6.0を使用してください: {version.stdout.strip()}")
     print("Runtime:",version.stdout.strip())
 
     results = []
