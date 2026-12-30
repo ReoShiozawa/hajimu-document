@@ -432,25 +432,27 @@ class Audit:
             def filters():
                 self.go(page,"pages/packages.html")
                 entries=page.locator("article.package-entry[data-package]")
-                assert entries.count()==25, f"registry記事数{entries.count()}"
+                assert entries.count()==41, f"registry記事数{entries.count()}"
                 ids=entries.evaluate_all("els=>els.map(el=>[el.id,el.dataset.package])")
-                assert len({item[0] for item in ids})==25 and all(id==pkg for id,pkg in ids)
+                assert len({item[0] for item in ids})==41 and all(id==pkg for id,pkg in ids)
                 query=page.locator("#package-query")
                 category=page.locator("#package-category")
                 count=page.locator("#package-count")
                 empty=page.locator("#package-empty")
                 assert query.is_visible() and category.is_visible()
+                query.fill("hajimu_chemistry")
+                assert page.locator("#hajimu_chemistry").is_visible()
                 query.fill("hajimu_ml")
                 assert page.locator("#hajimu_ml").is_visible()
                 visible=page.locator("article.package-entry[data-package]:visible")
-                assert 0<visible.count()<25
+                assert 0<visible.count()<41
                 query.fill("not-found-zzzzzzz")
                 assert visible.count()==0 and empty.is_visible()
                 page.locator("#package-clear").click()
-                assert visible.count()==25 and not empty.is_visible()
+                assert visible.count()==41 and not empty.is_visible()
                 assert query.evaluate("e=>document.activeElement===e")
                 category.select_option("desktop")
-                assert visible.count()>0 and visible.count()<25
+                assert visible.count()>0 and visible.count()<41
                 assert visible.evaluate_all("els=>els.every(e=>e.dataset.category==='desktop')")
                 assert count.inner_text().strip()
                 # フィルタで隠した項目への深いリンクを開くと内容が復帰し、該当箇所が画面に入る。
@@ -458,7 +460,7 @@ class Audit:
                 target=page.locator("#hajimu_ml")
                 target.wait_for(state="visible")
                 page.wait_for_timeout(140)
-                assert visible.count()==25
+                assert visible.count()==41
                 bounds=target.evaluate("el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,viewport:innerHeight})")
                 assert bounds["top"]<=bounds["viewport"] and bounds["bottom"]>0,f"隠れたアンカー復帰後にスクロール不能 {bounds}"
                 page.locator("#lang-toggle").click()
@@ -466,7 +468,7 @@ class Audit:
                 assert category.locator("option").first.inner_text()=="All categories"
                 query.fill("machine learning")
                 assert target.is_visible()
-            self.check("25-package filter, category, empty, clear, hash recovery and English",filters)
+            self.check("41-package filter, category, empty, clear, hash recovery and English",filters)
         finally:
             context.close()
         no_js,violations=self.context(390,no_js=True)
@@ -474,9 +476,9 @@ class Audit:
             p=no_js.new_page()
             def fallback():
                 self.go(p,"pages/packages.html")
-                assert p.locator("article.package-entry:visible").count()==25
+                assert p.locator("article.package-entry:visible").count()==41
                 assert not p.locator("#package-filter-controls").is_visible()
-            self.check("25-package catalog without JavaScript",fallback)
+            self.check("41-package catalog without JavaScript",fallback)
         finally:
             no_js.close()
 

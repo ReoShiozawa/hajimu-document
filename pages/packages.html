@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>パッケージ一覧 - はじむ / Packages - Hajimu</title>
-    <meta name="description" content="はじむ言語の公式レジストリ25パッケージ。登録版、対応OS、実行時依存、インストール、APIと実行例のリファレンス。">
+    <meta name="description" content="はじむ言語の公式レジストリ41パッケージ。登録版、対応OS、実行時依存、インストール、APIと実行例のリファレンス。">
     <script>document.documentElement.classList.add('js-enabled');</script>
     <link rel="stylesheet" href="../assets/css/style.css">
     <noscript>
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="ja_JP">
     <meta property="og:url" content="https://reoshiozawa.github.io/hajimu-document/pages/packages.html">
     <meta property="og:title" content="パッケージ一覧 - はじむ / Packages - Hajimu">
-    <meta property="og:description" content="はじむ言語の公式レジストリ25パッケージ。登録版、対応OS、実行時依存、インストール、APIと実行例のリファレンス。">
+    <meta property="og:description" content="はじむ言語の公式レジストリ41パッケージ。登録版、対応OS、実行時依存、インストール、APIと実行例のリファレンス。">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="パッケージ一覧 - はじむ / Packages - Hajimu">
-    <meta name="twitter:description" content="はじむ言語の公式レジストリ25パッケージ。登録版、対応OS、実行時依存、インストール、APIと実行例のリファレンス。">
+    <meta name="twitter:description" content="はじむ言語の公式レジストリ41パッケージ。登録版、対応OS、実行時依存、インストール、APIと実行例のリファレンス。">
 </head>
 <body class="page-loading">
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -48,13 +48,13 @@
         <main id="main-content">
       <div class="page-section package-page">
         <h1 id="packages-overview" data-i18n="pkg.title">公式パッケージ一覧</h1>
-        <p><span class="i18n-ja">公式レジストリから利用できる25のネイティブパッケージを、登録版・実行時依存・実用例とともに紹介します。プロジェクトで使うにはGitHubリポジトリ名ではなく登録名を指定するのが推奨です。</span><span class="i18n-en">Explore 25 native packages from the official registry, with pinned versions, runtime requirements, APIs and examples. Install by registered package name rather than repository name.</span></p>
+        <p><span class="i18n-ja">公式レジストリから利用できる41のネイティブパッケージを、登録版・実行時依存・実用例とともに紹介します。プロジェクトで使うにはGitHubリポジトリ名ではなく登録名を指定するのが推奨です。</span><span class="i18n-en">Explore 41 native packages from the official registry, with pinned versions, runtime requirements, APIs and examples. Install by registered package name rather than repository name.</span></p>
         <div class="package-summary">
-            <div><strong>25</strong><span><span class="i18n-ja">登録パッケージ</span><span class="i18n-en">Registry packages</span></span></div>
+            <div><strong>41</strong><span><span class="i18n-ja">登録パッケージ</span><span class="i18n-en">Registry packages</span></span></div>
             <div><strong>3</strong><span>macOS arm64 / Linux x64 / Windows x64</span></div>
             <div><strong>v1.6.0</strong><span><span class="i18n-ja">現在の実行例基準</span><span class="i18n-en">Example runtime baseline</span></span></div>
         </div>
-        <p class="package-note"><strong><span class="i18n-ja">照合日: 2026-12-28</span><span class="i18n-en">Verified: 28 Dec 2026</span></strong> · <a href="https://github.com/ReoShiozawa/hajimu/blob/135d19029e643256de0d10fb6c05d8d701ead785/registry/index.json" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">署名付き公式レジストリ</span><span class="i18n-en">Signed official registry</span></a> (<code>135d19029e64</code>)。<span class="i18n-ja">25件の登録情報と3環境のSHA-256（75件）を照合しました。</span><span class="i18n-en">Checked 25 registry entries and 75 platform-specific binary hashes.</span></p>
+        <p class="package-note"><strong><span class="i18n-ja">照合日: 2026-12-30</span><span class="i18n-en">Verified: 30 Dec 2026</span></strong> · <a href="https://github.com/ReoShiozawa/hajimu/blob/81830a12e1711b37c7a206e0576a8f0e02c760a7/registry/index.json" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">署名付き公式レジストリ</span><span class="i18n-en">Signed official registry</span></a> (<code>81830a12e171</code>)。<span class="i18n-ja">41件の登録情報と3環境のSHA-256（123件）を照合しました。</span><span class="i18n-en">Checked 41 registry entries and 123 platform-specific binary hashes.</span></p>
 
         <section id="catalog" class="package-catalog">
             <h2><span class="i18n-ja">パッケージを探す</span><span class="i18n-en">Find a package</span></h2>
@@ -79,22 +79,38 @@
 <tr data-package-row="engine_ui" data-category="game"><td><a href="#engine_ui"><code>engine_ui</code></a></td><td><code>1.2.1</code></td><td><span class="i18n-ja">ゲーム・音声</span><span class="i18n-en">Game systems and audio</span></td><td><span class="i18n-ja">ゲーム内UIシステム</span><span class="i18n-en">Manage hit tests, button states, sliders, checkboxes, input and vertical layouts for games. Draw widgets with a separate renderer.</span></td></tr>
 <tr data-package-row="engine_rpg" data-category="game"><td><a href="#engine_rpg"><code>engine_rpg</code></a></td><td><code>1.3.1</code></td><td><span class="i18n-ja">ゲーム・音声</span><span class="i18n-en">Game systems and audio</span></td><td><span class="i18n-ja">バトル、データベース、会話、セーブ機能</span><span class="i18n-en">Game logic for RPG characters, skills, items, inventory, combat, dialog, flags and saves.</span></td></tr>
 <tr data-package-row="engine_audio" data-category="game"><td><a href="#engine_audio"><code>engine_audio</code></a></td><td><code>1.3.1</code></td><td><span class="i18n-ja">ゲーム・音声</span><span class="i18n-en">Game systems and audio</span></td><td><span class="i18n-ja">BGM・効果音向けオーディオエンジン</span><span class="i18n-en">BGM streaming and sound effect playback with miniaudio, including volume, loop and playback position.</span></td></tr>
+<tr data-package-row="hajimu_http" data-category="network"><td><a href="#hajimu_http"><code>hajimu_http</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">HTTP通信、セッションとファイル転送</span><span class="i18n-en">URL queries, HTTP sessions and file transfers</span></td></tr>
+<tr data-package-row="hajimu_crypto" data-category="network"><td><a href="#hajimu_crypto"><code>hajimu_crypto</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">ハッシュ・署名・暗号化とパスワード保護</span><span class="i18n-en">Hashing, signatures and authenticated encryption</span></td></tr>
+<tr data-package-row="hajimu_auth" data-category="network"><td><a href="#hajimu_auth"><code>hajimu_auth</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">OAuth 2.0、OpenID ConnectとJWT</span><span class="i18n-en">OAuth 2.0, OpenID Connect and JWT</span></td></tr>
+<tr data-package-row="hajimu_html" data-category="network"><td><a href="#hajimu_html"><code>hajimu_html</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">HTML解析と要素抽出</span><span class="i18n-en">HTML parsing and CSS selectors</span></td></tr>
 <tr data-package-row="hajimu_web" data-category="network"><td><a href="#hajimu_web"><code>hajimu_web</code></a></td><td><code>5.4.3</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">HTTPサーバー、ルーティング、セッション、テンプレート</span><span class="i18n-en">HTTP server and routing, JSON responses, middleware, sessions and templating for web applications.</span></td></tr>
 <tr data-package-row="hajimu_discord" data-category="network"><td><a href="#hajimu_discord"><code>hajimu_discord</code></a></td><td><code>2.3.2</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">Discord Gateway・REST APIプラグイン</span><span class="i18n-en">Discord Gateway/REST v10 bot development with Japanese event and response APIs.</span></td></tr>
-<tr data-package-row="hajimu_browser" data-category="network"><td><a href="#hajimu_browser"><code>hajimu_browser</code></a></td><td><code>0.2.1</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">ローカルWebDriverによるブラウザ操作</span><span class="i18n-en">Connects to an already-running local W3C WebDriver for navigation, CSS selectors, wait, input, clicks and text.</span></td></tr>
+<tr data-package-row="hajimu_browser" data-category="network"><td><a href="#hajimu_browser"><code>hajimu_browser</code></a></td><td><code>0.3.0</code></td><td><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></td><td><span class="i18n-ja">ローカルWebDriverによるブラウザ操作</span><span class="i18n-en">Connects to an already-running local W3C WebDriver for navigation, CSS selectors, wait, input, clicks and text.</span></td></tr>
+<tr data-package-row="hajimu_onnx" data-category="data"><td><a href="#hajimu_onnx"><code>hajimu_onnx</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">ONNXモデルの推論</span><span class="i18n-en">ONNX inference and score processing</span></td></tr>
+<tr data-package-row="hajimu_science" data-category="data"><td><a href="#hajimu_science"><code>hajimu_science</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">数値積分、微分、最適化と補間</span><span class="i18n-en">Numerical integration, optimization and root finding</span></td></tr>
+<tr data-package-row="hajimu_stats" data-category="data"><td><a href="#hajimu_stats"><code>hajimu_stats</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">統計検定、分布と区間推定</span><span class="i18n-en">Statistical tests, distributions and estimation</span></td></tr>
+<tr data-package-row="hajimu_linalg" data-category="data"><td><a href="#hajimu_linalg"><code>hajimu_linalg</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">行列分解と最小二乗法</span><span class="i18n-en">Matrix decompositions and least squares</span></td></tr>
+<tr data-package-row="hajimu_nn" data-category="data"><td><a href="#hajimu_nn"><code>hajimu_nn</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">多層ニューラルネットワークの学習・評価・保存</span><span class="i18n-en">Neural network training, evaluation and persistence</span></td></tr>
+<tr data-package-row="hajimu_chemistry" data-category="data"><td><a href="#hajimu_chemistry"><code>hajimu_chemistry</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">化学式、化学量論と分子構造データの解析</span><span class="i18n-en">Chemical formulas, stoichiometry and molecular data</span></td></tr>
+<tr data-package-row="hajimu_features" data-category="data"><td><a href="#hajimu_features"><code>hajimu_features</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">訓練表で学習した数値補完・標準化・One-hot変換と前処理モデルの保存</span><span class="i18n-en">Numeric imputation, scaling and one-hot encoding</span></td></tr>
+<tr data-package-row="hajimu_signal" data-category="data"><td><a href="#hajimu_signal"><code>hajimu_signal</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">化学スペクトル・時系列の周波数解析、補正とピーク定量</span><span class="i18n-en">Spectrum analysis, peak detection and time series</span></td></tr>
 <tr data-package-row="jp_cel" data-category="data"><td><a href="#jp_cel"><code>jp_cel</code></a></td><td><code>0.2.2</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">xlsx、CSV、セル、範囲を扱う表計算パッケージ</span><span class="i18n-en">Generate or read XLSX and CSV without Excel. Workbooks, sheets, cells, formatting, filtering, formulas and date conversion.</span></td></tr>
-<tr data-package-row="hajimu_dataframe" data-category="data"><td><a href="#hajimu_dataframe"><code>hajimu_dataframe</code></a></td><td><code>0.3.2</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">表の結合・欠損処理・ピボット集計</span><span class="i18n-en">Two-dimensional tables and CSV: filtering, sorting, group sums, descriptive statistics, joins, missing data and pivots.</span></td></tr>
-<tr data-package-row="hajimu_plot" data-category="data"><td><a href="#hajimu_plot"><code>hajimu_plot</code></a></td><td><code>0.3.2</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">SVG/PNGグラフ、軸名付き散布図</span><span class="i18n-en">SVG and PNG charts including bars, lines, scatter plots, histograms, multi-series and labeled axes.</span></td></tr>
-<tr data-package-row="hajimu_ml" data-category="data"><td><a href="#hajimu_ml"><code>hajimu_ml</code></a></td><td><code>0.2.1</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">標準化、単回帰、k近傍分類、回帰・分類評価</span><span class="i18n-en">Lightweight machine learning (ML) library for scaling, linear regression, k-nearest neighbors and regression/classification metrics, without an external ML framework.</span></td></tr>
-<tr data-package-row="hajimu_sqlite" data-category="data"><td><a href="#hajimu_sqlite"><code>hajimu_sqlite</code></a></td><td><code>0.3.2</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">SQLiteの接続・SQL実行</span><span class="i18n-en">SQLite local files or in-memory databases with SQL, transactions, batch statements, paging and CSV export.</span></td></tr>
-<tr data-package-row="hajimu_postgres" data-category="data"><td><a href="#hajimu_postgres"><code>hajimu_postgres</code></a></td><td><code>0.3.2</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">PostgreSQLの接続・SQL実行</span><span class="i18n-en">PostgreSQL client using libpq, with SQL, transactions, detailed results, batch updates, paging and CSV export.</span></td></tr>
-<tr data-package-row="hajimu_pdf" data-category="data"><td><a href="#hajimu_pdf"><code>hajimu_pdf</code></a></td><td><code>0.2.1</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">A4 PDF帳票の生成</span><span class="i18n-en">A4 PDF generation for text lines and paginated reports with repeated title, wrapping and page numbers.</span></td></tr>
-<tr data-package-row="hajimu_test" data-category="integration"><td><a href="#hajimu_test"><code>hajimu_test</code></a></td><td><code>0.3.1</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">テストの判定、集計、JUnit XML出力</span><span class="i18n-en">Small testing library for equality, approximate comparisons and boolean assertions, with counts and JUnit XML.</span></td></tr>
-<tr data-package-row="hajimu_python" data-category="integration"><td><a href="#hajimu_python"><code>hajimu_python</code></a></td><td><code>0.3.2</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">CPython関数呼び出し</span><span class="i18n-en">Call functions from a regular CPython runtime in the same process, including its standard library and trusted local modules.</span></td></tr>
-<tr data-package-row="hajimu_zip" data-category="integration"><td><a href="#hajimu_zip"><code>hajimu_zip</code></a></td><td><code>0.3.1</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">ZIP作成と指定ファイルの展開</span><span class="i18n-en">ZIP text entries, listing and reading, packing multiple files and extracting a selected entry.</span></td></tr>
-<tr data-package-row="hajimu_image" data-category="integration"><td><a href="#hajimu_image"><code>hajimu_image</code></a></td><td><code>0.3.2</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">PNG/JPEGの作成・変換・拡縮</span><span class="i18n-en">ImageMagick-based still-image processing: PNG/JPEG/WebP creation, resize, crop, rotation, pixels, composition and export.</span></td></tr>
-<tr data-package-row="hajimu_serial" data-category="integration"><td><a href="#hajimu_serial"><code>hajimu_serial</code></a></td><td><code>0.2.1</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">シリアルポートの送受信</span><span class="i18n-en">Text and binary communication over serial ports at 9600 or 115200 bps, 8N1.</span></td></tr>
-<tr data-package-row="hajimu_camera" data-category="integration"><td><a href="#hajimu_camera"><code>hajimu_camera</code></a></td><td><code>0.2.1</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">FFmpegによるカメラの静止画保存</span><span class="i18n-en">Capture PNG still images with FFmpeg, including requested dimensions and a synthetic test source.</span></td></tr></tbody>
+<tr data-package-row="hajimu_dataframe" data-category="data"><td><a href="#hajimu_dataframe"><code>hajimu_dataframe</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">表の結合・欠損処理・ピボット集計</span><span class="i18n-en">Two-dimensional tables and CSV: filtering, sorting, group sums, descriptive statistics, joins, missing data and pivots.</span></td></tr>
+<tr data-package-row="hajimu_plot" data-category="data"><td><a href="#hajimu_plot"><code>hajimu_plot</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">SVG/PNGグラフ、軸名付き散布図</span><span class="i18n-en">SVG and PNG charts including bars, lines, scatter plots, histograms, multi-series and labeled axes.</span></td></tr>
+<tr data-package-row="hajimu_ml" data-category="data"><td><a href="#hajimu_ml"><code>hajimu_ml</code></a></td><td><code>0.3.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">標準化、単回帰、k近傍分類、回帰・分類評価</span><span class="i18n-en">Lightweight machine learning (ML) library for scaling, linear regression, k-nearest neighbors and regression/classification metrics, without an external ML framework.</span></td></tr>
+<tr data-package-row="hajimu_sqlite" data-category="data"><td><a href="#hajimu_sqlite"><code>hajimu_sqlite</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">SQLiteの接続・SQL実行</span><span class="i18n-en">SQLite local files or in-memory databases with SQL, transactions, batch statements, paging and CSV export.</span></td></tr>
+<tr data-package-row="hajimu_postgres" data-category="data"><td><a href="#hajimu_postgres"><code>hajimu_postgres</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">PostgreSQLの接続・SQL実行</span><span class="i18n-en">PostgreSQL client using libpq, with SQL, transactions, detailed results, batch updates, paging and CSV export.</span></td></tr>
+<tr data-package-row="hajimu_pdf" data-category="data"><td><a href="#hajimu_pdf"><code>hajimu_pdf</code></a></td><td><code>0.3.0</code></td><td><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></td><td><span class="i18n-ja">A4 PDF帳票の生成</span><span class="i18n-en">A4 PDF generation for text lines and paginated reports with repeated title, wrapping and page numbers.</span></td></tr>
+<tr data-package-row="hajimu_datetime" data-category="integration"><td><a href="#hajimu_datetime"><code>hajimu_datetime</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">日時演算、書式とタイムゾーン</span><span class="i18n-en">Time zones, date arithmetic and formatting</span></td></tr>
+<tr data-package-row="hajimu_log" data-category="integration"><td><a href="#hajimu_log"><code>hajimu_log</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">構造化ログとファイル管理</span><span class="i18n-en">Structured event logs and rotation</span></td></tr>
+<tr data-package-row="hajimu_config" data-category="integration"><td><a href="#hajimu_config"><code>hajimu_config</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">設定ファイルの読み書き</span><span class="i18n-en">Configuration files, validation and merging</span></td></tr>
+<tr data-package-row="hajimu_japanese" data-category="integration"><td><a href="#hajimu_japanese"><code>hajimu_japanese</code></a></td><td><code>0.2.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">日本語の表記変換と読み</span><span class="i18n-en">Japanese normalization, readings and search</span></td></tr>
+<tr data-package-row="hajimu_test" data-category="integration"><td><a href="#hajimu_test"><code>hajimu_test</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">テストの判定、集計、JUnit XML出力</span><span class="i18n-en">Small testing library for equality, approximate comparisons and boolean assertions, with counts and JUnit XML.</span></td></tr>
+<tr data-package-row="hajimu_python" data-category="integration"><td><a href="#hajimu_python"><code>hajimu_python</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">CPython関数呼び出し</span><span class="i18n-en">Call functions from a regular CPython runtime in the same process, including its standard library and trusted local modules.</span></td></tr>
+<tr data-package-row="hajimu_zip" data-category="integration"><td><a href="#hajimu_zip"><code>hajimu_zip</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">ZIP作成と指定ファイルの展開</span><span class="i18n-en">ZIP text entries, listing and reading, packing multiple files and extracting a selected entry.</span></td></tr>
+<tr data-package-row="hajimu_image" data-category="integration"><td><a href="#hajimu_image"><code>hajimu_image</code></a></td><td><code>0.4.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">PNG/JPEGの作成・変換・拡縮</span><span class="i18n-en">ImageMagick-based still-image processing: PNG/JPEG/WebP creation, resize, crop, rotation, pixels, composition and export.</span></td></tr>
+<tr data-package-row="hajimu_serial" data-category="integration"><td><a href="#hajimu_serial"><code>hajimu_serial</code></a></td><td><code>0.3.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">シリアルポートの送受信</span><span class="i18n-en">Text and binary communication over serial ports at 9600 or 115200 bps, 8N1.</span></td></tr>
+<tr data-package-row="hajimu_camera" data-category="integration"><td><a href="#hajimu_camera"><code>hajimu_camera</code></a></td><td><code>0.3.0</code></td><td><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></td><td><span class="i18n-ja">FFmpegによるカメラの静止画保存</span><span class="i18n-en">Capture PNG still images with FFmpeg, including requested dimensions and a synthetic test source.</span></td></tr></tbody>
             </table></div>
             <p id="package-empty" class="package-note" hidden><span class="i18n-ja">一致するパッケージがありません。検索語・カテゴリを変更してください。</span><span class="i18n-en">No packages match. Change the search or category.</span></p>
             <p><span class="i18n-ja">新規の</span><span class="i18n-en">New:</span> <a href="#hajimu_ml">hajimu_ml</a>・<a href="#hajimu_serial">hajimu_serial</a>・<a href="#hajimu_camera">hajimu_camera</a>・<a href="#hajimu_pdf">hajimu_pdf</a>・<a href="#hajimu_browser">hajimu_browser</a> <span class="i18n-ja">も登録名から導入できます。</span><span class="i18n-en">can all be installed by registry name.</span></p>
@@ -117,7 +133,7 @@ hajimu pkg audit</code></pre></div>
 表示(表[&quot;統計&quot;](明細, 1))</code></pre></div>
             <p><span class="i18n-ja">出力例：水90、茶200、統計の件数3・合計290。失敗時は各パッケージのエラー取得関数を確認してください。</span><span class="i18n-en">Expected group totals: water 90, tea 200; statistics count 3, sum 290. On failure, consult the package&#x27;s error function.</span></p>
             <h3><span class="i18n-ja">登録名が見つからない場合</span><span class="i18n-en">If the registered package is not found</span></h3>
-            <p><span class="i18n-ja">v1.6.0の公式索引は25件です。実行ファイル単体の場合は同じリリースの <code>hajimu-registry.zip</code> も入手してください。</span><span class="i18n-en">The 1.6.0 registry lists 25 packages. For standalone executables, also download <code>hajimu-registry.zip</code> from the same release.</span></p>
+            <p><span class="i18n-ja">v1.6.0同梱の索引は25件です。追加の16件には下記の最新索引を使います。実行ファイル単体の場合は同じリリースの <code>hajimu-registry.zip</code> も入手してください。</span><span class="i18n-en">The bundled 1.6.0 index lists 25 packages. Use the current index below for the additional 16. For standalone executables, also download <code>hajimu-registry.zip</code> from the same release.</span></p>
             <p><a href="https://github.com/ReoShiozawa/hajimu/releases" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">本体の公式配布</span><span class="i18n-en">Official runtime releases</span></a> <span class="i18n-ja">に含まれるregistryのpublic-key.pemを信頼できる場所に展開し、次の例のパスを自分の環境に置き換えます。秘密鍵ではなく公開鍵です。</span><span class="i18n-en">contains the registry public-key.pem. Extract it to a trusted location and replace the example path with the actual public key. Do not use a private signing key.</span></p>
             <div class="code-example"><pre><code class="language-bash">export HAJIMU_REGISTRY=https://raw.githubusercontent.com/ReoShiozawa/hajimu/main/registry/index.json
 export HAJIMU_REGISTRY_PUBLIC_KEY=/path/to/registry/public-key.pem
@@ -152,7 +168,7 @@ hajimu pkg update --dry-run hajimu_dataframe
 hajimu pkg update hajimu_dataframe</code></pre></div>
             <p><span class="i18n-ja">登録名と版だけを指定します。公式と同じGitHub取得元を明記した場合も独自ハッシュがなければ登録された配布物が優先されます。</span><span class="i18n-en">Prefer registered names and version constraints. A matching GitHub source also uses the registered binary unless you supply a custom digest.</span></p>
             <p><span class="i18n-ja">ソースビルドが必要な取得先では、取得元と固定コミットのビルド処理を確認したうえで信頼できる場合だけ --allow-scripts を付ける必要があります。公式のハッシュ付き配布物では通常不要です。</span><span class="i18n-en">For sources requiring a build, inspect the repository and pinned build steps first; use --allow-scripts only if trusted. It is normally unnecessary for official hashed binary packages.</span></p>
-            <p><a href="https://github.com/ReoShiozawa/hajimu/blob/135d19029e643256de0d10fb6c05d8d701ead785/docs/PACKAGE_MANAGEMENT_V2.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">仕様書：パッケージ管理v2</span><span class="i18n-en">Specification: package management v2</span></a></p>
+            <p><a href="https://github.com/ReoShiozawa/hajimu/blob/81830a12e1711b37c7a206e0576a8f0e02c760a7/docs/PACKAGE_MANAGEMENT_V2.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">仕様書：パッケージ管理v2</span><span class="i18n-en">Specification: package management v2</span></a></p>
         </section>
 
         <section id="commands">
@@ -464,6 +480,264 @@ RPG[&quot;フラグ設定&quot;](&quot;導入完了&quot;, 真)
 <section class="package-group" data-package-group="network" id="category-network">
             <h3><span class="i18n-ja">Web・ネットワーク</span><span class="i18n-en">Web and network</span></h3>
             <div class="package-entry-list">
+                <article class="package-entry" data-package="hajimu_http" data-category="network" id="hajimu_http">
+                    <div class="package-entry-title">
+                        <h4>hajimu_http</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">HTTP通信、セッションとファイル転送</span><span class="i18n-en">URL queries, HTTP sessions and file transfers</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_http/blob/1184204d7f5c224c00c45fbb28ac274e44a9c6ee/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_http/tree/1184204d7f5c224c00c45fbb28ac274e44a9c6ee" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_http</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_http/tree/1184204d7f5c224c00c45fbb28ac274e44a9c6ee" target="_blank" rel="noopener noreferrer">1184204d7f5c</a> <small>ReoShiozawa/hajimu_http</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_http/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libcurl4t64</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: curl</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/01_http.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 01_http.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_http&quot; として P
+表示(P[&quot;クエリ追加&quot;](&quot;https://example.org/find&quot;, [[&quot;q&quot;,&quot;A&amp;B&quot;]]))</code></pre></div>
+                    <p><span class="i18n-ja">クエリ追加(URL, 組の配列) は A&amp;B を A%26B に変換。通信は発生しません。</span><span class="i18n-en">add_query(url, pairs) encodes A&amp;B as A%26B without sending a request.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_http API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>セッション</code></td><td><code>session</code></td><td><code>0</code></td></tr>
+<tr><td><code>閉じる</code></td><td><code>close</code></td><td><code>1</code></td></tr>
+<tr><td><code>ヘッダ設定</code></td><td><code>set_header</code></td><td><code>3</code></td></tr>
+<tr><td><code>認証</code></td><td><code>auth</code></td><td><code>4</code></td></tr>
+<tr><td><code>再試行</code></td><td><code>retry</code></td><td><code>3</code></td></tr>
+<tr><td><code>タイムアウト</code></td><td><code>timeout</code></td><td><code>3</code></td></tr>
+<tr><td><code>低速制限</code></td><td><code>low_speed</code></td><td><code>3</code></td></tr>
+<tr><td><code>転送情報</code></td><td><code>transfer_info</code></td><td><code>1</code></td></tr>
+<tr><td><code>範囲取得</code></td><td><code>get_range</code></td><td><code>4</code></td></tr>
+<tr><td><code>範囲ダウンロード</code></td><td><code>download_range</code></td><td><code>5</code></td></tr>
+<tr><td><code>再開ダウンロード</code></td><td><code>resume_download</code></td><td><code>4</code></td></tr>
+<tr><td><code>範囲情報</code></td><td><code>content_range</code></td><td><code>1</code></td></tr>
+<tr><td><code>転送追従</code></td><td><code>follow</code></td><td><code>2</code></td></tr>
+<tr><td><code>受信上限</code></td><td><code>limit</code></td><td><code>2</code></td></tr>
+<tr><td><code>クッキー一覧</code></td><td><code>cookies</code></td><td><code>1</code></td></tr>
+<tr><td><code>クッキー追加</code></td><td><code>add_cookie</code></td><td><code>2</code></td></tr>
+<tr><td><code>クッキー消去</code></td><td><code>clear_cookies</code></td><td><code>1</code></td></tr>
+<tr><td><code>URL符号化</code></td><td><code>url_encode</code></td><td><code>1</code></td></tr>
+<tr><td><code>フォーム</code></td><td><code>form</code></td><td><code>1</code></td></tr>
+<tr><td><code>クエリ追加</code></td><td><code>add_query</code></td><td><code>2</code></td></tr>
+<tr><td><code>検証子</code></td><td><code>validators</code></td><td><code>1</code></td></tr>
+<tr><td><code>条件付き取得</code></td><td><code>get_conditional</code></td><td><code>3</code></td></tr>
+<tr><td><code>条件付きダウンロード</code></td><td><code>download_conditional</code></td><td><code>4</code></td></tr>
+<tr><td><code>要求</code></td><td><code>request</code></td><td><code>4</code></td></tr>
+<tr><td><code>取得</code></td><td><code>get</code></td><td><code>2</code></td></tr>
+<tr><td><code>送信</code></td><td><code>post</code></td><td><code>3</code></td></tr>
+<tr><td><code>複合送信</code></td><td><code>multipart</code></td><td><code>3</code></td></tr>
+<tr><td><code>ダウンロード</code></td><td><code>download</code></td><td><code>3</code></td></tr>
+<tr><td><code>アップロード</code></td><td><code>upload</code></td><td><code>3</code></td></tr>
+<tr><td><code>ファイル送信</code></td><td><code>post_file</code></td><td><code>3</code></td></tr>
+<tr><td><code>本文保存</code></td><td><code>save_body</code></td><td><code>3</code></td></tr>
+<tr><td><code>部分バイト列</code></td><td><code>byte_slice</code></td><td><code>3</code></td></tr>
+<tr><td><code>成功</code></td><td><code>is_success</code></td><td><code>1</code></td></tr>
+<tr><td><code>メディア型</code></td><td><code>media_type</code></td><td><code>1</code></td></tr>
+<tr><td><code>応答確認</code></td><td><code>check_response</code></td><td><code>3</code></td></tr>
+<tr><td><code>新規ダウンロード</code></td><td><code>download_new</code></td><td><code>3</code></td></tr>
+<tr><td><code>ストリーム開始</code></td><td><code>stream_open</code></td><td><code>2</code></td></tr>
+<tr><td><code>ストリーム読取</code></td><td><code>stream_read</code></td><td><code>2</code></td></tr>
+<tr><td><code>ストリーム中止</code></td><td><code>stream_cancel</code></td><td><code>1</code></td></tr>
+<tr><td><code>状態</code></td><td><code>status</code></td><td><code>1</code></td></tr>
+<tr><td><code>最終URL</code></td><td><code>effective_url</code></td><td><code>1</code></td></tr>
+<tr><td><code>受信量</code></td><td><code>size</code></td><td><code>1</code></td></tr>
+<tr><td><code>試行回数</code></td><td><code>attempts</code></td><td><code>1</code></td></tr>
+<tr><td><code>本文</code></td><td><code>body</code></td><td><code>1</code></td></tr>
+<tr><td><code>バイト列</code></td><td><code>bytes</code></td><td><code>1</code></td></tr>
+<tr><td><code>ヘッダ</code></td><td><code>header</code></td><td><code>2</code></td></tr>
+<tr><td><code>ヘッダ値一覧</code></td><td><code>header_values</code></td><td><code>2</code></td></tr>
+<tr><td><code>ヘッダ一覧</code></td><td><code>headers</code></td><td><code>1</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_crypto" data-category="network" id="hajimu_crypto">
+                    <div class="package-entry-title">
+                        <h4>hajimu_crypto</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">ハッシュ・署名・暗号化とパスワード保護</span><span class="i18n-en">Hashing, signatures and authenticated encryption</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_crypto/blob/35d30778754f6e3009abc1d871ad9a3448474f79/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_crypto/tree/35d30778754f6e3009abc1d871ad9a3448474f79" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_crypto</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_crypto/tree/35d30778754f6e3009abc1d871ad9a3448474f79" target="_blank" rel="noopener noreferrer">35d30778754f</a> <small>ReoShiozawa/hajimu_crypto</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_crypto/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd>Homebrew: libsodium</dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libsodium23</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: libsodium</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/02_crypto.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 02_crypto.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_crypto&quot; として P
+変数 鍵 = P[&quot;鍵生成&quot;]()
+変数 封筒 = P[&quot;暗号化&quot;](鍵, &quot;注文を受け付けました&quot;, &quot;注文:42&quot;)
+表示(P[&quot;復号&quot;](鍵, 封筒, &quot;注文:42&quot;))</code></pre></div>
+                    <p><span class="i18n-ja">鍵と付加データ「注文:42」が同じ場合に元の文が戻ります。例の鍵は実行ごとに生成し、保存しません。</span><span class="i18n-en">Decryption restores the message with the same key and associated data. The ephemeral key is not saved.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_crypto API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>乱数生成</code></td><td><code>random_hex</code></td><td><code>1</code></td></tr>
+<tr><td><code>鍵生成</code></td><td><code>generate_key</code></td><td><code>0</code></td></tr>
+<tr><td><code>ハッシュ</code></td><td><code>sha256</code></td><td><code>1</code></td></tr>
+<tr><td><code>ファイルハッシュ</code></td><td><code>sha256_file</code></td><td><code>1</code></td></tr>
+<tr><td><code>ファイルハッシュ照合</code></td><td><code>verify_file_sha256</code></td><td><code>2</code></td></tr>
+<tr><td><code>パスワード保護</code></td><td><code>password_hash</code></td><td><code>1</code></td></tr>
+<tr><td><code>パスワード照合</code></td><td><code>password_verify</code></td><td><code>2</code></td></tr>
+<tr><td><code>暗号化</code></td><td><code>encrypt</code></td><td><code>3</code></td></tr>
+<tr><td><code>復号</code></td><td><code>decrypt</code></td><td><code>3</code></td></tr>
+<tr><td><code>鍵ファイル作成</code></td><td><code>create_key_file</code></td><td><code>1</code></td></tr>
+<tr><td><code>署名鍵ファイル作成</code></td><td><code>create_signing_key_file</code></td><td><code>1</code></td></tr>
+<tr><td><code>保存鍵公開鍵</code></td><td><code>public_key_from_file</code></td><td><code>1</code></td></tr>
+<tr><td><code>保存鍵署名</code></td><td><code>sign_with_key_file</code></td><td><code>2</code></td></tr>
+<tr><td><code>保存鍵暗号化</code></td><td><code>encrypt_with_key_file</code></td><td><code>3</code></td></tr>
+<tr><td><code>保存鍵復号</code></td><td><code>decrypt_with_key_file</code></td><td><code>3</code></td></tr>
+<tr><td><code>ファイル暗号化</code></td><td><code>encrypt_file</code></td><td><code>4</code></td></tr>
+<tr><td><code>ファイル復号</code></td><td><code>decrypt_file</code></td><td><code>4</code></td></tr>
+<tr><td><code>保存鍵ファイル暗号化</code></td><td><code>encrypt_file_with_key_file</code></td><td><code>4</code></td></tr>
+<tr><td><code>保存鍵ファイル復号</code></td><td><code>decrypt_file_with_key_file</code></td><td><code>4</code></td></tr>
+<tr><td><code>公開鍵</code></td><td><code>public_key</code></td><td><code>1</code></td></tr>
+<tr><td><code>署名</code></td><td><code>sign</code></td><td><code>2</code></td></tr>
+<tr><td><code>ファイル署名</code></td><td><code>sign_file</code></td><td><code>2</code></td></tr>
+<tr><td><code>保存鍵ファイル署名</code></td><td><code>sign_file_with_key_file</code></td><td><code>2</code></td></tr>
+<tr><td><code>ファイル署名検証</code></td><td><code>verify_file</code></td><td><code>3</code></td></tr>
+<tr><td><code>署名検証</code></td><td><code>verify</code></td><td><code>3</code></td></tr>
+<tr><td><code>バイト列暗号化</code></td><td><code>encrypt_bytes</code></td><td><code>3</code></td></tr>
+<tr><td><code>バイト列復号</code></td><td><code>decrypt_bytes</code></td><td><code>3</code></td></tr>
+<tr><td><code>バイト列ハッシュ</code></td><td><code>sha256_bytes</code></td><td><code>1</code></td></tr>
+<tr><td><code>バイト列署名</code></td><td><code>sign_bytes</code></td><td><code>2</code></td></tr>
+<tr><td><code>保存鍵バイト列署名</code></td><td><code>sign_bytes_with_key_file</code></td><td><code>2</code></td></tr>
+<tr><td><code>バイト列署名検証</code></td><td><code>verify_bytes</code></td><td><code>3</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_auth" data-category="network" id="hajimu_auth">
+                    <div class="package-entry-title">
+                        <h4>hajimu_auth</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">OAuth 2.0、OpenID ConnectとJWT</span><span class="i18n-en">OAuth 2.0, OpenID Connect and JWT</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_auth/blob/32cca8937cffeb570b4f60fe3baf85651760227a/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_auth/tree/32cca8937cffeb570b4f60fe3baf85651760227a" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_auth</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_auth/tree/32cca8937cffeb570b4f60fe3baf85651760227a" target="_blank" rel="noopener noreferrer">32cca8937cff</a> <small>ReoShiozawa/hajimu_auth</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_auth/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd>Homebrew: libsodium openssl@3</dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libsodium23 libssl3t64 libcurl4t64</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: libsodium openssl curl</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/06_auth.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 06_auth.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_auth&quot; として P
+変数 検証子 = P[&quot;検証子生成&quot;]()
+表示(長さ(P[&quot;チャレンジ&quot;](検証子)))</code></pre></div>
+                    <p><span class="i18n-ja">PKCEの検証子から43文字のチャレンジを生成。認可やトークン交換は行いません。</span><span class="i18n-en">Derives a 43-character PKCE challenge from a fresh verifier. This does not sign a user in.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_auth API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>再認証URL</code></td><td><code>oidc_authorization_url</code></td><td><code>7</code></td></tr>
+<tr><td><code>認証時刻検証</code></td><td><code>oidc_verify_recent</code></td><td><code>4</code></td></tr>
+<tr><td><code>アクセストークン照合</code></td><td><code>oidc_verify_bound</code></td><td><code>4</code></td></tr>
+<tr><td><code>利用者情報取得</code></td><td><code>oidc_userinfo</code></td><td><code>4</code></td></tr>
+<tr><td><code>交換応答から利用者情報取得</code></td><td><code>oidc_userinfo_from_tokens</code></td><td><code>3</code></td></tr>
+<tr><td><code>確認済みメール取得</code></td><td><code>oidc_verified_email</code></td><td><code>4</code></td></tr>
+<tr><td><code>発行者登録</code></td><td><code>oidc_discover</code></td><td><code>2</code></td></tr>
+<tr><td><code>CA指定発行者登録</code></td><td><code>oidc_discover_with_ca</code></td><td><code>3</code></td></tr>
+<tr><td><code>発行者情報</code></td><td><code>oidc_metadata</code></td><td><code>1</code></td></tr>
+<tr><td><code>発行者解除</code></td><td><code>oidc_close</code></td><td><code>1</code></td></tr>
+<tr><td><code>公開鍵更新</code></td><td><code>jwks_refresh</code></td><td><code>1</code></td></tr>
+<tr><td><code>発行者検証</code></td><td><code>oidc_verify</code></td><td><code>3</code></td></tr>
+<tr><td><code>発行者コード交換</code></td><td><code>oidc_exchange</code></td><td><code>6</code></td></tr>
+<tr><td><code>トークン更新</code></td><td><code>refresh_token</code></td><td><code>2</code></td></tr>
+<tr><td><code>ログアウトURL</code></td><td><code>oidc_end_session_url</code></td><td><code>5</code></td></tr>
+<tr><td><code>トークン失効</code></td><td><code>revoke_token</code></td><td><code>3</code></td></tr>
+<tr><td><code>トークン有効期限</code></td><td><code>token_expires_at</code></td><td><code>2</code></td></tr>
+<tr><td><code>トークン更新時刻</code></td><td><code>token_refresh_at</code></td><td><code>3</code></td></tr>
+<tr><td><code>認証乱数 / 検証子生成</code></td><td><code>random_token / pkce_verifier</code></td><td><code>0</code></td></tr>
+<tr><td><code>チャレンジ</code></td><td><code>pkce_challenge</code></td><td><code>1</code></td></tr>
+<tr><td><code>状態照合</code></td><td><code>state_matches</code></td><td><code>2</code></td></tr>
+<tr><td><code>認可URL</code></td><td><code>authorization_url</code></td><td><code>7</code></td></tr>
+<tr><td><code>交換本文</code></td><td><code>token_form</code></td><td><code>6</code></td></tr>
+<tr><td><code>コード交換</code></td><td><code>exchange_code</code></td><td><code>7</code></td></tr>
+<tr><td><code>CA指定コード交換</code></td><td><code>exchange_code_with_ca</code></td><td><code>8</code></td></tr>
+<tr><td><code>文字列項目</code></td><td><code>json_string</code></td><td><code>2</code></td></tr>
+<tr><td><code>JWT検証</code></td><td><code>verify_jwt</code></td><td><code>4</code></td></tr>
+<tr><td><code>IDトークン検証</code></td><td><code>verify_id_token</code></td><td><code>5</code></td></tr>
+<tr><td><code>利用者識別子</code></td><td><code>oidc_subject</code></td><td><code>5</code></td></tr>
+<tr><td><code>検証済み文字列</code></td><td><code>oidc_claim_string</code></td><td><code>4</code></td></tr>
+<tr><td><code>検証済み整数</code></td><td><code>oidc_claim_integer</code></td><td><code>4</code></td></tr>
+<tr><td><code>検証済み真偽値</code></td><td><code>oidc_claim_bool</code></td><td><code>4</code></td></tr>
+<tr><td><code>利用者情報文字列</code></td><td><code>oidc_profile_string</code></td><td><code>5</code></td></tr>
+<tr><td><code>利用者情報真偽値</code></td><td><code>oidc_profile_bool</code></td><td><code>5</code></td></tr>
+<tr><td><code>スコープ照合</code></td><td><code>access_token_has_scopes</code></td><td><code>4</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_html" data-category="network" id="hajimu_html">
+                    <div class="package-entry-title">
+                        <h4>hajimu_html</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">HTML解析と要素抽出</span><span class="i18n-en">HTML parsing and CSS selectors</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_html/blob/da7bc27278784f8d848ff4f52760c4654853937d/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_html/tree/da7bc27278784f8d848ff4f52760c4654853937d" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_html</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_html/tree/da7bc27278784f8d848ff4f52760c4654853937d" target="_blank" rel="noopener noreferrer">da7bc2727878</a> <small>ReoShiozawa/hajimu_html</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_html/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libxml2</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: libxml2</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/07_html.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 07_html.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_html&quot; として P
+変数 対象HTML = P[&quot;解析&quot;](&quot;&lt;ul&gt;&lt;li&gt;東京&lt;/li&gt;&lt;li&gt;京都&lt;/li&gt;&lt;/ul&gt;&quot;)
+表示(P[&quot;テキスト列&quot;](対象HTML, &quot;ul &gt; li&quot;))</code></pre></div>
+                    <p><span class="i18n-ja">テキスト列(文書ハンドル, セレクター) でリストの直下から東京・京都を順に抽出します。</span><span class="i18n-en">Extracts Tokyo and Kyoto in document order using a direct-child selector.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_html API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>解析</code></td><td><code>parse</code></td><td><code>1</code></td></tr>
+<tr><td><code>閉じる</code></td><td><code>close</code></td><td><code>1</code></td></tr>
+<tr><td><code>制限付き解析</code></td><td><code>parse_limited</code></td><td><code>4</code></td></tr>
+<tr><td><code>整形テキスト</code></td><td><code>clean_text</code></td><td><code>1</code></td></tr>
+<tr><td><code>表データ</code></td><td><code>table_rows</code></td><td><code>1</code></td></tr>
+<tr><td><code>表セル</code></td><td><code>table_cells</code></td><td><code>1</code></td></tr>
+<tr><td><code>表見出し</code></td><td><code>table_headers</code></td><td><code>1</code></td></tr>
+<tr><td><code>表レコード</code></td><td><code>table_records</code></td><td><code>1</code></td></tr>
+<tr><td><code>表列</code></td><td><code>table_column</code></td><td><code>2</code></td></tr>
+<tr><td><code>定義一覧</code></td><td><code>definitions</code></td><td><code>1</code></td></tr>
+<tr><td><code>テキスト列</code></td><td><code>select_texts</code></td><td><code>2</code></td></tr>
+<tr><td><code>属性列</code></td><td><code>select_attrs</code></td><td><code>3</code></td></tr>
+<tr><td><code>リンク一覧</code></td><td><code>links</code></td><td><code>2</code></td></tr>
+<tr><td><code>基準URL</code></td><td><code>base_url</code></td><td><code>2</code></td></tr>
+<tr><td><code>メタ情報</code></td><td><code>metadata</code></td><td><code>1</code></td></tr>
+<tr><td><code>ページリンク</code></td><td><code>page_links</code></td><td><code>2</code></td></tr>
+<tr><td><code>リソース一覧</code></td><td><code>resources</code></td><td><code>2</code></td></tr>
+<tr><td><code>フォーム送信先</code></td><td><code>form_target</code></td><td><code>2</code></td></tr>
+<tr><td><code>フォーム項目</code></td><td><code>form_fields</code></td><td><code>1</code></td></tr>
+<tr><td><code>ルート</code></td><td><code>root</code></td><td><code>1</code></td></tr>
+<tr><td><code>検索</code></td><td><code>select</code></td><td><code>2</code></td></tr>
+<tr><td><code>先頭</code></td><td><code>first</code></td><td><code>2</code></td></tr>
+<tr><td><code>子孫検索</code></td><td><code>find</code></td><td><code>2</code></td></tr>
+<tr><td><code>子孫先頭</code></td><td><code>find_first</code></td><td><code>2</code></td></tr>
+<tr><td><code>一致</code></td><td><code>matches</code></td><td><code>2</code></td></tr>
+<tr><td><code>属性</code></td><td><code>attr</code></td><td><code>2</code></td></tr>
+<tr><td><code>属性一覧</code></td><td><code>attributes</code></td><td><code>1</code></td></tr>
+<tr><td><code>テキスト</code></td><td><code>text</code></td><td><code>1</code></td></tr>
+<tr><td><code>タグ</code></td><td><code>tag</code></td><td><code>1</code></td></tr>
+<tr><td><code>子要素</code></td><td><code>children</code></td><td><code>1</code></td></tr>
+<tr><td><code>親</code></td><td><code>parent</code></td><td><code>1</code></td></tr>
+<tr><td><code>次</code></td><td><code>next</code></td><td><code>1</code></td></tr>
+<tr><td><code>前</code></td><td><code>previous</code></td><td><code>1</code></td></tr>
+<tr><td><code>内部HTML</code></td><td><code>inner_html</code></td><td><code>1</code></td></tr>
+<tr><td><code>外部HTML</code></td><td><code>outer_html</code></td><td><code>1</code></td></tr>
+<tr><td><code>URL解決</code></td><td><code>resolve_url</code></td><td><code>2</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
                 <article class="package-entry" data-package="hajimu_web" data-category="network" id="hajimu_web">
                     <div class="package-entry-title">
                         <h4>hajimu_web</h4>
@@ -527,15 +801,15 @@ Bot[&quot;ボット起動&quot;]()</code></pre></div>
                 <article class="package-entry" data-package="hajimu_browser" data-category="network" id="hajimu_browser">
                     <div class="package-entry-title">
                         <h4>hajimu_browser</h4>
-                        <span class="package-version">v0.2.1</span>
+                        <span class="package-version">v0.3.0</span>
                         <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
                     </div>
                     <p><span class="i18n-ja">起動済みのローカルW3C WebDriverに接続し、ページ移動、CSSセレクターによる待機・入力・クリック・本文取得を扱います。</span><span class="i18n-en">Connects to an already-running local W3C WebDriver for navigation, CSS selectors, wait, input, clicks and text.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_browser/blob/055e04c032d3d7d68dc113ba4645035ec39df68b/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_browser/tree/055e04c032d3d7d68dc113ba4645035ec39df68b" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_browser/blob/bef8355d3920855c5996e76aae174b3b98c0b34d/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_browser/tree/bef8355d3920855c5996e76aae174b3b98c0b34d" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_browser</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_browser/tree/055e04c032d3d7d68dc113ba4645035ec39df68b" target="_blank" rel="noopener noreferrer">055e04c032d3</a> <small>ReoShiozawa/hajimu_browser</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_browser/releases/tag/v0.2.1">v0.2.1</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_browser/tree/bef8355d3920855c5996e76aae174b3b98c0b34d" target="_blank" rel="noopener noreferrer">bef8355d3920</a> <small>ReoShiozawa/hajimu_browser</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_browser/releases/tag/v0.3.0">v0.3.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -558,6 +832,513 @@ B[&quot;終了&quot;](セッション)</code></pre></div>
 <section class="package-group" data-package-group="data" id="category-data">
             <h3><span class="i18n-ja">データ・分析・帳票</span><span class="i18n-en">Data, analysis and reports</span></h3>
             <div class="package-entry-list">
+                <article class="package-entry" data-package="hajimu_onnx" data-category="data" id="hajimu_onnx">
+                    <div class="package-entry-title">
+                        <h4>hajimu_onnx</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">ONNXモデルの推論</span><span class="i18n-en">ONNX inference and score processing</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_onnx/blob/8da53078f368dd3f60b5fdd015d469c436d18a1f/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_onnx/tree/8da53078f368dd3f60b5fdd015d469c436d18a1f" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_onnx</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_onnx/tree/8da53078f368dd3f60b5fdd015d469c436d18a1f" target="_blank" rel="noopener noreferrer">8da53078f368</a> <small>ReoShiozawa/hajimu_onnx</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_onnx/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Windows x64</dt><dd>Microsoft Visual C++ Redistributable x64</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/08_onnx.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 08_onnx.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_onnx&quot; として P
+変数 確率 = P[&quot;行別ソフトマックス&quot;]([[1,4,2]])
+表示(P[&quot;上位クラス&quot;](確率, 1)[0][0][0])</code></pre></div>
+                    <p><span class="i18n-ja">推論後の処理だけを試します。最大スコア4の列番号は0始まりで1。モデルは不要です。</span><span class="i18n-en">Post-processing only: the highest score (4) is in zero-based column 1. No model file needed.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_onnx API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>ランタイム版</code></td><td><code>runtime_version</code></td><td><code>0</code></td></tr>
+<tr><td><code>モデル読込</code></td><td><code>load_model</code></td><td><code>1</code></td></tr>
+<tr><td><code>バイト読込</code></td><td><code>load_bytes</code></td><td><code>1</code></td></tr>
+<tr><td><code>指定モデル読込</code></td><td><code>load_model_with</code></td><td><code>2</code></td></tr>
+<tr><td><code>指定バイト読込</code></td><td><code>load_bytes_with</code></td><td><code>2</code></td></tr>
+<tr><td><code>セッション設定</code></td><td><code>session_options</code></td><td><code>1</code></td></tr>
+<tr><td><code>モデル情報</code></td><td><code>model_metadata</code></td><td><code>1</code></td></tr>
+<tr><td><code>追加情報</code></td><td><code>custom_metadata</code></td><td><code>1</code></td></tr>
+<tr><td><code>入力情報</code></td><td><code>inputs</code></td><td><code>1</code></td></tr>
+<tr><td><code>出力情報</code></td><td><code>outputs</code></td><td><code>1</code></td></tr>
+<tr><td><code>入力検証</code></td><td><code>validate_inputs</code></td><td><code>2</code></td></tr>
+<tr><td><code>推論</code></td><td><code>run</code></td><td><code>2</code></td></tr>
+<tr><td><code>指定推論</code></td><td><code>run_selected</code></td><td><code>3</code></td></tr>
+<tr><td><code>一括推論</code></td><td><code>run_batch</code></td><td><code>4</code></td></tr>
+<tr><td><code>行列推論</code></td><td><code>run_matrix</code></td><td><code>4</code></td></tr>
+<tr><td><code>表推論</code></td><td><code>run_table</code></td><td><code>5</code></td></tr>
+<tr><td><code>行別ソフトマックス</code></td><td><code>softmax_rows</code></td><td><code>1</code></td></tr>
+<tr><td><code>上位クラス</code></td><td><code>top_k</code></td><td><code>2</code></td></tr>
+<tr><td><code>得点列整列</code></td><td><code>align_scores</code></td><td><code>3</code></td></tr>
+<tr><td><code>得点合成</code></td><td><code>blend_scores</code></td><td><code>2</code></td></tr>
+<tr><td><code>シグモイド変換</code></td><td><code>sigmoid_scores</code></td><td><code>1</code></td></tr>
+<tr><td><code>クラス判定</code></td><td><code>class_labels</code></td><td><code>3</code></td></tr>
+<tr><td><code>二値判定</code></td><td><code>binary_labels</code></td><td><code>3</code></td></tr>
+<tr><td><code>複数ラベル判定</code></td><td><code>threshold_labels</code></td><td><code>3</code></td></tr>
+<tr><td><code>解放</code></td><td><code>close</code></td><td><code>1</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_science" data-category="data" id="hajimu_science">
+                    <div class="package-entry-title">
+                        <h4>hajimu_science</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">数値積分、微分、最適化と補間</span><span class="i18n-en">Numerical integration, optimization and root finding</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_science/blob/bbb67ef5411a5531819be9ff2cc8c582e4c11792/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_science/tree/bbb67ef5411a5531819be9ff2cc8c582e4c11792" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_science</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_science/tree/bbb67ef5411a5531819be9ff2cc8c582e4c11792" target="_blank" rel="noopener noreferrer">bbb67ef5411a</a> <small>ReoShiozawa/hajimu_science</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_science/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Windows x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/09_science.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 09_science.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_science&quot; として P
+関数 残差(x):
+    戻す x*x-5
+終わり
+表示(P[&quot;求根&quot;](残差, 2, 3))</code></pre></div>
+                    <p><span class="i18n-ja">求根(関数, 下限, 上限) で x²−5 が0になる点を探索。結果は約2.23607です。</span><span class="i18n-en">Finds the zero of x²−5 between 2 and 3, approximately 2.23607.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_science API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>多変数最小化</code></td><td><code>minimize_nd</code></td><td><code>5</code></td></tr>
+<tr><td><code>多変数最大化</code></td><td><code>maximize_nd</code></td><td><code>5</code></td></tr>
+<tr><td><code>適応常微分方程式</code></td><td><code>rk_adaptive</code></td><td><code>7</code></td></tr>
+<tr><td><code>常微分方程式</code></td><td><code>rk4</code></td><td><code>5</code></td></tr>
+<tr><td><code>微分</code></td><td><code>derivative</code></td><td><code>2</code></td></tr>
+<tr><td><code>二階微分</code></td><td><code>second_derivative</code></td><td><code>3</code></td></tr>
+<tr><td><code>多変数勾配</code></td><td><code>gradient_nd</code></td><td><code>2</code></td></tr>
+<tr><td><code>ヤコビ行列</code></td><td><code>jacobian</code></td><td><code>2</code></td></tr>
+<tr><td><code>方向微分</code></td><td><code>directional_derivative</code></td><td><code>3</code></td></tr>
+<tr><td><code>ヘッセ行列</code></td><td><code>hessian</code></td><td><code>2</code></td></tr>
+<tr><td><code>ラプラシアン</code></td><td><code>laplacian</code></td><td><code>2</code></td></tr>
+<tr><td><code>積分</code></td><td><code>integrate</code></td><td><code>3</code></td></tr>
+<tr><td><code>適応積分</code></td><td><code>integrate_adaptive</code></td><td><code>6</code></td></tr>
+<tr><td><code>区分適応積分</code></td><td><code>integrate_piecewise</code></td><td><code>5</code></td></tr>
+<tr><td><code>累積台形積分</code></td><td><code>cumulative_trapezoid</code></td><td><code>2</code></td></tr>
+<tr><td><code>積分分位点</code></td><td><code>integral_quantile</code></td><td><code>3</code></td></tr>
+<tr><td><code>求根</code></td><td><code>root</code></td><td><code>3</code></td></tr>
+<tr><td><code>格子求根</code></td><td><code>roots_on_grid</code></td><td><code>2</code></td></tr>
+<tr><td><code>最小化</code></td><td><code>minimize</code></td><td><code>3</code></td></tr>
+<tr><td><code>最大化</code></td><td><code>maximize</code></td><td><code>3</code></td></tr>
+<tr><td><code>線形補間</code></td><td><code>linear_interp</code></td><td><code>3</code></td></tr>
+<tr><td><code>スプライン補間</code></td><td><code>cubic_spline</code></td><td><code>3</code></td></tr>
+<tr><td><code>形状保持補間</code></td><td><code>pchip</code></td><td><code>3</code></td></tr>
+<tr><td><code>台形積分</code></td><td><code>trapezoid</code></td><td><code>2</code></td></tr>
+<tr><td><code>勾配</code></td><td><code>gradient</code></td><td><code>2</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_stats" data-category="data" id="hajimu_stats">
+                    <div class="package-entry-title">
+                        <h4>hajimu_stats</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">統計検定、分布と区間推定</span><span class="i18n-en">Statistical tests, distributions and estimation</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_stats/blob/d9cef8be625498993de62b13177bc138525c1c43/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_stats/tree/d9cef8be625498993de62b13177bc138525c1c43" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_stats</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_stats/tree/d9cef8be625498993de62b13177bc138525c1c43" target="_blank" rel="noopener noreferrer">d9cef8be6254</a> <small>ReoShiozawa/hajimu_stats</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_stats/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Windows x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/11_stats.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 11_stats.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_stats&quot; として P
+変数 待ち時間 = [2,3,4,5,46]
+表示(P[&quot;平均&quot;](待ち時間))
+表示(P[&quot;中央値&quot;](待ち時間))</code></pre></div>
+                    <p><span class="i18n-ja">待ち時間の平均は12、中央値は4。46という外れ値の影響を比較できます。</span><span class="i18n-en">Compare the mean (12) with the median (4) when one wait time reaches 46.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_stats API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>四分位範囲</code></td><td><code>iqr</code></td><td><code>1</code></td></tr>
+<tr><td><code>中央絶対偏差</code></td><td><code>mad</code></td><td><code>1</code></td></tr>
+<tr><td><code>歪度</code></td><td><code>skewness</code></td><td><code>1</code></td></tr>
+<tr><td><code>超過尖度</code></td><td><code>kurtosis</code></td><td><code>1</code></td></tr>
+<tr><td><code>平均</code></td><td><code>mean</code></td><td><code>1</code></td></tr>
+<tr><td><code>不偏分散</code></td><td><code>variance</code></td><td><code>1</code></td></tr>
+<tr><td><code>母分散</code></td><td><code>population_variance</code></td><td><code>1</code></td></tr>
+<tr><td><code>標準偏差</code></td><td><code>stddev</code></td><td><code>1</code></td></tr>
+<tr><td><code>母標準偏差</code></td><td><code>population_stddev</code></td><td><code>1</code></td></tr>
+<tr><td><code>標準誤差</code></td><td><code>standard_error</code></td><td><code>1</code></td></tr>
+<tr><td><code>要約統計</code></td><td><code>summary</code></td><td><code>1</code></td></tr>
+<tr><td><code>中央値</code></td><td><code>median</code></td><td><code>1</code></td></tr>
+<tr><td><code>分位点</code></td><td><code>quantile</code></td><td><code>2</code></td></tr>
+<tr><td><code>標準化</code></td><td><code>zscores</code></td><td><code>1</code></td></tr>
+<tr><td><code>順位</code></td><td><code>ranks</code></td><td><code>1</code></td></tr>
+<tr><td><code>共分散</code></td><td><code>covariance</code></td><td><code>2</code></td></tr>
+<tr><td><code>ピアソン</code></td><td><code>pearson</code></td><td><code>2</code></td></tr>
+<tr><td><code>スピアマン</code></td><td><code>spearman</code></td><td><code>2</code></td></tr>
+<tr><td><code>相関検定</code></td><td><code>pearson_test</code></td><td><code>2</code></td></tr>
+<tr><td><code>単回帰</code></td><td><code>linear_regression</code></td><td><code>2</code></td></tr>
+<tr><td><code>回帰区間</code></td><td><code>regression_intervals</code></td><td><code>4</code></td></tr>
+<tr><td><code>回帰診断</code></td><td><code>regression_diagnostics</code></td><td><code>2</code></td></tr>
+<tr><td><code>順位和検定</code></td><td><code>mann_whitney</code></td><td><code>2</code></td></tr>
+<tr><td><code>順位分散分析</code></td><td><code>kruskal_wallis</code></td><td><code>1</code></td></tr>
+<tr><td><code>一標本検定</code></td><td><code>one_sample_t</code></td><td><code>2</code></td></tr>
+<tr><td><code>ウェルチ検定</code></td><td><code>welch_t</code></td><td><code>2</code></td></tr>
+<tr><td><code>対応あり検定</code></td><td><code>paired_t</code></td><td><code>2</code></td></tr>
+<tr><td><code>符号検定</code></td><td><code>sign_test</code></td><td><code>2</code></td></tr>
+<tr><td><code>フィッシャー正確検定</code></td><td><code>fisher_exact</code></td><td><code>1</code></td></tr>
+<tr><td><code>カイ二乗検定</code></td><td><code>chi_square</code></td><td><code>1</code></td></tr>
+<tr><td><code>適合度検定</code></td><td><code>chi_square_gof</code></td><td><code>2</code></td></tr>
+<tr><td><code>一元配置分散分析</code></td><td><code>anova</code></td><td><code>1</code></td></tr>
+<tr><td><code>平均信頼区間</code></td><td><code>mean_ci</code></td><td><code>2</code></td></tr>
+<tr><td><code>平均差信頼区間</code></td><td><code>welch_ci</code></td><td><code>3</code></td></tr>
+<tr><td><code>対応差信頼区間</code></td><td><code>paired_ci</code></td><td><code>3</code></td></tr>
+<tr><td><code>比率信頼区間</code></td><td><code>wilson_ci</code></td><td><code>3</code></td></tr>
+<tr><td><code>ボンフェローニ補正</code></td><td><code>bonferroni</code></td><td><code>1</code></td></tr>
+<tr><td><code>ホルム補正</code></td><td><code>holm</code></td><td><code>1</code></td></tr>
+<tr><td><code>多重検定補正</code></td><td><code>bh</code></td><td><code>1</code></td></tr>
+<tr><td><code>平均ブートストラップ</code></td><td><code>bootstrap_mean</code></td><td><code>4</code></td></tr>
+<tr><td><code>中央値ブートストラップ</code></td><td><code>bootstrap_median</code></td><td><code>4</code></td></tr>
+<tr><td><code>平均補正区間</code></td><td><code>bca_mean</code></td><td><code>4</code></td></tr>
+<tr><td><code>中央値補正区間</code></td><td><code>bca_median</code></td><td><code>4</code></td></tr>
+<tr><td><code>二値順位評価</code></td><td><code>binary_ranking</code></td><td><code>2</code></td></tr>
+<tr><td><code>閾値評価表</code></td><td><code>threshold_curve</code></td><td><code>2</code></td></tr>
+<tr><td><code>分類評価</code></td><td><code>classification_report</code></td><td><code>3</code></td></tr>
+<tr><td><code>重み付分類評価</code></td><td><code>weighted_classification_report</code></td><td><code>4</code></td></tr>
+<tr><td><code>多クラス確率評価</code></td><td><code>probability_scores</code></td><td><code>4</code></td></tr>
+<tr><td><code>回帰評価</code></td><td><code>regression_scores</code></td><td><code>2</code></td></tr>
+<tr><td><code>重み付回帰評価</code></td><td><code>weighted_regression_scores</code></td><td><code>3</code></td></tr>
+<tr><td><code>予測区間評価</code></td><td><code>interval_scores</code></td><td><code>4</code></td></tr>
+<tr><td><code>確率校正評価</code></td><td><code>calibration</code></td><td><code>3</code></td></tr>
+<tr><td><code>正規密度</code></td><td><code>normal_pdf</code></td><td><code>3</code></td></tr>
+<tr><td><code>正規累積</code></td><td><code>normal_cdf</code></td><td><code>3</code></td></tr>
+<tr><td><code>正規上側</code></td><td><code>normal_sf</code></td><td><code>3</code></td></tr>
+<tr><td><code>正規分位点</code></td><td><code>normal_quantile</code></td><td><code>3</code></td></tr>
+<tr><td><code>t密度</code></td><td><code>t_pdf</code></td><td><code>2</code></td></tr>
+<tr><td><code>t累積</code></td><td><code>t_cdf</code></td><td><code>2</code></td></tr>
+<tr><td><code>t上側</code></td><td><code>t_sf</code></td><td><code>2</code></td></tr>
+<tr><td><code>t分位点</code></td><td><code>t_quantile</code></td><td><code>2</code></td></tr>
+<tr><td><code>カイ二乗密度</code></td><td><code>chi_square_pdf</code></td><td><code>2</code></td></tr>
+<tr><td><code>カイ二乗累積</code></td><td><code>chi_square_cdf</code></td><td><code>2</code></td></tr>
+<tr><td><code>カイ二乗上側</code></td><td><code>chi_square_sf</code></td><td><code>2</code></td></tr>
+<tr><td><code>カイ二乗分位点</code></td><td><code>chi_square_quantile</code></td><td><code>2</code></td></tr>
+<tr><td><code>F密度</code></td><td><code>f_pdf</code></td><td><code>3</code></td></tr>
+<tr><td><code>F累積</code></td><td><code>f_cdf</code></td><td><code>3</code></td></tr>
+<tr><td><code>F上側</code></td><td><code>f_sf</code></td><td><code>3</code></td></tr>
+<tr><td><code>F分位点</code></td><td><code>f_quantile</code></td><td><code>3</code></td></tr>
+<tr><td><code>二項確率</code></td><td><code>binomial_pmf</code></td><td><code>3</code></td></tr>
+<tr><td><code>二項累積</code></td><td><code>binomial_cdf</code></td><td><code>3</code></td></tr>
+<tr><td><code>二項上側</code></td><td><code>binomial_sf</code></td><td><code>3</code></td></tr>
+<tr><td><code>二項分位点</code></td><td><code>binomial_quantile</code></td><td><code>3</code></td></tr>
+<tr><td><code>ポアソン確率</code></td><td><code>poisson_pmf</code></td><td><code>2</code></td></tr>
+<tr><td><code>ポアソン累積</code></td><td><code>poisson_cdf</code></td><td><code>2</code></td></tr>
+<tr><td><code>ポアソン上側</code></td><td><code>poisson_sf</code></td><td><code>2</code></td></tr>
+<tr><td><code>ポアソン分位点</code></td><td><code>poisson_quantile</code></td><td><code>2</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_linalg" data-category="data" id="hajimu_linalg">
+                    <div class="package-entry-title">
+                        <h4>hajimu_linalg</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">行列分解と最小二乗法</span><span class="i18n-en">Matrix decompositions and least squares</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_linalg/blob/9011fbfbae5c677225ff95e9285a317fdcc799a1/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_linalg/tree/9011fbfbae5c677225ff95e9285a317fdcc799a1" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_linalg</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_linalg/tree/9011fbfbae5c677225ff95e9285a317fdcc799a1" target="_blank" rel="noopener noreferrer">9011fbfbae5c</a> <small>ReoShiozawa/hajimu_linalg</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_linalg/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libopenblas0</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: openblas</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/12_linalg.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 12_linalg.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_linalg&quot; として P
+表示(P[&quot;solve&quot;]([[2,1],[1,2]], [7,8]))</code></pre></div>
+                    <p><span class="i18n-ja">solve(係数行列, 右辺) で連立方程式を解きます。解は [2, 3] です。</span><span class="i18n-en">solve(matrix, rhs) returns [2, 3] for this pair of linear equations.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_linalg API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>共役勾配法</code></td><td><code>cg</code></td><td><code>4</code></td></tr>
+<tr><td><code>前処理付き共役勾配法</code></td><td><code>pcg</code></td><td><code>4</code></td></tr>
+<tr><td><code>安定化双共役勾配法</code></td><td><code>bicgstab</code></td><td><code>4</code></td></tr>
+<tr><td><code>疎残差</code></td><td><code>sparse_residual</code></td><td><code>3</code></td></tr>
+<tr><td><code>転置</code></td><td><code>transpose</code></td><td><code>1</code></td></tr>
+<tr><td><code>行列積</code></td><td><code>matmul</code></td><td><code>2</code></td></tr>
+<tr><td><code>行列式</code></td><td><code>det</code></td><td><code>1</code></td></tr>
+<tr><td><code>連立方程式</code></td><td><code>solve</code></td><td><code>2</code></td></tr>
+<tr><td><code>複数右辺連立方程式</code></td><td><code>solve_many</code></td><td><code>2</code></td></tr>
+<tr><td><code>正定値連立方程式</code></td><td><code>solve_spd</code></td><td><code>2</code></td></tr>
+<tr><td><code>複数右辺残差</code></td><td><code>residual_many</code></td><td><code>3</code></td></tr>
+<tr><td><code>逆行列</code></td><td><code>inverse</code></td><td><code>1</code></td></tr>
+<tr><td><code>コレスキー分解</code></td><td><code>cholesky</code></td><td><code>1</code></td></tr>
+<tr><td><code>対称固有分解</code></td><td><code>eigh</code></td><td><code>1</code></td></tr>
+<tr><td><code>固有値</code></td><td><code>eigvals</code></td><td><code>1</code></td></tr>
+<tr><td><code>QR分解</code></td><td><code>qr</code></td><td><code>1</code></td></tr>
+<tr><td><code>特異値分解</code></td><td><code>svd</code></td><td><code>1</code></td></tr>
+<tr><td><code>階数</code></td><td><code>rank</code></td><td><code>1</code></td></tr>
+<tr><td><code>条件数</code></td><td><code>condition_number</code></td><td><code>1</code></td></tr>
+<tr><td><code>主成分分析</code></td><td><code>pca_fit</code></td><td><code>2</code></td></tr>
+<tr><td><code>主成分変換</code></td><td><code>pca_transform</code></td><td><code>2</code></td></tr>
+<tr><td><code>主成分逆変換</code></td><td><code>pca_inverse</code></td><td><code>2</code></td></tr>
+<tr><td><code>主成分復元誤差</code></td><td><code>pca_reconstruction_error</code></td><td><code>2</code></td></tr>
+<tr><td><code>最小二乗</code></td><td><code>least_squares</code></td><td><code>2</code></td></tr>
+<tr><td><code>重み付き最小二乗</code></td><td><code>weighted_least_squares</code></td><td><code>3</code></td></tr>
+<tr><td><code>リッジ最小二乗</code></td><td><code>ridge_least_squares</code></td><td><code>3</code></td></tr>
+<tr><td><code>複数右辺最小二乗</code></td><td><code>least_squares_many</code></td><td><code>2</code></td></tr>
+<tr><td><code>複数右辺重み付き最小二乗</code></td><td><code>weighted_least_squares_many</code></td><td><code>3</code></td></tr>
+<tr><td><code>複数右辺リッジ最小二乗</code></td><td><code>ridge_least_squares_many</code></td><td><code>3</code></td></tr>
+<tr><td><code>擬似逆行列</code></td><td><code>pinv</code></td><td><code>1</code></td></tr>
+<tr><td><code>疎行列</code></td><td><code>sparse</code></td><td><code>3</code></td></tr>
+<tr><td><code>疎行列解放</code></td><td><code>sparse_free</code></td><td><code>1</code></td></tr>
+<tr><td><code>非零数</code></td><td><code>nnz</code></td><td><code>1</code></td></tr>
+<tr><td><code>密行列化</code></td><td><code>to_dense</code></td><td><code>1</code></td></tr>
+<tr><td><code>疎行列積</code></td><td><code>spmv</code></td><td><code>2</code></td></tr>
+<tr><td><code>疎転置積</code></td><td><code>spmv_transpose</code></td><td><code>2</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_nn" data-category="data" id="hajimu_nn">
+                    <div class="package-entry-title">
+                        <h4>hajimu_nn</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">多層ニューラルネットワークの学習・評価・保存</span><span class="i18n-en">Neural network training, evaluation and persistence</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_nn/blob/c0cdf0883ee7d1e49c1d6ee684eccbf88b6b12fa/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_nn/tree/c0cdf0883ee7d1e49c1d6ee684eccbf88b6b12fa" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_nn</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_nn/tree/c0cdf0883ee7d1e49c1d6ee684eccbf88b6b12fa" target="_blank" rel="noopener noreferrer">c0cdf0883ee7</a> <small>ReoShiozawa/hajimu_nn</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_nn/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libopenblas0</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: openblas</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/13_nn.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 13_nn.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_nn&quot; として P
+変数 学習器 = P[&quot;回帰学習&quot;]([[0],[1],[2],[3]], [1,3,5,7], [[&quot;隠れ層&quot;,[]],[&quot;反復数&quot;,600],[&quot;乱数種&quot;,7]])
+表示(P[&quot;予測&quot;](学習器, [[1.5]]))</code></pre></div>
+                    <p><span class="i18n-ja">隠れ層なしの回帰で y=2x+1 を学習。入力1.5の予測は約4です。</span><span class="i18n-en">Fit y=2x+1 with no hidden layers. The prediction for 1.5 is about 4.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_nn API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>分類学習</code></td><td><code>fit_classifier</code></td><td><code>3</code></td></tr>
+<tr><td><code>回帰学習</code></td><td><code>fit_regressor</code></td><td><code>3</code></td></tr>
+<tr><td><code>検証付分類学習</code></td><td><code>fit_classifier_valid</code></td><td><code>5</code></td></tr>
+<tr><td><code>検証付回帰学習</code></td><td><code>fit_regressor_valid</code></td><td><code>5</code></td></tr>
+<tr><td><code>予測</code></td><td><code>predict</code></td><td><code>2</code></td></tr>
+<tr><td><code>確率予測</code></td><td><code>predict_proba</code></td><td><code>2</code></td></tr>
+<tr><td><code>層構成</code></td><td><code>layer_sizes</code></td><td><code>1</code></td></tr>
+<tr><td><code>中間特徴</code></td><td><code>hidden_features</code></td><td><code>3</code></td></tr>
+<tr><td><code>不確実行</code></td><td><code>uncertain_rows</code></td><td><code>3</code></td></tr>
+<tr><td><code>統合予測</code></td><td><code>ensemble_predict</code></td><td><code>3</code></td></tr>
+<tr><td><code>統合確率</code></td><td><code>ensemble_proba</code></td><td><code>3</code></td></tr>
+<tr><td><code>モデル間偏差</code></td><td><code>ensemble_stddev</code></td><td><code>3</code></td></tr>
+<tr><td><code>クラス一覧</code></td><td><code>classes</code></td><td><code>1</code></td></tr>
+<tr><td><code>評価</code></td><td><code>evaluate</code></td><td><code>3</code></td></tr>
+<tr><td><code>学習履歴</code></td><td><code>history</code></td><td><code>1</code></td></tr>
+<tr><td><code>最良反復</code></td><td><code>best_epoch</code></td><td><code>1</code></td></tr>
+<tr><td><code>無作為分割</code></td><td><code>random_split</code></td><td><code>4</code></td></tr>
+<tr><td><code>群別分割</code></td><td><code>group_split</code></td><td><code>4</code></td></tr>
+<tr><td><code>層化分割</code></td><td><code>stratified_split</code></td><td><code>4</code></td></tr>
+<tr><td><code>行抽出</code></td><td><code>take</code></td><td><code>2</code></td></tr>
+<tr><td><code>列抽出</code></td><td><code>columns</code></td><td><code>2</code></td></tr>
+<tr><td><code>交差分割</code></td><td><code>kfold</code></td><td><code>3</code></td></tr>
+<tr><td><code>層化交差分割</code></td><td><code>stratified_kfold</code></td><td><code>3</code></td></tr>
+<tr><td><code>群別交差分割</code></td><td><code>group_kfold</code></td><td><code>3</code></td></tr>
+<tr><td><code>時系列分割</code></td><td><code>time_series_split</code></td><td><code>4</code></td></tr>
+<tr><td><code>置換重要度</code></td><td><code>permutation_importance</code></td><td><code>5</code></td></tr>
+<tr><td><code>ONNX書出</code></td><td><code>export_onnx</code></td><td><code>2</code></td></tr>
+<tr><td><code>保存</code></td><td><code>save</code></td><td><code>2</code></td></tr>
+<tr><td><code>読込</code></td><td><code>load</code></td><td><code>1</code></td></tr>
+<tr><td><code>学習状態保存</code></td><td><code>save_checkpoint</code></td><td><code>2</code></td></tr>
+<tr><td><code>学習状態読込</code></td><td><code>load_checkpoint</code></td><td><code>1</code></td></tr>
+<tr><td><code>再開判定</code></td><td><code>can_resume</code></td><td><code>1</code></td></tr>
+<tr><td><code>学習再開</code></td><td><code>resume</code></td><td><code>4</code></td></tr>
+<tr><td><code>解放</code></td><td><code>release</code></td><td><code>1</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_chemistry" data-category="data" id="hajimu_chemistry">
+                    <div class="package-entry-title">
+                        <h4>hajimu_chemistry</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">化学式、化学量論と分子構造データの解析</span><span class="i18n-en">Chemical formulas, stoichiometry and molecular data</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_chemistry/blob/07c8c13aa5497a3e915ca79225d2df455105abd4/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_chemistry/tree/07c8c13aa5497a3e915ca79225d2df455105abd4" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_chemistry</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_chemistry/tree/07c8c13aa5497a3e915ca79225d2df455105abd4" target="_blank" rel="noopener noreferrer">07c8c13aa549</a> <small>ReoShiozawa/hajimu_chemistry</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_chemistry/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Windows x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/14_chemistry.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 14_chemistry.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_chemistry&quot; として P
+表示(P[&quot;モル質量&quot;](&quot;CO2&quot;))
+表示(P[&quot;質量百分率&quot;](&quot;CO2&quot;))</code></pre></div>
+                    <p><span class="i18n-ja">CO2 のモル質量は44.009 g/mol。質量百分率は炭素約27.29%、酸素約72.71%です。</span><span class="i18n-en">CO2 has a molar mass of 44.009 g/mol, about 27.29% carbon and 72.71% oxygen by mass.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_chemistry API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>元素情報</code></td><td><code>element</code></td><td><code>1</code></td></tr>
+<tr><td><code>組成式</code></td><td><code>hill_formula</code></td><td><code>1</code></td></tr>
+<tr><td><code>実験式</code></td><td><code>empirical_formula</code></td><td><code>1</code></td></tr>
+<tr><td><code>物質量収支</code></td><td><code>reaction_moles</code></td><td><code>3</code></td></tr>
+<tr><td><code>質量収支</code></td><td><code>reaction_grams</code></td><td><code>3</code></td></tr>
+<tr><td><code>距離行列</code></td><td><code>distance_matrix</code></td><td><code>1</code></td></tr>
+<tr><td><code>近接原子対</code></td><td><code>neighbor_pairs</code></td><td><code>2</code></td></tr>
+<tr><td><code>原子数</code></td><td><code>composition</code></td><td><code>1</code></td></tr>
+<tr><td><code>質量百分率</code></td><td><code>mass_percent</code></td><td><code>1</code></td></tr>
+<tr><td><code>モル質量</code></td><td><code>molar_mass</code></td><td><code>1</code></td></tr>
+<tr><td><code>物質量</code></td><td><code>moles</code></td><td><code>2</code></td></tr>
+<tr><td><code>質量</code></td><td><code>grams</code></td><td><code>2</code></td></tr>
+<tr><td><code>反応係数</code></td><td><code>balance</code></td><td><code>2</code></td></tr>
+<tr><td><code>分子特徴量</code></td><td><code>descriptors</code></td><td><code>2</code></td></tr>
+<tr><td><code>座標読込</code></td><td><code>read_xyz</code></td><td><code>1</code></td></tr>
+<tr><td><code>座標保存</code></td><td><code>write_xyz</code></td><td><code>2</code></td></tr>
+<tr><td><code>軌跡読込</code></td><td><code>read_trajectory</code></td><td><code>1</code></td></tr>
+<tr><td><code>軌跡保存</code></td><td><code>write_trajectory</code></td><td><code>2</code></td></tr>
+<tr><td><code>周期距離</code></td><td><code>periodic_distance</code></td><td><code>4</code></td></tr>
+<tr><td><code>周期距離行列</code></td><td><code>periodic_distance_matrix</code></td><td><code>2</code></td></tr>
+<tr><td><code>周期近接原子対</code></td><td><code>periodic_neighbor_pairs</code></td><td><code>3</code></td></tr>
+<tr><td><code>セル内移動</code></td><td><code>wrap_xyz</code></td><td><code>2</code></td></tr>
+<tr><td><code>軌跡連結</code></td><td><code>unwrap_trajectory</code></td><td><code>2</code></td></tr>
+<tr><td><code>平均二乗変位</code></td><td><code>mean_square_displacement</code></td><td><code>1</code></td></tr>
+<tr><td><code>座標平行移動</code></td><td><code>translate_xyz</code></td><td><code>2</code></td></tr>
+<tr><td><code>座標回転</code></td><td><code>rotate_xyz</code></td><td><code>4</code></td></tr>
+<tr><td><code>重心移動</code></td><td><code>center_xyz</code></td><td><code>1</code></td></tr>
+<tr><td><code>慣性テンソル</code></td><td><code>inertia_tensor</code></td><td><code>1</code></td></tr>
+<tr><td><code>回転半径テンソル</code></td><td><code>gyration_tensor</code></td><td><code>1</code></td></tr>
+<tr><td><code>構造重ね合わせ</code></td><td><code>align_xyz</code></td><td><code>2</code></td></tr>
+<tr><td><code>構造偏差</code></td><td><code>aligned_rmsd</code></td><td><code>2</code></td></tr>
+<tr><td><code>軌跡揺らぎ</code></td><td><code>trajectory_fluctuations</code></td><td><code>2</code></td></tr>
+<tr><td><code>分子式</code></td><td><code>xyz_formula</code></td><td><code>1</code></td></tr>
+<tr><td><code>重心</code></td><td><code>center_of_mass</code></td><td><code>1</code></td></tr>
+<tr><td><code>慣性半径</code></td><td><code>radius_of_gyration</code></td><td><code>1</code></td></tr>
+<tr><td><code>原子間距離</code></td><td><code>distance</code></td><td><code>3</code></td></tr>
+<tr><td><code>結合角</code></td><td><code>angle</code></td><td><code>4</code></td></tr>
+<tr><td><code>二面角</code></td><td><code>dihedral</code></td><td><code>5</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_features" data-category="data" id="hajimu_features">
+                    <div class="package-entry-title">
+                        <h4>hajimu_features</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">訓練表で学習した数値補完・標準化・One-hot変換と前処理モデルの保存</span><span class="i18n-en">Numeric imputation, scaling and one-hot encoding</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_features/blob/93c36fe0367535ddd7997f2eee78d15c579f04c8/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_features/tree/93c36fe0367535ddd7997f2eee78d15c579f04c8" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_features</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_features/tree/93c36fe0367535ddd7997f2eee78d15c579f04c8" target="_blank" rel="noopener noreferrer">93c36fe03675</a> <small>ReoShiozawa/hajimu_features</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_features/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Windows x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/15_features.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 15_features.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_features&quot; として P
+変数 表 = [[&quot;気温&quot;,&quot;天気&quot;],[10,&quot;晴&quot;],[20,&quot;雨&quot;]]
+変数 前処理 = P[&quot;学習&quot;](表, [&quot;気温&quot;], [&quot;天気&quot;])
+表示(P[&quot;変換&quot;](前処理, [[&quot;気温&quot;,&quot;天気&quot;],[15,&quot;晴&quot;]]))</code></pre></div>
+                    <p><span class="i18n-ja">訓練表で前処理を学習し、新しい行に適用します。気温15は平均に等しく、変換後は0です。</span><span class="i18n-en">Fit on training rows only, then transform new rows. A temperature of 15 is centered to zero.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_features API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>学習</code></td><td><code>fit</code></td><td><code>3</code></td></tr>
+<tr><td><code>指定学習</code></td><td><code>fit_with</code></td><td><code>6</code></td></tr>
+<tr><td><code>集約学習</code></td><td><code>fit_limited</code></td><td><code>8</code></td></tr>
+<tr><td><code>ロバスト学習</code></td><td><code>fit_robust</code></td><td><code>3</code></td></tr>
+<tr><td><code>最小最大学習</code></td><td><code>fit_minmax</code></td><td><code>3</code></td></tr>
+<tr><td><code>クリップ学習</code></td><td><code>fit_clipped</code></td><td><code>6</code></td></tr>
+<tr><td><code>クリップ境界</code></td><td><code>clip_limits</code></td><td><code>1</code></td></tr>
+<tr><td><code>クリップ診断</code></td><td><code>clip_report</code></td><td><code>2</code></td></tr>
+<tr><td><code>数値フラグ</code></td><td><code>numeric_flags</code></td><td><code>2</code></td></tr>
+<tr><td><code>変換</code></td><td><code>transform</code></td><td><code>2</code></td></tr>
+<tr><td><code>逆変換</code></td><td><code>inverse_transform</code></td><td><code>2</code></td></tr>
+<tr><td><code>逆変換診断</code></td><td><code>inverse_report</code></td><td><code>2</code></td></tr>
+<tr><td><code>数値変化</code></td><td><code>numeric_drift</code></td><td><code>3</code></td></tr>
+<tr><td><code>カテゴリ変化</code></td><td><code>category_drift</code></td><td><code>3</code></td></tr>
+<tr><td><code>検証</code></td><td><code>validate</code></td><td><code>2</code></td></tr>
+<tr><td><code>入力診断</code></td><td><code>input_report</code></td><td><code>2</code></td></tr>
+<tr><td><code>カテゴリ診断</code></td><td><code>category_report</code></td><td><code>2</code></td></tr>
+<tr><td><code>特徴量名</code></td><td><code>feature_names</code></td><td><code>1</code></td></tr>
+<tr><td><code>入力列</code></td><td><code>schema</code></td><td><code>1</code></td></tr>
+<tr><td><code>数値統計</code></td><td><code>numeric_stats</code></td><td><code>1</code></td></tr>
+<tr><td><code>保存</code></td><td><code>save</code></td><td><code>2</code></td></tr>
+<tr><td><code>読込</code></td><td><code>load</code></td><td><code>1</code></td></tr>
+<tr><td><code>解放</code></td><td><code>release</code></td><td><code>1</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_signal" data-category="data" id="hajimu_signal">
+                    <div class="package-entry-title">
+                        <h4>hajimu_signal</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">化学スペクトル・時系列の周波数解析、補正とピーク定量</span><span class="i18n-en">Spectrum analysis, peak detection and time series</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_signal/blob/74689e18c51c065ce754a9c0f20e14cbfcaf7fa2/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_signal/tree/74689e18c51c065ce754a9c0f20e14cbfcaf7fa2" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_signal</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_signal/tree/74689e18c51c065ce754a9c0f20e14cbfcaf7fa2" target="_blank" rel="noopener noreferrer">74689e18c51c</a> <small>ReoShiozawa/hajimu_signal</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_signal/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libopenblas0</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: openblas</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/16_signal.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 16_signal.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_signal&quot; として P
+表示(P[&quot;移動平均&quot;]([2,2,8,2,2], 3))</code></pre></div>
+                    <p><span class="i18n-ja">移動平均(数列, 窓幅) の結果は [2, 4, 4, 4, 2]。単発のピークが平滑化されます。</span><span class="i18n-en">A window of three smooths a single spike into [2, 4, 4, 4, 2].</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_signal API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>高速フーリエ変換</code></td><td><code>fft</code></td><td><code>1</code></td></tr>
+<tr><td><code>複素FFT</code></td><td><code>fft_complex</code></td><td><code>2</code></td></tr>
+<tr><td><code>逆フーリエ変換</code></td><td><code>ifft</code></td><td><code>2</code></td></tr>
+<tr><td><code>複素逆FFT</code></td><td><code>ifft_complex</code></td><td><code>2</code></td></tr>
+<tr><td><code>周波数軸</code></td><td><code>fftfreq</code></td><td><code>2</code></td></tr>
+<tr><td><code>片側周波数軸</code></td><td><code>rfftfreq</code></td><td><code>2</code></td></tr>
+<tr><td><code>振幅スペクトル</code></td><td><code>amplitude</code></td><td><code>1</code></td></tr>
+<tr><td><code>パワースペクトル密度</code></td><td><code>periodogram</code></td><td><code>2</code></td></tr>
+<tr><td><code>平均スペクトル密度</code></td><td><code>welch</code></td><td><code>4</code></td></tr>
+<tr><td><code>短時間フーリエ変換</code></td><td><code>stft</code></td><td><code>4</code></td></tr>
+<tr><td><code>逆短時間フーリエ変換</code></td><td><code>istft</code></td><td><code>5</code></td></tr>
+<tr><td><code>スペクトログラム</code></td><td><code>spectrogram</code></td><td><code>4</code></td></tr>
+<tr><td><code>帯域パワー</code></td><td><code>bandpower</code></td><td><code>5</code></td></tr>
+<tr><td><code>相互相関</code></td><td><code>cross_correlation</code></td><td><code>3</code></td></tr>
+<tr><td><code>遅延推定</code></td><td><code>estimate_delay</code></td><td><code>3</code></td></tr>
+<tr><td><code>窓関数</code></td><td><code>window</code></td><td><code>2</code></td></tr>
+<tr><td><code>低域通過FIR</code></td><td><code>fir_lowpass</code></td><td><code>3</code></td></tr>
+<tr><td><code>高域通過FIR</code></td><td><code>fir_highpass</code></td><td><code>3</code></td></tr>
+<tr><td><code>帯域通過FIR</code></td><td><code>fir_bandpass</code></td><td><code>4</code></td></tr>
+<tr><td><code>FIRフィルター</code></td><td><code>fir_filter</code></td><td><code>2</code></td></tr>
+<tr><td><code>FIR分割処理</code></td><td><code>fir_block</code></td><td><code>3</code></td></tr>
+<tr><td><code>FIR周波数応答</code></td><td><code>fir_response</code></td><td><code>3</code></td></tr>
+<tr><td><code>移動平均</code></td><td><code>moving_average</code></td><td><code>2</code></td></tr>
+<tr><td><code>平滑化</code></td><td><code>savgol</code></td><td><code>3</code></td></tr>
+<tr><td><code>ベースライン</code></td><td><code>baseline</code></td><td><code>4</code></td></tr>
+<tr><td><code>ベースライン補正</code></td><td><code>baseline_correct</code></td><td><code>4</code></td></tr>
+<tr><td><code>傾向除去</code></td><td><code>detrend</code></td><td><code>1</code></td></tr>
+<tr><td><code>微分</code></td><td><code>gradient</code></td><td><code>2</code></td></tr>
+<tr><td><code>面積</code></td><td><code>area</code></td><td><code>2</code></td></tr>
+<tr><td><code>区間面積</code></td><td><code>area_range</code></td><td><code>4</code></td></tr>
+<tr><td><code>ピーク検出</code></td><td><code>find_peaks</code></td><td><code>4</code></td></tr>
+<tr><td><code>ピーク解析</code></td><td><code>peak_table</code></td><td><code>5</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
                 <article class="package-entry" data-package="jp_cel" data-category="data" id="jp_cel">
                     <div class="package-entry-title">
                         <h4>jp_cel</h4>
@@ -591,15 +1372,15 @@ B[&quot;終了&quot;](セッション)</code></pre></div>
                 <article class="package-entry" data-package="hajimu_dataframe" data-category="data" id="hajimu_dataframe">
                     <div class="package-entry-title">
                         <h4>hajimu_dataframe</h4>
-                        <span class="package-version">v0.3.2</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">二次元配列とCSVの処理。抽出・並べ替え・分類合計・統計・内部結合と左結合・欠損処理・ピボット集計を提供します。</span><span class="i18n-en">Two-dimensional tables and CSV: filtering, sorting, group sums, descriptive statistics, joins, missing data and pivots.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/73d8750eb4e2c8fc3f26432fdca28874fe43a85b/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_dataframe/tree/73d8750eb4e2c8fc3f26432fdca28874fe43a85b" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/8b244f2712410e89ac3f37c974590f96b4e652be/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_dataframe/tree/8b244f2712410e89ac3f37c974590f96b4e652be" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_dataframe</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_dataframe/tree/73d8750eb4e2c8fc3f26432fdca28874fe43a85b" target="_blank" rel="noopener noreferrer">73d8750eb4e2</a> <small>ReoShiozawa/hajimu_dataframe</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_dataframe/releases/tag/v0.3.2">v0.3.2</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_dataframe/tree/8b244f2712410e89ac3f37c974590f96b4e652be" target="_blank" rel="noopener noreferrer">8b244f271241</a> <small>ReoShiozawa/hajimu_dataframe</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_dataframe/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -618,15 +1399,15 @@ B[&quot;終了&quot;](セッション)</code></pre></div>
                 <article class="package-entry" data-package="hajimu_plot" data-category="data" id="hajimu_plot">
                     <div class="package-entry-title">
                         <h4>hajimu_plot</h4>
-                        <span class="package-version">v0.3.2</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">SVGとPNGのグラフ出力。棒、折れ線、散布図、度数分布、複数系列、軸名付き散布図などを生成します。</span><span class="i18n-en">SVG and PNG charts including bars, lines, scatter plots, histograms, multi-series and labeled axes.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/00cfca6f9ddcc6cdfc3f0c3ec9eb23a9ff46e3c2/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_plot/tree/00cfca6f9ddcc6cdfc3f0c3ec9eb23a9ff46e3c2" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/18db3a6c63ff87331d98d2a8037fa344c159ff51/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_plot/tree/18db3a6c63ff87331d98d2a8037fa344c159ff51" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_plot</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_plot/tree/00cfca6f9ddcc6cdfc3f0c3ec9eb23a9ff46e3c2" target="_blank" rel="noopener noreferrer">00cfca6f9ddc</a> <small>ReoShiozawa/hajimu_plot</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_plot/releases/tag/v0.3.2">v0.3.2</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_plot/tree/18db3a6c63ff87331d98d2a8037fa344c159ff51" target="_blank" rel="noopener noreferrer">18db3a6c63ff</a> <small>ReoShiozawa/hajimu_plot</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_plot/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -644,15 +1425,15 @@ B[&quot;終了&quot;](セッション)</code></pre></div>
                 <article class="package-entry" data-package="hajimu_ml" data-category="data" id="hajimu_ml">
                     <div class="package-entry-title">
                         <h4>hajimu_ml</h4>
-                        <span class="package-version">v0.2.1</span>
+                        <span class="package-version">v0.3.0</span>
                         <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
                     </div>
                     <p><span class="i18n-ja">標準化、単回帰・予測、k近傍分類と回帰・分類評価のための軽量な機械学習（ML）ライブラリ。外部フレームワークは不要です。</span><span class="i18n-en">Lightweight machine learning (ML) library for scaling, linear regression, k-nearest neighbors and regression/classification metrics, without an external ML framework.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/1bae03d037184a8d01947b4c59f43d737256ed25/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_ml/tree/1bae03d037184a8d01947b4c59f43d737256ed25" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/0e63ccb44b21db492f9eb94939b673dcac7bf710/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_ml/tree/0e63ccb44b21db492f9eb94939b673dcac7bf710" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_ml</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_ml/tree/1bae03d037184a8d01947b4c59f43d737256ed25" target="_blank" rel="noopener noreferrer">1bae03d03718</a> <small>ReoShiozawa/hajimu_ml</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_ml/releases/tag/v0.2.1">v0.2.1</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_ml/tree/0e63ccb44b21db492f9eb94939b673dcac7bf710" target="_blank" rel="noopener noreferrer">0e63ccb44b21</a> <small>ReoShiozawa/hajimu_ml</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_ml/releases/tag/v0.3.0">v0.3.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -673,15 +1454,15 @@ B[&quot;終了&quot;](セッション)</code></pre></div>
                 <article class="package-entry" data-package="hajimu_sqlite" data-category="data" id="hajimu_sqlite">
                     <div class="package-entry-title">
                         <h4>hajimu_sqlite</h4>
-                        <span class="package-version">v0.3.2</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">ローカルファイル・メモリ内SQLiteデータベースへ接続し、SQL、トランザクション、一括実行、ページ取得、CSV出力を扱います。</span><span class="i18n-en">SQLite local files or in-memory databases with SQL, transactions, batch statements, paging and CSV export.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/45fe103b3a2736061844b9e816ffa7f280530d72/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_sqlite/tree/45fe103b3a2736061844b9e816ffa7f280530d72" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/91e8a66cfeb28d1ff0c9bf88879d47de5c5c545b/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_sqlite/tree/91e8a66cfeb28d1ff0c9bf88879d47de5c5c545b" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_sqlite</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_sqlite/tree/45fe103b3a2736061844b9e816ffa7f280530d72" target="_blank" rel="noopener noreferrer">45fe103b3a27</a> <small>ReoShiozawa/hajimu_sqlite</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_sqlite/releases/tag/v0.3.2">v0.3.2</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_sqlite/tree/91e8a66cfeb28d1ff0c9bf88879d47de5c5c545b" target="_blank" rel="noopener noreferrer">91e8a66cfeb2</a> <small>ReoShiozawa/hajimu_sqlite</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_sqlite/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -703,15 +1484,15 @@ DB[&quot;閉じる&quot;](接続)</code></pre></div>
                 <article class="package-entry" data-package="hajimu_postgres" data-category="data" id="hajimu_postgres">
                     <div class="package-entry-title">
                         <h4>hajimu_postgres</h4>
-                        <span class="package-version">v0.3.2</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">libpqを利用したPostgreSQLクライアント。SQL、トランザクション、詳細結果・一括更新・ページング・CSV出力を提供します。</span><span class="i18n-en">PostgreSQL client using libpq, with SQL, transactions, detailed results, batch updates, paging and CSV export.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_postgres/blob/b0fe509890198fcdf19193f5f15dc87bd4045709/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_postgres/tree/b0fe509890198fcdf19193f5f15dc87bd4045709" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_postgres/blob/45ae49251ae916a6230d56e7b072bb8cc5842726/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_postgres/tree/45ae49251ae916a6230d56e7b072bb8cc5842726" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_postgres</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_postgres/tree/b0fe509890198fcdf19193f5f15dc87bd4045709" target="_blank" rel="noopener noreferrer">b0fe50989019</a> <small>ReoShiozawa/hajimu_postgres</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_postgres/releases/tag/v0.3.2">v0.3.2</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_postgres/tree/45ae49251ae916a6230d56e7b072bb8cc5842726" target="_blank" rel="noopener noreferrer">45ae49251ae9</a> <small>ReoShiozawa/hajimu_postgres</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_postgres/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -732,15 +1513,15 @@ DB[&quot;閉じる&quot;](接続)</code></pre></div>
                 <article class="package-entry" data-package="hajimu_pdf" data-category="data" id="hajimu_pdf">
                     <div class="package-entry-title">
                         <h4>hajimu_pdf</h4>
-                        <span class="package-version">v0.2.1</span>
+                        <span class="package-version">v0.3.0</span>
                         <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
                     </div>
                     <p><span class="i18n-ja">A4 PDF帳票。行ごとのテキスト出力と、タイトル・折り返し・自動改ページ・ページ番号を備えた帳票生成。</span><span class="i18n-en">A4 PDF generation for text lines and paginated reports with repeated title, wrapping and page numbers.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_pdf/blob/57f2e4c8c6c1f63a875fa1654555a6b83fa2ba09/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_pdf/tree/57f2e4c8c6c1f63a875fa1654555a6b83fa2ba09" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_pdf/blob/ef868245a908c123be313a1516a3fcff139f8faf/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_pdf/tree/ef868245a908c123be313a1516a3fcff139f8faf" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_pdf</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_pdf/tree/57f2e4c8c6c1f63a875fa1654555a6b83fa2ba09" target="_blank" rel="noopener noreferrer">57f2e4c8c6c1</a> <small>ReoShiozawa/hajimu_pdf</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_pdf/releases/tag/v0.2.1">v0.2.1</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_pdf/tree/ef868245a908c123be313a1516a3fcff139f8faf" target="_blank" rel="noopener noreferrer">ef868245a908</a> <small>ReoShiozawa/hajimu_pdf</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_pdf/releases/tag/v0.3.0">v0.3.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -759,18 +1540,243 @@ DB[&quot;閉じる&quot;](接続)</code></pre></div>
 <section class="package-group" data-package-group="integration" id="category-integration">
             <h3><span class="i18n-ja">開発・ファイル・機器連携</span><span class="i18n-en">Development and integration</span></h3>
             <div class="package-entry-list">
+                <article class="package-entry" data-package="hajimu_datetime" data-category="integration" id="hajimu_datetime">
+                    <div class="package-entry-title">
+                        <h4>hajimu_datetime</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">日時演算、書式とタイムゾーン</span><span class="i18n-en">Time zones, date arithmetic and formatting</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_datetime/blob/b142a62242d7107244694448c0c8be8a880c1229/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_datetime/tree/b142a62242d7107244694448c0c8be8a880c1229" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_datetime</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_datetime/tree/b142a62242d7107244694448c0c8be8a880c1229" target="_blank" rel="noopener noreferrer">b142a62242d7</a> <small>ReoShiozawa/hajimu_datetime</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_datetime/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd>Homebrew: icu4c@78</dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libicu74</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: icu</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/03_datetime.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 03_datetime.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_datetime&quot; として P
+変数 時点 = P[&quot;解析&quot;](&quot;2026-01-01 18:00&quot;, &quot;yyyy-MM-dd HH:mm&quot;, &quot;UTC&quot;)
+表示(P[&quot;ISO表記&quot;](時点, &quot;Asia/Tokyo&quot;))</code></pre></div>
+                    <p><span class="i18n-ja">UTC の元日18時は東京では翌日3時です。解析時にもタイムゾーンを指定します。</span><span class="i18n-en">18:00 UTC on January 1 becomes 03:00 the next day in Tokyo. Specify a zone when parsing, too.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_datetime API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>時刻丸め</code></td><td><code>round_time</code></td><td><code>4</code></td></tr>
+<tr><td><code>時間枠</code></td><td><code>time_bucket</code></td><td><code>3</code></td></tr>
+<tr><td><code>時間枠集計</code></td><td><code>bucket_counts</code></td><td><code>3</code></td></tr>
+<tr><td><code>日付キー</code></td><td><code>date_key</code></td><td><code>3</code></td></tr>
+<tr><td><code>日別集計</code></td><td><code>daily_counts</code></td><td><code>3</code></td></tr>
+<tr><td><code>営業中</code></td><td><code>is_business_time</code></td><td><code>4</code></td></tr>
+<tr><td><code>現在</code></td><td><code>now</code></td><td><code>0</code></td></tr>
+<tr><td><code>解析</code></td><td><code>parse</code></td><td><code>3</code></td></tr>
+<tr><td><code>重複解析</code></td><td><code>parse_fold</code></td><td><code>4</code></td></tr>
+<tr><td><code>現地時刻候補</code></td><td><code>local_candidates</code></td><td><code>3</code></td></tr>
+<tr><td><code>書式</code></td><td><code>format</code></td><td><code>3</code></td></tr>
+<tr><td><code>ISO解析</code></td><td><code>parse_iso</code></td><td><code>1</code></td></tr>
+<tr><td><code>ISO表記</code></td><td><code>iso</code></td><td><code>2</code></td></tr>
+<tr><td><code>分解</code></td><td><code>parts</code></td><td><code>2</code></td></tr>
+<tr><td><code>日範囲</code></td><td><code>day_bounds</code></td><td><code>2</code></td></tr>
+<tr><td><code>週範囲</code></td><td><code>week_bounds</code></td><td><code>2</code></td></tr>
+<tr><td><code>月範囲</code></td><td><code>month_bounds</code></td><td><code>2</code></td></tr>
+<tr><td><code>四半期範囲</code></td><td><code>quarter_bounds</code></td><td><code>2</code></td></tr>
+<tr><td><code>年範囲</code></td><td><code>year_bounds</code></td><td><code>2</code></td></tr>
+<tr><td><code>会計四半期範囲</code></td><td><code>fiscal_quarter_bounds</code></td><td><code>3</code></td></tr>
+<tr><td><code>年度範囲</code></td><td><code>fiscal_year_bounds</code></td><td><code>3</code></td></tr>
+<tr><td><code>営業日判定</code></td><td><code>is_business_day</code></td><td><code>3</code></td></tr>
+<tr><td><code>営業日加算</code></td><td><code>add_business_days</code></td><td><code>4</code></td></tr>
+<tr><td><code>営業日数</code></td><td><code>business_days_between</code></td><td><code>4</code></td></tr>
+<tr><td><code>重複営業日加算</code></td><td><code>add_business_days_fold</code></td><td><code>5</code></td></tr>
+<tr><td><code>加算</code></td><td><code>add</code></td><td><code>4</code></td></tr>
+<tr><td><code>重複加算</code></td><td><code>add_fold</code></td><td><code>5</code></td></tr>
+<tr><td><code>日時列</code></td><td><code>date_sequence</code></td><td><code>6</code></td></tr>
+<tr><td><code>差分</code></td><td><code>diff</code></td><td><code>2</code></td></tr>
+<tr><td><code>時差秒</code></td><td><code>offset_seconds</code></td><td><code>2</code></td></tr>
+<tr><td><code>夏時間</code></td><td><code>is_dst</code></td><td><code>2</code></td></tr>
+<tr><td><code>次の遷移</code></td><td><code>next_transition</code></td><td><code>2</code></td></tr>
+<tr><td><code>時間帯一覧</code></td><td><code>zones</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_log" data-category="integration" id="hajimu_log">
+                    <div class="package-entry-title">
+                        <h4>hajimu_log</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">構造化ログとファイル管理</span><span class="i18n-en">Structured event logs and rotation</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_log/blob/8a640baf4880c4f690ce9892e23c44066c43eeb4/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_log/tree/8a640baf4880c4f690ce9892e23c44066c43eeb4" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_log</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_log/tree/8a640baf4880c4f690ce9892e23c44066c43eeb4" target="_blank" rel="noopener noreferrer">8a640baf4880</a> <small>ReoShiozawa/hajimu_log</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_log/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Windows x64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/04_log.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 04_log.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_log&quot; として P
+変数 logger = P[&quot;開く&quot;](&quot;events.jsonl&quot;, &quot;info&quot;)
+if is_null(logger):
+    throw P[&quot;エラー&quot;]()
+end
+表示(P[&quot;記録&quot;](logger, &quot;info&quot;, &quot;完了&quot;, {&quot;件数&quot;: 3}))
+P[&quot;閉じる&quot;](logger)</code></pre></div>
+                    <p><span class="i18n-ja">events.jsonl に1行追記し、成功時に真を表示。書き込み可能な作業場所で実行します。</span><span class="i18n-en">Appends one event to events.jsonl in a writable directory and prints true on success.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_log API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>開く</code></td><td><code>open</code></td><td><code>2</code></td></tr>
+<tr><td><code>閉じる</code></td><td><code>close</code></td><td><code>1</code></td></tr>
+<tr><td><code>回転設定</code></td><td><code>set_rotation</code></td><td><code>3</code></td></tr>
+<tr><td><code>回転</code></td><td><code>rotate</code></td><td><code>1</code></td></tr>
+<tr><td><code>レベル設定</code></td><td><code>set_level</code></td><td><code>2</code></td></tr>
+<tr><td><code>有効</code></td><td><code>enabled</code></td><td><code>2</code></td></tr>
+<tr><td><code>共通項目</code></td><td><code>set_context</code></td><td><code>2</code></td></tr>
+<tr><td><code>記録</code></td><td><code>write</code></td><td><code>4</code></td></tr>
+<tr><td><code>マスク設定</code></td><td><code>set_redaction</code></td><td><code>2</code></td></tr>
+<tr><td><code>パスマスク設定</code></td><td><code>set_redaction_paths</code></td><td><code>2</code></td></tr>
+<tr><td><code>末尾</code></td><td><code>tail</code></td><td><code>2</code></td></tr>
+<tr><td><code>検索</code></td><td><code>query</code></td><td><code>4</code></td></tr>
+<tr><td><code>期間検索</code></td><td><code>query_range</code></td><td><code>3</code></td></tr>
+<tr><td><code>数値統計</code></td><td><code>stats</code></td><td><code>3</code></td></tr>
+<tr><td><code>項目別件数</code></td><td><code>count_by</code></td><td><code>3</code></td></tr>
+<tr><td><code>子ロガー</code></td><td><code>with_context</code></td><td><code>2</code></td></tr>
+<tr><td><code>時系列統計</code></td><td><code>time_series</code></td><td><code>4</code></td></tr>
+<tr><td><code>項目別統計</code></td><td><code>group_stats</code></td><td><code>4</code></td></tr>
+<tr><td><code>百分位数</code></td><td><code>percentiles</code></td><td><code>4</code></td></tr>
+<tr><td><code>度数分布</code></td><td><code>histogram</code></td><td><code>4</code></td></tr>
+<tr><td><code>世代点検</code></td><td><code>inspect_generations</code></td><td><code>1</code></td></tr>
+<tr><td><code>一括記録</code></td><td><code>write_batch</code></td><td><code>2</code></td></tr>
+<tr><td><code>追跡</code></td><td><code>trace</code></td><td><code>2</code></td></tr>
+<tr><td><code>デバッグ</code></td><td><code>debug</code></td><td><code>2</code></td></tr>
+<tr><td><code>情報</code></td><td><code>info</code></td><td><code>2</code></td></tr>
+<tr><td><code>警告</code></td><td><code>warn</code></td><td><code>2</code></td></tr>
+<tr><td><code>障害</code></td><td><code>error</code></td><td><code>2</code></td></tr>
+<tr><td><code>致命</code></td><td><code>fatal</code></td><td><code>2</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_config" data-category="integration" id="hajimu_config">
+                    <div class="package-entry-title">
+                        <h4>hajimu_config</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">設定ファイルの読み書き</span><span class="i18n-en">Configuration files, validation and merging</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_config/blob/ca495adf414976cef466b77410f0d07ca3c28ef3/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_config/tree/ca495adf414976cef466b77410f0d07ca3c28ef3" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_config</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_config/tree/ca495adf414976cef466b77410f0d07ca3c28ef3" target="_blank" rel="noopener noreferrer">ca495adf4149</a> <small>ReoShiozawa/hajimu_config</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_config/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd><span class="i18n-ja">追加の記載なし</span><span class="i18n-en">No extra runtime listed</span></dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libyaml-0-2</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: libyaml</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/05_config.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 05_config.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_config&quot; として P
+変数 標準設定 = {&quot;app&quot;: {&quot;port&quot;: 8000, &quot;debug&quot;: false}}
+表示(P[&quot;重ね合わせ&quot;](標準設定, {&quot;app&quot;: {&quot;port&quot;: 9000}}))</code></pre></div>
+                    <p><span class="i18n-ja">重ね合わせ(既定値, 上書き値) で port だけを9000に変更し、debug は偽のままです。</span><span class="i18n-en">overlay(defaults, overrides) changes port to 9000 and preserves debug=false.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_config API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>重ね合わせ</code></td><td><code>overlay</code></td><td><code>2</code></td></tr>
+<tr><td><code>検証</code></td><td><code>validate</code></td><td><code>2</code></td></tr>
+<tr><td><code>型指定取得</code></td><td><code>get_typed</code></td><td><code>3</code></td></tr>
+<tr><td><code>既定値取得</code></td><td><code>get_or</code></td><td><code>4</code></td></tr>
+<tr><td><code>パス設定</code></td><td><code>set_path</code></td><td><code>3</code></td></tr>
+<tr><td><code>パス削除</code></td><td><code>remove_path</code></td><td><code>2</code></td></tr>
+<tr><td><code>制約違反</code></td><td><code>schema_errors</code></td><td><code>2</code></td></tr>
+<tr><td><code>一括変更</code></td><td><code>apply_changes</code></td><td><code>3</code></td></tr>
+<tr><td><code>差分</code></td><td><code>diff</code></td><td><code>2</code></td></tr>
+<tr><td><code>変更概要</code></td><td><code>diff_summary</code></td><td><code>2</code></td></tr>
+<tr><td><code>競合一覧</code></td><td><code>merge_conflicts</code></td><td><code>3</code></td></tr>
+<tr><td><code>三者統合</code></td><td><code>merge_three_way</code></td><td><code>3</code></td></tr>
+<tr><td><code>項目除外</code></td><td><code>omit_keys</code></td><td><code>2</code></td></tr>
+<tr><td><code>選択出力</code></td><td><code>stringify_selected</code></td><td><code>3</code></td></tr>
+<tr><td><code>解析</code></td><td><code>parse</code></td><td><code>2</code></td></tr>
+<tr><td><code>文字列化</code></td><td><code>stringify</code></td><td><code>2</code></td></tr>
+<tr><td><code>読む</code></td><td><code>load</code></td><td><code>1</code></td></tr>
+<tr><td><code>保存</code></td><td><code>save</code></td><td><code>2</code></td></tr>
+<tr><td><code>形式読込</code></td><td><code>read</code></td><td><code>2</code></td></tr>
+<tr><td><code>形式保存</code></td><td><code>write</code></td><td><code>3</code></td></tr>
+<tr><td><code>新規保存</code></td><td><code>save_new</code></td><td><code>2</code></td></tr>
+<tr><td><code>形式新規保存</code></td><td><code>write_new</code></td><td><code>3</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
+                <article class="package-entry" data-package="hajimu_japanese" data-category="integration" id="hajimu_japanese">
+                    <div class="package-entry-title">
+                        <h4>hajimu_japanese</h4>
+                        <span class="package-version">v0.2.0</span>
+                        <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
+                    </div>
+                    <p><span class="i18n-ja">日本語の表記変換と読み</span><span class="i18n-en">Japanese normalization, readings and search</span></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_japanese/blob/e928c97faf1c240cb32cd9dd1a1434beef46540d/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_japanese/tree/e928c97faf1c240cb32cd9dd1a1434beef46540d" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <dl class="package-meta">
+                        <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_japanese</code></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_japanese/tree/e928c97faf1c240cb32cd9dd1a1434beef46540d" target="_blank" rel="noopener noreferrer">e928c97faf1c</a> <small>ReoShiozawa/hajimu_japanese</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_japanese/releases/tag/v0.2.0">v0.2.0</a></dd></div>
+                    </dl>
+
+                    <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
+                    <dl class="package-platforms"><div><dt>macOS arm64</dt><dd>Homebrew: icu4c@78</dd></div><div><dt>Linux x64</dt><dd>Ubuntu 24.04: libicu74</dd></div><div><dt>Windows x64</dt><dd>MSYS2 UCRT64: icu</dd></div></dl>
+                    <h5><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/10_japanese.jp"><span class="i18n-ja">実行例</span><span class="i18n-en">Example</span>: 10_japanese.jp</a></h5>
+                    <div class="code-example"><pre><code class="language-jp">取り込む &quot;hajimu_japanese&quot; として P
+表示(P[&quot;ひらがな&quot;](&quot;ﾌﾟﾛｸﾞﾗﾐﾝｸﾞ&quot;))
+表示(P[&quot;romaji&quot;](&quot;がっこう&quot;))</code></pre></div>
+                    <p><span class="i18n-ja">半角カナを「ぷろぐらみんぐ」に、促音を含む「がっこう」を gakkou に変換します。</span><span class="i18n-en">Converts half-width kana to hiragana and romanizes がっこう as gakkou.</span></p>
+                    <details><summary><span class="i18n-ja">API一覧と引数の数</span><span class="i18n-en">API names and argument counts</span></summary>
+                    <div class="package-table-scroll table-scroll" role="region" tabindex="0" aria-label="hajimu_japanese API"><table class="package-api-table"><thead><tr><th scope="col">日本語</th><th scope="col">English</th><th scope="col"><span class="i18n-ja">引数の数</span><span class="i18n-en">Arguments</span></th></tr></thead><tbody>
+<tr><td><code>文分割</code></td><td><code>sentences</code></td><td><code>1</code></td></tr>
+<tr><td><code>用語読み</code></td><td><code>phrase_reading</code></td><td><code>2</code></td></tr>
+<tr><td><code>用語分割</code></td><td><code>phrase_segments</code></td><td><code>2</code></td></tr>
+<tr><td><code>用語ふりがな</code></td><td><code>phrase_furigana</code></td><td><code>2</code></td></tr>
+<tr><td><code>用語ルビ</code></td><td><code>phrase_ruby</code></td><td><code>2</code></td></tr>
+<tr><td><code>読み順整列</code></td><td><code>sort_by_reading</code></td><td><code>2</code></td></tr>
+<tr><td><code>書記素数</code></td><td><code>grapheme_length</code></td><td><code>1</code></td></tr>
+<tr><td><code>書記素切り出し</code></td><td><code>grapheme_slice</code></td><td><code>3</code></td></tr>
+<tr><td><code>検索正規化</code></td><td><code>search_normalize</code></td><td><code>1</code></td></tr>
+<tr><td><code>検索部分一致</code></td><td><code>search_contains</code></td><td><code>2</code></td></tr>
+<tr><td><code>検索位置</code></td><td><code>search_find</code></td><td><code>2</code></td></tr>
+<tr><td><code>検索件数</code></td><td><code>search_count</code></td><td><code>2</code></td></tr>
+<tr><td><code>検索範囲</code></td><td><code>search_spans</code></td><td><code>2</code></td></tr>
+<tr><td><code>検索抜粋</code></td><td><code>search_contexts</code></td><td><code>3</code></td></tr>
+<tr><td><code>検索強調</code></td><td><code>search_highlight</code></td><td><code>2</code></td></tr>
+<tr><td><code>検索置換</code></td><td><code>search_replace</code></td><td><code>3</code></td></tr>
+<tr><td><code>ひらがな</code></td><td><code>hiragana</code></td><td><code>1</code></td></tr>
+<tr><td><code>カタカナ</code></td><td><code>katakana</code></td><td><code>1</code></td></tr>
+<tr><td><code>全角</code></td><td><code>fullwidth</code></td><td><code>1</code></td></tr>
+<tr><td><code>半角</code></td><td><code>halfwidth</code></td><td><code>1</code></td></tr>
+<tr><td><code>ローマ字</code></td><td><code>romaji</code></td><td><code>1</code></td></tr>
+<tr><td><code>ローマ字かな</code></td><td><code>from_romaji</code></td><td><code>1</code></td></tr>
+<tr><td><code>読み</code></td><td><code>reading</code></td><td><code>1</code></td></tr>
+<tr><td><code>ふりがな</code></td><td><code>furigana</code></td><td><code>1</code></td></tr>
+<tr><td><code>ルビ</code></td><td><code>ruby</code></td><td><code>1</code></td></tr>
+<tr><td><code>辞書読み</code></td><td><code>reading_with</code></td><td><code>2</code></td></tr>
+<tr><td><code>辞書ルビ</code></td><td><code>ruby_with</code></td><td><code>2</code></td></tr>
+<tr><td><code>辞書ふりがな</code></td><td><code>furigana_with</code></td><td><code>2</code></td></tr>
+<tr><td><code>辞書分割</code></td><td><code>segments_with</code></td><td><code>2</code></td></tr>
+<tr><td><code>読み分割</code></td><td><code>segments</code></td><td><code>1</code></td></tr>
+<tr><td><code>エラー情報</code></td><td><code>error_info</code></td><td><code>0</code></td></tr>
+<tr><td><code>エラー</code></td><td><code>last_error</code></td><td><code>0</code></td></tr>
+                    </tbody></table></div></details>
+                </article>
                 <article class="package-entry" data-package="hajimu_test" data-category="integration" id="hajimu_test">
                     <div class="package-entry-title">
                         <h4>hajimu_test</h4>
-                        <span class="package-version">v0.3.1</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">期待値と実測値の一致・近似・真偽を判定し、合格/失敗の件数とJUnit XMLを出力する小型テストライブラリ。</span><span class="i18n-en">Small testing library for equality, approximate comparisons and boolean assertions, with counts and JUnit XML.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_test/blob/12dc9731dea945feddf656ff23fdfff84e31e093/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_test/tree/12dc9731dea945feddf656ff23fdfff84e31e093" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_test/blob/5d9d832e5ae15b6e3831c8a10b087fbdfed717c5/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_test/tree/5d9d832e5ae15b6e3831c8a10b087fbdfed717c5" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_test</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_test/tree/12dc9731dea945feddf656ff23fdfff84e31e093" target="_blank" rel="noopener noreferrer">12dc9731dea9</a> <small>ReoShiozawa/hajimu_test</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_test/releases/tag/v0.3.1">v0.3.1</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_test/tree/5d9d832e5ae15b6e3831c8a10b087fbdfed717c5" target="_blank" rel="noopener noreferrer">5d9d832e5ae1</a> <small>ReoShiozawa/hajimu_test</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_test/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -792,15 +1798,15 @@ T[&quot;結果保存&quot;](&quot;junit.xml&quot;)
                 <article class="package-entry" data-package="hajimu_python" data-category="integration" id="hajimu_python">
                     <div class="package-entry-title">
                         <h4>hajimu_python</h4>
-                        <span class="package-version">v0.3.2</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">通常版CPythonの関数を同一プロセスから呼び出すパッケージ。Python標準ライブラリ・ローカルの信頼できるライブラリと連携。</span><span class="i18n-en">Call functions from a regular CPython runtime in the same process, including its standard library and trusted local modules.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_python/blob/fbcd6aba883a1131814ffd75d2a67c4d7cb6ccf4/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_python/tree/fbcd6aba883a1131814ffd75d2a67c4d7cb6ccf4" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_python/blob/ccb9834ec523a5271c0c61593c066a1969e541be/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_python/tree/ccb9834ec523a5271c0c61593c066a1969e541be" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_python</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_python/tree/fbcd6aba883a1131814ffd75d2a67c4d7cb6ccf4" target="_blank" rel="noopener noreferrer">fbcd6aba883a</a> <small>ReoShiozawa/hajimu_python</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_python/releases/tag/v0.3.2">v0.3.2</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_python/tree/ccb9834ec523a5271c0c61593c066a1969e541be" target="_blank" rel="noopener noreferrer">ccb9834ec523</a> <small>ReoShiozawa/hajimu_python</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_python/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -820,15 +1826,15 @@ T[&quot;結果保存&quot;](&quot;junit.xml&quot;)
                 <article class="package-entry" data-package="hajimu_zip" data-category="integration" id="hajimu_zip">
                     <div class="package-entry-title">
                         <h4>hajimu_zip</h4>
-                        <span class="package-version">v0.3.1</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">ZIPのテキスト保存・一覧・読込、複数ファイル圧縮と指定ファイルのみの展開に対応するパッケージ。</span><span class="i18n-en">ZIP text entries, listing and reading, packing multiple files and extracting a selected entry.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/97aae2b58478c59faebd2eb0ffc4b3264540d648/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_zip/tree/97aae2b58478c59faebd2eb0ffc4b3264540d648" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/52c66a7f8194183737c4f20a3ffe9a645209e79c/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_zip/tree/52c66a7f8194183737c4f20a3ffe9a645209e79c" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_zip</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_zip/tree/97aae2b58478c59faebd2eb0ffc4b3264540d648" target="_blank" rel="noopener noreferrer">97aae2b58478</a> <small>ReoShiozawa/hajimu_zip</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_zip/releases/tag/v0.3.1">v0.3.1</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_zip/tree/52c66a7f8194183737c4f20a3ffe9a645209e79c" target="_blank" rel="noopener noreferrer">52c66a7f8194</a> <small>ReoShiozawa/hajimu_zip</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_zip/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -847,15 +1853,15 @@ T[&quot;結果保存&quot;](&quot;junit.xml&quot;)
                 <article class="package-entry" data-package="hajimu_image" data-category="integration" id="hajimu_image">
                     <div class="package-entry-title">
                         <h4>hajimu_image</h4>
-                        <span class="package-version">v0.3.2</span>
+                        <span class="package-version">v0.4.0</span>
                         <span class="package-state"><span class="i18n-ja">登録版</span><span class="i18n-en">Registry</span></span>
                     </div>
                     <p><span class="i18n-ja">ImageMagickを使った静止画処理。PNG、JPEG、WebPなどの作成、拡縮、切り抜き、回転、画素操作・合成・保存。</span><span class="i18n-en">ImageMagick-based still-image processing: PNG/JPEG/WebP creation, resize, crop, rotation, pixels, composition and export.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_image/blob/fd6095542e2679a6206f40c9df87154d6b5fa6d4/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_image/tree/fd6095542e2679a6206f40c9df87154d6b5fa6d4" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_image/blob/e9c62d3eeff1b106a61c55ac66028314cfd3a4cc/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_image/tree/e9c62d3eeff1b106a61c55ac66028314cfd3a4cc" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_image</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_image/tree/fd6095542e2679a6206f40c9df87154d6b5fa6d4" target="_blank" rel="noopener noreferrer">fd6095542e26</a> <small>ReoShiozawa/hajimu_image</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_image/releases/tag/v0.3.2">v0.3.2</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_image/tree/e9c62d3eeff1b106a61c55ac66028314cfd3a4cc" target="_blank" rel="noopener noreferrer">e9c62d3eeff1</a> <small>ReoShiozawa/hajimu_image</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_image/releases/tag/v0.4.0">v0.4.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -877,15 +1883,15 @@ T[&quot;結果保存&quot;](&quot;junit.xml&quot;)
                 <article class="package-entry" data-package="hajimu_serial" data-category="integration" id="hajimu_serial">
                     <div class="package-entry-title">
                         <h4>hajimu_serial</h4>
-                        <span class="package-version">v0.2.1</span>
+                        <span class="package-version">v0.3.0</span>
                         <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
                     </div>
                     <p><span class="i18n-ja">シリアルポートのテキスト・バイト列送受信。9600または115200bps、8N1で接続する機器に対応。</span><span class="i18n-en">Text and binary communication over serial ports at 9600 or 115200 bps, 8N1.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_serial/blob/bdeb6e08fc32458c85917a855ab78b4f9778b874/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_serial/tree/bdeb6e08fc32458c85917a855ab78b4f9778b874" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_serial/blob/4093cb063c99e18f29546ba04d0124aada149bae/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_serial/tree/4093cb063c99e18f29546ba04d0124aada149bae" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_serial</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_serial/tree/bdeb6e08fc32458c85917a855ab78b4f9778b874" target="_blank" rel="noopener noreferrer">bdeb6e08fc32</a> <small>ReoShiozawa/hajimu_serial</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_serial/releases/tag/v0.2.1">v0.2.1</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_serial/tree/4093cb063c99e18f29546ba04d0124aada149bae" target="_blank" rel="noopener noreferrer">4093cb063c99</a> <small>ReoShiozawa/hajimu_serial</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_serial/releases/tag/v0.3.0">v0.3.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>
@@ -904,15 +1910,15 @@ T[&quot;結果保存&quot;](&quot;junit.xml&quot;)
                 <article class="package-entry" data-package="hajimu_camera" data-category="integration" id="hajimu_camera">
                     <div class="package-entry-title">
                         <h4>hajimu_camera</h4>
-                        <span class="package-version">v0.2.1</span>
+                        <span class="package-version">v0.3.0</span>
                         <span class="package-state"><span class="i18n-ja">新規登録</span><span class="i18n-en">New in registry</span></span>
                     </div>
                     <p><span class="i18n-ja">FFmpegを使ってカメラからPNG静止画を保存するパッケージ。サイズ指定の撮影とテスト映像をサポート。</span><span class="i18n-en">Capture PNG still images with FFmpeg, including requested dimensions and a synthetic test source.</span></p>
-                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_camera/blob/139043b4be926063e75240d76e75085dc9927a9a/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_camera/tree/139043b4be926063e75240d76e75085dc9927a9a" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
+                    <p class="package-refs"><a href="https://github.com/ReoShiozawa/hajimu_camera/blob/d53bec1cb221891128285889d131686f1b4dbef1/README.md" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">登録版 README</span><span class="i18n-en">Pinned README</span></a> · <a href="https://github.com/ReoShiozawa/hajimu_camera/tree/d53bec1cb221891128285889d131686f1b4dbef1" target="_blank" rel="noopener noreferrer"><span class="i18n-ja">実装・例</span><span class="i18n-en">Pinned source &amp; examples</span></a></p>
                     <dl class="package-meta">
                         <div><dt><span class="i18n-ja">追加コマンド</span><span class="i18n-en">Install</span></dt><dd><code>hajimu pkg add hajimu_camera</code></dd></div>
-                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_camera/tree/139043b4be926063e75240d76e75085dc9927a9a" target="_blank" rel="noopener noreferrer">139043b4be92</a> <small>ReoShiozawa/hajimu_camera</small></dd></div>
-                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_camera/releases/tag/v0.2.1">v0.2.1</a></dd></div>
+                        <div><dt><span class="i18n-ja">登録コミット</span><span class="i18n-en">Pinned commit</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_camera/tree/d53bec1cb221891128285889d131686f1b4dbef1" target="_blank" rel="noopener noreferrer">d53bec1cb221</a> <small>ReoShiozawa/hajimu_camera</small></dd></div>
+                        <div><dt><span class="i18n-ja">個別 GitHub Release</span><span class="i18n-en">Standalone GitHub Release</span></dt><dd><a href="https://github.com/ReoShiozawa/hajimu_camera/releases/tag/v0.3.0">v0.3.0</a></dd></div>
                     </dl>
 
                     <h5><span class="i18n-ja">実行時依存</span><span class="i18n-en">Runtime dependencies</span></h5>

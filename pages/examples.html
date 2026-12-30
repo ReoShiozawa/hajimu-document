@@ -49,7 +49,7 @@
         <div class="page-section">
 <h1 data-i18n="examples.title">コード例</h1>
 <p>はじむ v1.6.0 で実行できる文法の例と、公式パッケージを使った実践例を集めました。各コードは独立して動かせます。まずは小さく試し、入力や計算を変えて結果を確認してください。</p>
-<p class="doc-links"><a href="#real-projects">実践作品集</a><a href="#basics">基本文法</a><a href="#package-examples">パッケージの実例</a><a href="#package-sources">その他の公式サンプル</a></p>
+<p class="doc-links"><a href="#real-projects">実践作品集</a><a href="#basics">基本文法</a><a href="#package-examples">パッケージの実例</a><a href="#native-tools">対話ツール3本</a><a href="#package-sources">その他の公式サンプル</a></p>
 
 
 <section id="real-projects">
@@ -339,7 +339,7 @@ hajimu main.jp</code></pre></div>
 <p>他の例は <code>pkg add</code> の引数を各例に記したパッケージ名へ変更します。<code>hajimu.json</code> と <code>hajimu.lock</code> を一緒に管理し、他のPCでは <code>hajimu pkg install</code> で依存を再現してください。生成物を作る例は他の大切なファイルがない新規作業フォルダーで実行します。</p>
 
 <h3 id="dataframe">表を分類して合計する</h3>
-<p><code>hajimu_dataframe</code> 0.3.2 · <code>hajimu pkg add hajimu_dataframe</code></p>
+<p><code>hajimu_dataframe</code> 0.4.0 · <code>hajimu pkg add hajimu_dataframe</code></p>
 <p>列番号は0始まり。各行の店名をキーに売上を合計します。入力CSVから読む場合はCSV読込が全セルを文字列で返す点に注意。</p>
 <div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_dataframe&quot; として 集計
 変数 明細 = [[&quot;屋台&quot;, 1200], [&quot;飲料&quot;, 900], [&quot;屋台&quot;, 800]]
@@ -351,10 +351,10 @@ hajimu main.jp</code></pre></div>
 <details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">屋台: 2000
 飲料: 900</code></pre></div>
 </details>
-<p><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/73d8750eb4e2c8fc3f26432fdca28874fe43a85b/README.md">公式パッケージの仕様・例</a></p>
+<p><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/8b244f2712410e89ac3f37c974590f96b4e652be/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="plot">グラフを出力する</h3>
-<p><code>hajimu_plot</code> 0.3.2 · <code>hajimu pkg add hajimu_plot</code></p>
+<p><code>hajimu_plot</code> 0.4.0 · <code>hajimu pkg add hajimu_plot</code></p>
 <p>複数系列をSVGとして出力します。生成したファイルをブラウザーで開いて確認します。PNG出力にはImageMagickとフォント等の依存が必要です。</p>
 <div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_plot&quot; として 図
 変数 系列一覧 = [[&quot;売上&quot;, [1200, 1800, 1500]], [&quot;原価&quot;, [600, 900, 750]]]
@@ -362,7 +362,7 @@ hajimu main.jp</code></pre></div>
 表示(&quot;trends.svg を作成しました&quot;)</code></pre></div>
 <details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">trends.svg を作成しました</code></pre></div>
 </details>
-<p><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/00cfca6f9ddcc6cdfc3f0c3ec9eb23a9ff46e3c2/README.md">公式パッケージの仕様・例</a></p>
+<p><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/18db3a6c63ff87331d98d2a8037fa344c159ff51/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="spreadsheet">Excel帳票を作る</h3>
 <p><code>jp_cel</code> 0.2.2 · <code>hajimu pkg add jp_cel</code></p>
@@ -380,7 +380,7 @@ hajimu main.jp</code></pre></div>
 <p><a href="https://github.com/ReoShiozawa/hajimu_cel/blob/7ec56f226fda62f4b22956754ae2c7a6a929ab1f/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="sql">SQLiteで集計する</h3>
-<p><code>hajimu_sqlite</code> 0.3.2 · <code>hajimu pkg add hajimu_sqlite</code></p>
+<p><code>hajimu_sqlite</code> 0.4.0 · <code>hajimu pkg add hajimu_sqlite</code></p>
 <p>この例はメモリ内の一時DBで完結。値はSQLに連結せず、?のプレースホルダに渡します。</p>
 <div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_sqlite&quot; として DB
 変数 接続 = DB[&quot;開く&quot;](&quot;:memory:&quot;)
@@ -391,10 +391,10 @@ DB[&quot;一括実行&quot;](接続, &quot;INSERT INTO sales VALUES (?, ?)&quot;
 DB[&quot;閉じる&quot;](接続)</code></pre></div>
 <details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">210</code></pre></div>
 </details>
-<p><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/45fe103b3a2736061844b9e816ffa7f280530d72/README.md">公式パッケージの仕様・例</a></p>
+<p><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/91e8a66cfeb28d1ff0c9bf88879d47de5c5c545b/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="python">Pythonの標準ライブラリを呼ぶ</h3>
-<p><code>hajimu_python</code> 0.3.2 · <code>hajimu pkg add hajimu_python</code></p>
+<p><code>hajimu_python</code> 0.4.0 · <code>hajimu pkg add hajimu_python</code></p>
 <p>通常版CPython 3.10〜3.14と標準ライブラリが必要です。同一プロセスで実行されるため、信頼できるモジュールだけを呼び出してください。</p>
 <div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_python&quot; として Py
 変数 根 = Py[&quot;呼出&quot;](&quot;math&quot;, &quot;sqrt&quot;, [81])
@@ -402,10 +402,10 @@ DB[&quot;閉じる&quot;](接続)</code></pre></div>
 表示(根)</code></pre></div>
 <details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">9</code></pre></div>
 </details>
-<p><a href="https://github.com/ReoShiozawa/hajimu_python/blob/fbcd6aba883a1131814ffd75d2a67c4d7cb6ccf4/README.md">公式パッケージの仕様・例</a></p>
+<p><a href="https://github.com/ReoShiozawa/hajimu_python/blob/ccb9834ec523a5271c0c61593c066a1969e541be/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="ml">数値の関係を回帰で学ぶ</h3>
-<p><code>hajimu_ml</code> 0.2.1 · <code>hajimu pkg add hajimu_ml</code></p>
+<p><code>hajimu_ml</code> 0.3.0 · <code>hajimu pkg add hajimu_ml</code></p>
 <p>学習データから直線を求めて、まだ与えていないx=4の値を予測。実務では学習データと評価データを分けます。</p>
 <div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_ml&quot; として 学習
 変数 モデル = 学習[&quot;linear_fit&quot;]([1, 2, 3], [3, 5, 7])
@@ -414,10 +414,10 @@ DB[&quot;閉じる&quot;](接続)</code></pre></div>
 <details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">9
 0.5</code></pre></div>
 </details>
-<p><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/1bae03d037184a8d01947b4c59f43d737256ed25/README.md">公式パッケージの仕様・例</a></p>
+<p><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/0e63ccb44b21db492f9eb94939b673dcac7bf710/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="testing">テストの結果を集計する</h3>
-<p><code>hajimu_test</code> 0.3.1 · <code>hajimu pkg add hajimu_test</code></p>
+<p><code>hajimu_test</code> 0.4.0 · <code>hajimu pkg add hajimu_test</code></p>
 <p>基本型や配列の一致・近似を検査できます。全合格を表明して失敗時に処理を止めます。</p>
 <div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_test&quot; として 検査
 検査[&quot;一致&quot;](&quot;足し算&quot;, 2 + 3, 5)
@@ -426,10 +426,10 @@ DB[&quot;閉じる&quot;](接続)</code></pre></div>
 表明(検査[&quot;全合格&quot;](), &quot;テスト失敗&quot;)</code></pre></div>
 <details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">[2, 0, []]</code></pre></div>
 </details>
-<p><a href="https://github.com/ReoShiozawa/hajimu_test/blob/12dc9731dea945feddf656ff23fdfff84e31e093/README.md">公式パッケージの仕様・例</a></p>
+<p><a href="https://github.com/ReoShiozawa/hajimu_test/blob/5d9d832e5ae15b6e3831c8a10b087fbdfed717c5/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="zip">ファイルをZIPにまとめる</h3>
-<p><code>hajimu_zip</code> 0.3.1 · <code>hajimu pkg add hajimu_zip</code></p>
+<p><code>hajimu_zip</code> 0.4.0 · <code>hajimu pkg add hajimu_zip</code></p>
 <p>libarchiveが必要。ここでは合成テキストだけを作り、ZIPから読み戻します。出力先の既存ZIPは置換されるので新規フォルダーで実行します。</p>
 <div class="code-example" data-language="hajimu"><pre data-language="hajimu"><code class="language-hajimu">取り込む &quot;hajimu_zip&quot; として Zip
 表明(Zip[&quot;作成&quot;](&quot;sample.zip&quot;, &quot;memo.txt&quot;, &quot;練習用メモ&quot;), Zip[&quot;エラー&quot;]())
@@ -438,7 +438,7 @@ DB[&quot;閉じる&quot;](接続)</code></pre></div>
 <details class="example-output"><summary>実行結果</summary><div class="code-example" data-language="text"><pre data-language="text"><code class="language-text">[memo.txt]
 練習用メモ</code></pre></div>
 </details>
-<p><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/97aae2b58478c59faebd2eb0ffc4b3264540d648/README.md">公式パッケージの仕様・例</a></p>
+<p><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/52c66a7f8194183737c4f20a3ffe9a645209e79c/README.md">公式パッケージの仕様・例</a></p>
 
 <h3 id="physics">2Dゲームの物理を試す</h3>
 <p><code>engine_2d</code> 1.2.1 · <code>hajimu pkg add engine_2d</code></p>
@@ -487,22 +487,113 @@ curl http://127.0.0.1:18080/api/status</code></pre></div>
 <p>以上の例は公式レジストリに登録されたmacOS arm64版のプラグインで確認したものです。Linux・Windows実機や各GUI・ハードウェアの操作全般は未確認です。</p>
 </section>
 
+<section id="native-tools"><h2>手元のデータで試す対話ツール3本</h2>
+<p><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/README.md">サンプル集の第16章</a>をフォルダーごと用意し、<a href="packages.html">実行時依存</a>を確認します。はじむ v1.6.0 で章のディレクトリから <code>hajimu pkg install</code> を実行し、次のいずれかを選びます。導入後の実行に外部サービスは不要です。</p>
+<h3>案内文からキーワードを探す</h3>
+<p><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/search.jp"><code>hajimu search.jp</code></a> に「予約」と入力すると、図書室の案内から2段落、計3件が見つかります。自分のHTMLを <code>notes.html</code> に置くと、<a href="packages.html#hajimu_html">HTML解析</a>で取り出した段落を<a href="packages.html#hajimu_japanese">日本語検索</a>できます。</p>
+<h3>来客数から注文数を予測する</h3>
+<p><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/demand.jp"><code>hajimu demand.jp</code></a> に40と入力すると、架空の売上表から約20件と予測します。<code>sales.csv</code> の最終日を学習から外し、<a href="packages.html#hajimu_nn">回帰モデル</a>と過去平均を比較します。1日分の誤差は予測精度を保証しません。</p>
+<h3>化学式からグラムとモルを換算する</h3>
+<p><a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/mass.jp"><code>hajimu mass.jp</code></a> に H2O、mol、2 を順に入力すると、<a href="packages.html#hajimu_chemistry">モル質量</a>を使って36.03 gと計算します。g を指定すれば逆方向にも換算できます。</p>
+</section>
+
 <section id="package-sources"><h2>その他の公式サンプル</h2>
-<p>登録されている25パッケージのソースと公式READMEです。バージョンは確認時の署名付きレジストリに基づき、リンクはその固定コミットに対応します。個別READMEには旧記法が残る場合もあるので、本体の文法リファレンスと実際のAPIを確認してください。上にコードを載せていないパッケージは、このページでは実行環境・外部機器の動作を検証していません。</p>
+<p>登録されている41パッケージのソースと公式READMEです。バージョンは確認時の署名付きレジストリに基づき、リンクはその固定コミットに対応します。個別READMEには旧記法が残る場合もあるので、本体の文法リファレンスと実際のAPIを確認してください。上にコードを載せていないパッケージは、このページでは実行環境・外部機器の動作を検証していません。</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">用途</th>
 <th scope="col">公式ソース・例</th>
 <th scope="col">版</th>
 <th scope="col">学べる内容</th>
 </tr>
 </thead>
-<tbody><tr><td>データ分析・検証</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/73d8750eb4e2c8fc3f26432fdca28874fe43a85b/README.md">hajimu_dataframe</a></td>
-<td>0.3.2</td>
+<tbody>
+<tr><td>HTTP通信、セッションとファイル転送</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_http/blob/1184204d7f5c224c00c45fbb28ac274e44a9c6ee/README.md">hajimu_http</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_http">01_http.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/01_http.jp">ソース</a></td>
+</tr>
+<tr><td>ハッシュ・署名・暗号化とパスワード保護</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_crypto/blob/35d30778754f6e3009abc1d871ad9a3448474f79/README.md">hajimu_crypto</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_crypto">02_crypto.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/02_crypto.jp">ソース</a></td>
+</tr>
+<tr><td>日時演算、書式とタイムゾーン</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_datetime/blob/b142a62242d7107244694448c0c8be8a880c1229/README.md">hajimu_datetime</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_datetime">03_datetime.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/03_datetime.jp">ソース</a></td>
+</tr>
+<tr><td>構造化ログとファイル管理</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_log/blob/8a640baf4880c4f690ce9892e23c44066c43eeb4/README.md">hajimu_log</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_log">04_log.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/04_log.jp">ソース</a></td>
+</tr>
+<tr><td>設定ファイルの読み書き</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_config/blob/ca495adf414976cef466b77410f0d07ca3c28ef3/README.md">hajimu_config</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_config">05_config.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/05_config.jp">ソース</a></td>
+</tr>
+<tr><td>OAuth 2.0、OpenID ConnectとJWT</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_auth/blob/32cca8937cffeb570b4f60fe3baf85651760227a/README.md">hajimu_auth</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_auth">06_auth.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/06_auth.jp">ソース</a></td>
+</tr>
+<tr><td>HTML解析と要素抽出</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_html/blob/da7bc27278784f8d848ff4f52760c4654853937d/README.md">hajimu_html</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_html">07_html.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/07_html.jp">ソース</a></td>
+</tr>
+<tr><td>ONNXモデルの推論</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_onnx/blob/8da53078f368dd3f60b5fdd015d469c436d18a1f/README.md">hajimu_onnx</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_onnx">08_onnx.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/08_onnx.jp">ソース</a></td>
+</tr>
+<tr><td>数値積分、微分、最適化と補間</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_science/blob/bbb67ef5411a5531819be9ff2cc8c582e4c11792/README.md">hajimu_science</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_science">09_science.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/09_science.jp">ソース</a></td>
+</tr>
+<tr><td>日本語の表記変換と読み</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_japanese/blob/e928c97faf1c240cb32cd9dd1a1434beef46540d/README.md">hajimu_japanese</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_japanese">10_japanese.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/10_japanese.jp">ソース</a></td>
+</tr>
+<tr><td>統計検定、分布と区間推定</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_stats/blob/d9cef8be625498993de62b13177bc138525c1c43/README.md">hajimu_stats</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_stats">11_stats.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/11_stats.jp">ソース</a></td>
+</tr>
+<tr><td>行列分解と最小二乗法</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_linalg/blob/9011fbfbae5c677225ff95e9285a317fdcc799a1/README.md">hajimu_linalg</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_linalg">12_linalg.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/12_linalg.jp">ソース</a></td>
+</tr>
+<tr><td>多層ニューラルネットワークの学習・評価・保存</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_nn/blob/c0cdf0883ee7d1e49c1d6ee684eccbf88b6b12fa/README.md">hajimu_nn</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_nn">13_nn.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/13_nn.jp">ソース</a></td>
+</tr>
+<tr><td>化学式、化学量論と分子構造データの解析</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_chemistry/blob/07c8c13aa5497a3e915ca79225d2df455105abd4/README.md">hajimu_chemistry</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_chemistry">14_chemistry.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/14_chemistry.jp">ソース</a></td>
+</tr>
+<tr><td>訓練表で学習した数値補完・標準化・One-hot変換と前処理モデルの保存</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_features/blob/93c36fe0367535ddd7997f2eee78d15c579f04c8/README.md">hajimu_features</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_features">15_features.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/15_features.jp">ソース</a></td>
+</tr>
+<tr><td>化学スペクトル・時系列の周波数解析、補正とピーク定量</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_signal/blob/74689e18c51c065ce754a9c0f20e14cbfcaf7fa2/README.md">hajimu_signal</a></td>
+<td>0.2.0</td>
+<td><a href="packages.html#hajimu_signal">16_signal.jp の解説</a> · <a href="https://github.com/ReoShiozawa/hajimu_sample/blob/main/16_実用パッケージ/16_signal.jp">ソース</a></td>
+</tr>
+<tr><td>データ分析・検証</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_dataframe/blob/8b244f2712410e89ac3f37c974590f96b4e652be/README.md">hajimu_dataframe</a></td>
+<td>0.4.0</td>
 <td>CSV、分類合計・結合、ピボット</td>
 </tr>
 <tr><td>データ分析・検証</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/00cfca6f9ddcc6cdfc3f0c3ec9eb23a9ff46e3c2/README.md">hajimu_plot</a></td>
-<td>0.3.2</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_plot/blob/18db3a6c63ff87331d98d2a8037fa344c159ff51/README.md">hajimu_plot</a></td>
+<td>0.4.0</td>
 <td>SVG/PNGの作図、複数系列</td>
 </tr>
 <tr><td>データ分析・検証</td>
@@ -511,33 +602,33 @@ curl http://127.0.0.1:18080/api/status</code></pre></div>
 <td>Excelのセル、書式、表と数式</td>
 </tr>
 <tr><td>データ分析・検証</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_python/blob/fbcd6aba883a1131814ffd75d2a67c4d7cb6ccf4/README.md">hajimu_python</a></td>
-<td>0.3.2</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_python/blob/ccb9834ec523a5271c0c61593c066a1969e541be/README.md">hajimu_python</a></td>
+<td>0.4.0</td>
 <td>CPython呼出、辞書・配列変換、標準ライブラリ</td>
 </tr>
 <tr><td>データ分析・検証</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/1bae03d037184a8d01947b4c59f43d737256ed25/README.md">hajimu_ml</a></td>
-<td>0.2.1</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_ml/blob/0e63ccb44b21db492f9eb94939b673dcac7bf710/README.md">hajimu_ml</a></td>
+<td>0.3.0</td>
 <td>単回帰、標準化、k近傍分類と評価</td>
 </tr>
 <tr><td>データ分析・検証</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_test/blob/12dc9731dea945feddf656ff23fdfff84e31e093/README.md">hajimu_test</a></td>
-<td>0.3.1</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_test/blob/5d9d832e5ae15b6e3831c8a10b087fbdfed717c5/README.md">hajimu_test</a></td>
+<td>0.4.0</td>
 <td>一致・近似テスト、JUnit XML</td>
 </tr>
 <tr><td>データ保存</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/45fe103b3a2736061844b9e816ffa7f280530d72/README.md">hajimu_sqlite</a></td>
-<td>0.3.2</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_sqlite/blob/91e8a66cfeb28d1ff0c9bf88879d47de5c5c545b/README.md">hajimu_sqlite</a></td>
+<td>0.4.0</td>
 <td>SQLiteのパラメータ付きSQL、一括処理、バックアップ</td>
 </tr>
 <tr><td>データ保存</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_postgres/blob/b0fe509890198fcdf19193f5f15dc87bd4045709/README.md">hajimu_postgres</a></td>
-<td>0.3.2</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_postgres/blob/45ae49251ae916a6230d56e7b072bb8cc5842726/README.md">hajimu_postgres</a></td>
+<td>0.4.0</td>
 <td>PostgreSQLの接続、SQLと一括処理（サーバーが必要）</td>
 </tr>
 <tr><td>データ保存</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/97aae2b58478c59faebd2eb0ffc4b3264540d648/README.md">hajimu_zip</a></td>
-<td>0.3.1</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_zip/blob/52c66a7f8194183737c4f20a3ffe9a645209e79c/README.md">hajimu_zip</a></td>
+<td>0.4.0</td>
 <td>ZIP作成・一覧・読み戻し</td>
 </tr>
 <tr><td>アプリ・通信</td>
@@ -556,28 +647,28 @@ curl http://127.0.0.1:18080/api/status</code></pre></div>
 <td>Discord Bot（専用アプリとトークン・権限が必要）</td>
 </tr>
 <tr><td>画像・外部機器</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_image/blob/fd6095542e2679a6206f40c9df87154d6b5fa6d4/README.md">hajimu_image</a></td>
-<td>0.3.2</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_image/blob/e9c62d3eeff1b106a61c55ac66028314cfd3a4cc/README.md">hajimu_image</a></td>
+<td>0.4.0</td>
 <td>画像の読込・リサイズ・保存</td>
 </tr>
 <tr><td>画像・外部機器</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_pdf/blob/57f2e4c8c6c1f63a875fa1654555a6b83fa2ba09/README.md">hajimu_pdf</a></td>
-<td>0.2.1</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_pdf/blob/ef868245a908c123be313a1516a3fcff139f8faf/README.md">hajimu_pdf</a></td>
+<td>0.3.0</td>
 <td>PDF作成（対応フォント・行長に注意）</td>
 </tr>
 <tr><td>画像・外部機器</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_browser/blob/055e04c032d3d7d68dc113ba4645035ec39df68b/README.md">hajimu_browser</a></td>
-<td>0.2.1</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_browser/blob/bef8355d3920855c5996e76aae174b3b98c0b34d/README.md">hajimu_browser</a></td>
+<td>0.3.0</td>
 <td>WebDriverでの閲覧操作（ローカルWebDriverが必要）</td>
 </tr>
 <tr><td>画像・外部機器</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_serial/blob/bdeb6e08fc32458c85917a855ab78b4f9778b874/README.md">hajimu_serial</a></td>
-<td>0.2.1</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_serial/blob/4093cb063c99e18f29546ba04d0124aada149bae/README.md">hajimu_serial</a></td>
+<td>0.3.0</td>
 <td>シリアルポート読書（接続デバイスが必要）</td>
 </tr>
 <tr><td>画像・外部機器</td>
-<td><a href="https://github.com/ReoShiozawa/hajimu_camera/blob/139043b4be926063e75240d76e75085dc9927a9a/README.md">hajimu_camera</a></td>
-<td>0.2.1</td>
+<td><a href="https://github.com/ReoShiozawa/hajimu_camera/blob/d53bec1cb221891128285889d131686f1b4dbef1/README.md">hajimu_camera</a></td>
+<td>0.3.0</td>
 <td>カメラの撮影（機器と権限が必要）</td>
 </tr>
 <tr><td>ゲーム</td>
