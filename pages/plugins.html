@@ -348,6 +348,30 @@ hajimu callback.jp
 # 11</code></pre></div>
 <blockquote><p><strong>注意:</strong> この例は同期呼び出しのみです。argvや関数参照を保持したまま別スレッドから呼び出す設計を、この例の延長として安全とはみなしません。ランタイムの実装・スレッド境界・寿命を確認してください。</p></blockquote>
 </section>
+<section id="compatibility-evidence"><h2>処理系・ABI・配布物の互換性</h2>
+<p>ソースを変えずに実行方式を切り替える場合も、同じ入力に同じ結果を返すことを個別に検証します。ブラウザ向けWebAssembly、バイトコード、ネイティブ拡張は同じ配布形式ではありません。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">実行方式</th><th scope="col">確認するもの</th><th scope="col">境界</th></tr></thead><tbody>
+<tr><td>はじむソース</td><td>対応する実行系の版と標準関数の意味</td><td>数値・文字列・配列、失敗の扱いを確認</td></tr>
+<tr><td>HJPB（バイトコード）</td><td>生成した本体とロードする本体の互換性</td><td>C/C++の共有ライブラリとは別形式</td></tr>
+<tr><td>ネイティブHJP</td><td>OS、CPU、C ABI、CRT、依存ライブラリ</td><td>ネイティブへの引数は借用、返却値の寿命と解放は契約に従う</td></tr>
+<tr><td>WebAssembly</td><td>対応するWebAssembly成果物とWeb側の実行機能</td><td>ネイティブHJPをそのままブラウザへ取り込めない</td></tr>
+</tbody></table></div>
+<h3>本体の版と機能を分けて確認する</h3>
+<p>ABI番号が同じでも、追加の関数やヘルパーが全ての版に存在するとは限りません。例えば公開v1.7.0の
+<code>HajimuValueFreeFn</code> と任意の <code>hajimu_plugin_set_value_free</code> フックは、
+同じ本体が返したコールバック結果を使い終えたとき、一度だけ解放するためのものです。
+フックが未設定の旧本体では、それを必須とするAPIは失敗として扱う設計が必要です。
+借用した引数やプラグイン自身が確保した値に、この解放関数を使用しないでください。</p>
+<p class="doc-links"><a href="https://github.com/ReoShiozawa/hajimu/blob/v1.7.0/include/hajimu_plugin.h">v1.7.0 公開ヘッダー</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.7.0/include/hajimu_abi.h">v1.7.0 ABI定義</a> · <a href="https://github.com/ReoShiozawa/hajimu/blob/v1.7.0/src/plugin.c">v1.7.0 ローダー</a></p>
+<h3>コード生成・最適化の検証</h3>
+<ol>
+<li>正本となるはじむソース、実行系の版、コンパイラの版と入力・出力の型を固定する。</li>
+<li>通常実行と生成経路を同じテストで比較する。配列の順序、整数境界、浮動小数点の丸め、無値・拒否、空入力も含める。表せない構文や機能は暗黙に近似せず、診断付きで拒否する。</li>
+<li>負荷と処理量を計測する。少量の関数実行時間と、画面全体の応答時間を分け、変更前・変更後の両方を測る。用途に合わなければ従来経路を維持する。</li>
+<li>配布前に成果物のSHA-256と元ソースのコミット、工具、依存ライブラリの版とライセンスを記録する。Windows/Linux/macOSの実行試験と、ブラウザ試験は別々に記録する。</li>
+</ol>
+<p>この節は実装・リリースの確認手順です。開発候補に追加された変換経路や未配布APIが、現在の公式リリースで利用できることを保証するものではありません。</p>
+</section>
 <section id="next"><h2>関連ドキュメント</h2>
 <ul>
 <li><a href="packages.html">公式パッケージ一覧と導入方法</a></li>

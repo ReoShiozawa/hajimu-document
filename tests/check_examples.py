@@ -51,13 +51,14 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--hajimu-bin", type=Path, default=os.environ.get("HAJIMU_BIN"))
     parser.add_argument("--page", action="append", help="例: pages/guide.html")
+    parser.add_argument("--expected-version", choices=("1.6.0","1.7.0"), default="1.6.0", help="検証する公式版（既定: 1.6.0）")
     args = parser.parse_args()
     if not args.hajimu_bin:
-        parser.error("信頼できるはじむ v1.6.0 の実行ファイルを指定してください")
+        parser.error(f"信頼できるはじむ v{args.expected_version} の実行ファイルを指定してください")
     binary = args.hajimu_bin.resolve()
     version = subprocess.run([str(binary),"--version"],capture_output=True,text=True,timeout=10)
-    if version.returncode != 0 or "1.6.0" not in version.stdout:
-        parser.error(f"v1.6.0を使用してください: {version.stdout.strip()}")
+    if version.returncode != 0 or not version.stdout.splitlines() or not version.stdout.splitlines()[0].endswith("v"+args.expected_version):
+        parser.error(f"v{args.expected_version}を使用してください: {version.stdout.strip()}")
     print("Runtime:",version.stdout.strip())
 
     results = []
@@ -89,7 +90,7 @@ def main():
                         input=attr.get("data-example-stdin",""), cwd=work, env=env,
                         capture_output=True,text=True,errors="replace",timeout=15,
                     )
-                    expected = plain(attr["data-example-output"])
+                    expected = plain(attr["data-example-output"].replace("{RUNTIME_VERSION}", args.expected_version))
                     actual = plain(proc.stdout)
                     diagnostic = attr.get("data-example-diagnostic","false")=="true"
                     ok = proc.returncode == 0 and actual == expected
