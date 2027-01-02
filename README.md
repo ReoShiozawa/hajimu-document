@@ -95,6 +95,8 @@ data-hajimu-example で実行を明示した、信頼できるコード例は実
 
 ~~~sh
 python -B tests/check_examples.py --hajimu-bin /path/to/hajimu
+# v1.7.0も別途検証する場合（版の一致が必要）
+python -B tests/check_examples.py --hajimu-bin /path/to/hajimu-1.7.0 --expected-version 1.7.0
 ~~~
 
 GitHub ActionsのCIはHTML/CSS、内部リンク、旧アンカー・公開メタデータ、検索データの再生成差分、Chromium操作、WCAG自動検査を検証します。既存の秘密情報スキャンも維持しています。公開サイトを直接書き換えるテストはありません。
